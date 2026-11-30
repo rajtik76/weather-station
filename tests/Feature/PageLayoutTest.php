@@ -46,7 +46,8 @@ it('credits the author, the reference data and the source in the footer', functi
 
     $this->get(route('overview'))
         ->assertOk()
-        ->assertSee('© 2027 <a class="link-ink" href="https://rajtik.com">Vladislav Rajtmajer</a>', false)
+        ->assertSee('© 2027 <a class="link-ink inline-flex items-center gap-2.5" href="https://rajtik.com">', false)
+        ->assertSee('alt="Vladislav Rajtmajer"', false)
         ->assertSee('ČHMÚ')
         ->assertSee('CC BY 4.0')
         ->assertSee('https://github.com/rajtik76/weather-station');
