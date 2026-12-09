@@ -122,10 +122,6 @@ function mount(hero) {
                 .join("");
         }
         if (rail) {
-            rail.style.setProperty(
-                "--day-gradient",
-                P.dayGradient(today, (elevation) => `rgb(${P.palette(SKY, elevation)[2]})`),
-            );
             rail.style.setProperty("--rise", (today.sunrise / 14.4).toFixed(2) + "%");
             rail.style.setProperty("--set", (today.sunset / 14.4).toFixed(2) + "%");
         }

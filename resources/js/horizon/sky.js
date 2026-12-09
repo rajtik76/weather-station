@@ -396,18 +396,6 @@ function clock(options) {
     return { live, play, scrub, setOffset, today: () => today };
 }
 
-/** CSS gradient of the day, one stop per half hour, coloured by `colour(elevation)`. */
-function dayGradient(today, colour) {
-    const stops = today.path
-        .filter((point) => point.minute % 30 === 0)
-        .map(
-            (point) =>
-                `${colour(point.elevation)} ${((point.minute / DAY_MINUTES) * 100).toFixed(2)}%`,
-        );
-
-    return `linear-gradient(90deg, ${stops.join(", ")})`;
-}
-
 /** Points of the path above the horizon for an SVG with viewBox 0 0 1000 1000 stretched over the sky box. */
 function arcPoints(today, untilMinute = DAY_MINUTES) {
     return today.path
@@ -657,7 +645,6 @@ export const PlzenSky = {
     scatter,
     random,
     clock,
-    dayGradient,
     arcPoints,
     lastUpload,
 };
