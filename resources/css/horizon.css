@@ -1451,7 +1451,10 @@
     box-shadow: 0 0 0 4px rgb(238 242 253 / 0.18);
 }
 .hz-track-notes {
-    grid-column: 2;
+    position: absolute;
+    top: calc(50% + 0.85rem);
+    left: 5.2rem;
+    right: 0;
     display: flex;
     justify-content: space-between;
     gap: 1rem;
@@ -1856,6 +1859,10 @@
     .hz-track {
         grid-column: 1 / -1;
         grid-row: 1;
+    }
+    .hz-track-notes {
+        position: static;
+        grid-column: 2;
     }
     .hz-section {
         padding-block: 3.5rem;
