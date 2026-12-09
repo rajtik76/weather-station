@@ -24,12 +24,15 @@ export default defineConfig({
                 bunny("Instrument Serif", {
                     weights: [400],
                     styles: ["normal", "italic"],
+                    subsets: ["latin", "latin-ext"],
                 }),
                 bunny("Hanken Grotesk", {
                     weights: [400, 500, 600],
+                    subsets: ["latin", "latin-ext"],
                 }),
                 bunny("Red Hat Mono", {
                     weights: [400, 500],
+                    subsets: ["latin", "latin-ext"],
                 }),
             ],
         }),
