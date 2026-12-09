@@ -1492,6 +1492,9 @@
 .hz-main {
     background: linear-gradient(rgb(var(--near)), var(--bg) 22rem);
 }
+.hz-hero-compact + .hz-main {
+    padding-bottom: clamp(4rem, 9vw, 8rem);
+}
 .hz-section {
     padding-block: clamp(4rem, 9vw, 8rem);
 }
