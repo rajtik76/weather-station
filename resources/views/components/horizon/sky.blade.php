@@ -73,6 +73,7 @@
             <span class="hz-decor-lights hz-decor-lights-b"></span>
             <svg class="hz-decor-star" viewBox="-20 -20 40 40" style="--x: 47.45%; --y: 7.66%"><path d="M0,-19L5.2,-6.2L18.6,-5.9L8,2.4L11.8,15.4L0,7.8L-11.8,15.4L-8,2.4L-18.6,-5.9L-5.2,-6.2Z" /></svg>
         </div>
+        <span class="hz-new-year" data-new-year hidden></span>
         <span class="hz-beacon" style="--x: 39.89%; --y: 3.05%; --d: 0s"></span>
         <span class="hz-beacon" style="--x: 24.95%; --y: 53.49%; --d: -0.55s"></span>
         <span class="hz-beacon" style="--x: 75.62%; --y: 58.14%; --d: -1.1s"></span>

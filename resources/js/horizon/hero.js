@@ -83,7 +83,9 @@ function mount(hero) {
     const moonLit = find("moon-lit");
     const moonLabel = find("moon-label");
     const rail = find("rail");
+    const newYearSign = find("new-year");
     const fireworksShow = fireworks(find("fireworks"));
+    let signedYear = null;
     const holidayLayers = [...hero.querySelectorAll("[data-holiday-layer]")];
     const holidayName = find("holiday-name");
     const holidayHint = find("holiday-hint");
@@ -176,6 +178,12 @@ function mount(hero) {
         scene.dataset.decor = H.decorAt(state.ms);
         const darkness = 1 - P.ramp(state.elevation, -6, 2);
         fireworksShow.setIntensity(H.fireworksAt(state.ms, state.minute) * darkness);
+        const year = H.newYearAt(state.ms);
+        if (newYearSign && year !== signedYear) {
+            signedYear = year;
+            newYearSign.hidden = year === null;
+            newYearSign.textContent = year === null ? "" : t("new_year_sign", { year });
+        }
         const comet = H.cometProgress(holiday, state.minute);
         set("--comet-on", comet === null ? "0" : "1");
         if (comet !== null) {

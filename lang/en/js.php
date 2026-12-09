@@ -76,6 +76,8 @@ return [
 
     'holiday_night_hint' => 'Fireworks show after dark, press Play the day.',
 
+    'new_year_sign' => 'Happy New Year :year',
+
     'holidays' => [
         'new-year' => "New Year's Day, Restoration Day of the Czech State",
         'labour-day' => 'May Day',

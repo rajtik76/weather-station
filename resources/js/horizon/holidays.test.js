@@ -58,3 +58,8 @@ it("builds the New Year's fireworks to midnight and lets them die out by dawn", 
     expect(H.fireworksAt(newYear, 12 * 60)).toBeCloseTo(0.12, 6);
     expect(H.fireworksAt(Date.UTC(2027, 0, 2, 12), 0)).toBe(0);
 });
+
+it("greets the new year on 1 January only", () => {
+    expect(H.newYearAt(Date.UTC(2027, 0, 1, 12))).toBe(2027);
+    expect(H.newYearAt(Date.UTC(2026, 11, 31, 12))).toBeNull();
+});

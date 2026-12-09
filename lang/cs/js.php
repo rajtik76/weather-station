@@ -76,6 +76,8 @@ return [
 
     'holiday_night_hint' => 'Ohňostroj je vidět po setmění, stiskněte Přehrát den.',
 
+    'new_year_sign' => 'Šťastný nový rok :year',
+
     'holidays' => [
         'new-year' => 'Nový rok, Den obnovy samostatného českého státu',
         'labour-day' => 'Svátek práce',

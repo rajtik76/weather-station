@@ -454,6 +454,20 @@
         opacity: 0.2;
     }
 }
+.hz-new-year {
+    position: absolute;
+    left: max(4.5%, calc((100% - 100vw) / 2 + 1.5rem));
+    top: 66.6%;
+    font: 600 calc(var(--city-w) * 0.0106) / 1 var(--font-sans);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fbf6ea;
+    text-shadow:
+        0 0 1px rgb(var(--near)),
+        0 1px 0 rgb(var(--near) / 0.6),
+        0 0 calc(0.9rem * var(--lights)) rgb(255 236 180 / 0.9);
+}
 .hz-fireworks {
     position: absolute;
     inset: 0 0 var(--horizon);

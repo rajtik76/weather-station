@@ -970,6 +970,17 @@ function fireworksAt(ms, minute) {
     return 0;
 }
 
+/**
+ * The year a New Year greeting names, on 1 January only.
+ *
+ * @returns {number|null}
+ */
+function newYearAt(ms) {
+    const date = P.calendar(ms);
+
+    return date.month === 1 && date.day === 1 ? date.year : null;
+}
+
 export const PlzenHolidays = {
     at,
     upcoming,
@@ -978,4 +989,5 @@ export const PlzenHolidays = {
     cometProgress,
     decorAt,
     fireworksAt,
+    newYearAt,
 };
