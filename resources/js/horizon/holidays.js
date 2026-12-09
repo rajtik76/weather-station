@@ -79,21 +79,21 @@ const FIXED = [
         day: 24,
         month: 12,
         name: t("holidays.christmas-eve"),
-        parts: ["christmasTree", "carp", "bethlehemStar"],
+        parts: ["christmasTree", "carp"],
     },
     {
         key: "christmas-day",
         day: 25,
         month: 12,
         name: t("holidays.christmas-day"),
-        parts: ["christmasTree", "carp", "bethlehemStar"],
+        parts: ["christmasTree", "carp"],
     },
     {
         key: "st-stephen",
         day: 26,
         month: 12,
         name: t("holidays.st-stephen"),
-        parts: ["christmasTree", "carp", "bethlehemStar"],
+        parts: ["christmasTree", "carp"],
     },
 ];
 
@@ -821,18 +821,6 @@ const PARTS = {
         ),
     ],
 
-    bethlehemStar: () => [
-        piece(
-            "sky",
-            "",
-            '<path d="M1086,74L1010,128L1090,82Z" fill="#fff3c4" opacity=".35"/>' +
-                '<path d="M1086,74L1040,132L1084,80Z" fill="#fff3c4" opacity=".22"/>' +
-                '<circle class="hol-halo hol-star-glow" cx="1088" cy="72" r="22"/>' +
-                `<path class="hol-star" d="${starPath(1088, 72, 16, 3.2, 4)}" fill="#fff6d6"/>` +
-                `<path d="${starPath(1088, 72, 8, 2.4, 4)}" transform="rotate(45 1088 72)" fill="#fff6d6"/>`,
-        ),
-    ],
-
     eggTree() {
         let eggs = "";
         const hooks = [
@@ -958,4 +946,19 @@ function props(holiday) {
     return layers;
 }
 
-export const PlzenHolidays = { at, upcoming, props, easterSunday };
+const CHRISTMAS = ["christmas-eve", "christmas-day", "st-stephen"];
+
+/**
+ * How far the Christmas comet has crossed the sky: 0 at 24 December 00:00, 1 at the end of 26 December.
+ *
+ * @param {{key: string}|null} holiday the holiday of the local day
+ * @param {number} minute local minutes after midnight
+ * @returns {number|null} null outside the three Christmas days
+ */
+function cometProgress(holiday, minute) {
+    const day = holiday === null ? -1 : CHRISTMAS.indexOf(holiday.key);
+
+    return day < 0 ? null : (day * 1440 + minute) / (CHRISTMAS.length * 1440);
+}
+
+export const PlzenHolidays = { at, upcoming, props, easterSunday, cometProgress };

@@ -21,6 +21,28 @@
             <span class="hz-moon-label" data-moon-label></span>
         @endunless
     </div>
+    <div class="hz-comet hz-pin">
+        <svg class="hz-comet-tail" viewBox="0 0 320 80">
+            <defs>
+                <linearGradient id="hz-comet-fade" x1="1" x2="0" y1="0" y2="0">
+                    <stop offset="0" stop-color="#fff4c8" stop-opacity="0.95" />
+                    <stop offset="0.45" stop-color="#ffe29a" stop-opacity="0.45" />
+                    <stop offset="1" stop-color="#ffd27a" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+            <path d="M320,40C240,34 130,10 0,0L0,80C130,70 240,46 320,40Z" fill="url(#hz-comet-fade)" opacity="0.55" />
+            <path d="M320,40C230,37 130,24 20,18C130,30 230,40 320,40Z" fill="url(#hz-comet-fade)" />
+            <path d="M320,40C230,41 120,48 12,58C120,52 230,42 320,40Z" fill="url(#hz-comet-fade)" />
+            <path d="M320,40C220,40 120,40 0,40" stroke="url(#hz-comet-fade)" stroke-width="3" fill="none" />
+            <g class="hz-comet-sparks" fill="#fff8dc">
+                <path d="M210,30l1.5,4.5l4.5,1.5l-4.5,1.5l-1.5,4.5l-1.5,-4.5l-4.5,-1.5l4.5,-1.5Z" />
+                <path d="M150,52l1.2,3.6l3.6,1.2l-3.6,1.2l-1.2,3.6l-1.2,-3.6l-3.6,-1.2l3.6,-1.2Z" />
+                <path d="M95,22l1,3l3,1l-3,1l-1,3l-1,-3l-3,-1l3,-1Z" />
+                <path d="M60,50l0.9,2.7l2.7,0.9l-2.7,0.9l-0.9,2.7l-0.9,-2.7l-2.7,-0.9l2.7,-0.9Z" />
+            </g>
+        </svg>
+        <svg class="hz-comet-star" viewBox="-20 -20 40 40"><path d="M0,-20L2.6,-2.6L13,0L2.6,2.6L0,20L-2.6,2.6L-13,0L-2.6,-2.6Z" /><path d="M0,-8L1.4,-1.4L8,0L1.4,1.4L0,8L-1.4,1.4L-8,0L-1.4,-1.4Z" transform="rotate(45)" /></svg>
+    </div>
     @foreach (['a', 'b', 'c'] as $cloud)
         <svg class="hz-cloud hz-cloud-{{ $cloud }}" viewBox="0 0 300 90"><path fill="currentColor" d="M30,72C4,72 4,46 28,45C30,22 62,14 78,33C92,6 140,4 152,35C170,20 200,26 204,47C232,41 252,54 246,68C244,73 238,72 234,72Z" /></svg>
     @endforeach

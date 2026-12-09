@@ -169,7 +169,15 @@ function mount(hero) {
         set("--golden", (state.golden * 0.9).toFixed(3));
         set("--sun-glow", Math.max(state.golden * 0.85, state.daylight * 0.5).toFixed(3));
         set("--day-ui", (1 - state.night).toFixed(3));
-        showHoliday(H.at(state.ms));
+        const holiday = H.at(state.ms);
+        showHoliday(holiday);
+        const comet = H.cometProgress(holiday, state.minute);
+        set("--comet-on", comet === null ? "0" : "1");
+        if (comet !== null) {
+            set("--comet-x", (0.05 + 0.9 * comet).toFixed(4));
+            set("--comet-y", (0.76 + 0.1 * Math.sin(Math.PI * comet)).toFixed(4));
+            set("--comet-tilt", (-8 * Math.cos(Math.PI * comet)).toFixed(2) + "deg");
+        }
         arcPassed?.setAttribute("points", state.up ? P.arcPoints(state.today, state.minute) : "");
         text("time", P.minuteLabel(state.minute));
         const calendar = P.calendar(state.ms);

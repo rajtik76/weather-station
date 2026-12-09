@@ -26,3 +26,14 @@ it("keeps flags in the parallax layer of the building they stand on", () => {
     expect(victory.near).toContain("hol-wave");
     expect(victory.sky).toBe("");
 });
+
+it("moves the comet across the three Christmas days only", () => {
+    const christmasEve = H.at(Date.UTC(2026, 11, 24, 12));
+    const stStephen = H.at(Date.UTC(2026, 11, 26, 12));
+
+    expect(H.cometProgress(christmasEve, 0)).toBe(0);
+    expect(H.cometProgress(stStephen, 1439)).toBeCloseTo(1, 3);
+    expect(H.cometProgress(H.at(Date.UTC(2026, 11, 25, 12)), 720)).toBeCloseTo(0.5, 6);
+    expect(H.cometProgress(H.at(Date.UTC(2026, 11, 27, 12)), 0)).toBeNull();
+    expect(H.cometProgress(H.at(Date.UTC(2027, 0, 1, 12)), 0)).toBeNull();
+});
