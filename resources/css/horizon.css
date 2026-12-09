@@ -1343,10 +1343,16 @@
 /* day bar */
 .hz-daybar {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto auto 1fr;
     align-items: center;
     gap: 1.5rem;
     height: var(--strip);
+}
+.hz-now-slot {
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: -0.75rem;
 }
 .hz-btn {
     display: inline-flex;
@@ -1377,6 +1383,20 @@
 .hz-btn[aria-pressed="true"] .hz-i-play,
 .hz-btn[aria-pressed="false"] .hz-i-pause {
     display: none;
+}
+.hz-btn-icon {
+    justify-content: center;
+    width: 2.75rem;
+    padding: 0;
+}
+.hz-btn-icon svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 .hz-track {
     position: relative;
