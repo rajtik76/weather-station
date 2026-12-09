@@ -55,6 +55,7 @@
         <path pathLength="1000" style="--d: -1.3s" d="M1650,470C1420,440 1300,500 1120,470S900,450 840,490c-30,18-56-10-30-26" />
     </svg>
     <svg class="hz-holiday-sky" viewBox="0 0 1600 400"><g data-holiday-layer="sky"></g></svg>
+    <canvas class="hz-fireworks" data-fireworks></canvas>
     <div class="hz-city">
         <span class="hz-city-paper"></span>
         <span class="hz-city-engraving"></span>

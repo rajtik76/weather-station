@@ -45,3 +45,16 @@ it("keeps the Christmas tree from 24 December to 6 January", () => {
     expect(H.decorAt(Date.UTC(2027, 0, 6, 22, 59))).toBe("christmas");
     expect(H.decorAt(Date.UTC(2027, 0, 6, 23, 0))).toBe("none");
 });
+
+it("builds the New Year's fireworks to midnight and lets them die out by dawn", () => {
+    const eve = Date.UTC(2026, 11, 31, 12);
+    const newYear = Date.UTC(2027, 0, 1, 12);
+
+    expect(H.fireworksAt(eve, 17 * 60)).toBe(0);
+    expect(H.fireworksAt(eve, 18 * 60)).toBeCloseTo(0.12, 6);
+    expect(H.fireworksAt(eve, 23 * 60 + 59)).toBeGreaterThan(0.95);
+    expect(H.fireworksAt(newYear, 10)).toBe(1);
+    expect(H.fireworksAt(newYear, 3 * 60)).toBeCloseTo(0.15, 6);
+    expect(H.fireworksAt(newYear, 12 * 60)).toBeCloseTo(0.12, 6);
+    expect(H.fireworksAt(Date.UTC(2027, 0, 2, 12), 0)).toBe(0);
+});

@@ -454,6 +454,13 @@
         opacity: 0.2;
     }
 }
+.hz-fireworks {
+    position: absolute;
+    inset: 0 0 var(--horizon);
+    width: 100%;
+    height: calc(100% - var(--horizon));
+    pointer-events: none;
+}
 .hz-beacon {
     position: absolute;
     left: var(--x);
@@ -830,76 +837,6 @@
 @keyframes hol-starpulse {
     to {
         transform: scale(1.22) rotate(8deg);
-    }
-}
-.hol-fireworks {
-    opacity: var(--stars);
-}
-.hol-trail {
-    stroke-dasharray: 10 100;
-    stroke-dashoffset: 10;
-    animation: hol-trail 3.6s ease-out infinite;
-    animation-delay: var(--d, 0s);
-}
-@keyframes hol-trail {
-    0% {
-        stroke-dashoffset: 10;
-        opacity: 1;
-    }
-    24% {
-        stroke-dashoffset: -90;
-        opacity: 1;
-    }
-    26%,
-    100% {
-        stroke-dashoffset: -90;
-        opacity: 0;
-    }
-}
-.hol-spark {
-    opacity: 0;
-    animation: hol-spark 3.6s cubic-bezier(0.15, 0.7, 0.3, 1) infinite;
-    animation-delay: var(--d, 0s);
-}
-@keyframes hol-spark {
-    0%,
-    24% {
-        transform: translate(0, 0);
-        opacity: 0;
-    }
-    26% {
-        opacity: 1;
-    }
-    68% {
-        transform: translate(var(--tx), var(--ty));
-        opacity: 1;
-    }
-    100% {
-        transform: translate(var(--tx), calc(var(--ty) + 16px));
-        opacity: 0;
-    }
-}
-.hol-flash {
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-    filter: blur(8px);
-    animation: hol-flash 3.6s ease-out infinite;
-    animation-delay: var(--d, 0s);
-}
-@keyframes hol-flash {
-    0%,
-    23% {
-        opacity: 0;
-        transform: scale(0.2);
-    }
-    27% {
-        opacity: 0.5;
-    }
-    45%,
-    100% {
-        opacity: 0;
-        transform: scale(1.3);
     }
 }
 .hol-wave-hand {

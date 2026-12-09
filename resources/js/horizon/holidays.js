@@ -22,7 +22,7 @@ const FIXED = [
         day: 1,
         month: 1,
         name: t("holidays.new-year"),
-        parts: ["flags", "chimneySweep", "fireworks"],
+        parts: ["flags", "chimneySweep"],
         hint: NIGHT_HINT,
     },
     {
@@ -295,24 +295,6 @@ function blossomTree(x, size) {
     );
 }
 
-function firework(x, y, colours, delay, reach) {
-    let sparks = "";
-    const ring = (count, distance, colour, size) => {
-        for (let k = 0; k < count; k++) {
-            const angle = (k / count) * Math.PI * 2;
-            sparks += `<circle class="hol-spark" style="--d:-${delay}s;--tx:${n(Math.cos(angle) * distance)}px;--ty:${n(Math.sin(angle) * distance)}px" cx="${x}" cy="${y}" r="${size}" fill="${colour}"/>`;
-        }
-    };
-    ring(18, reach, colours[0], 1.9);
-    ring(11, reach * 0.55, colours[1], 1.5);
-
-    return (
-        `<path class="hol-trail" style="--d:-${delay}s" d="M${x},372V${y}" pathLength="100" stroke="${colours[0]}" stroke-width="1.6" stroke-linecap="round" fill="none"/>` +
-        `<circle class="hol-flash" style="--d:-${delay}s" cx="${x}" cy="${y}" r="${n(reach * 0.7)}" fill="${colours[0]}"/>` +
-        sparks
-    );
-}
-
 function bunting(x1, y1, x2, y2, sag, count) {
     const cx = (x1 + x2) / 2;
     const cy = (y1 + y2) / 2 + sag * 2;
@@ -453,21 +435,6 @@ const PARTS = {
                     "",
                     `<path d="M0,0L5,-8" stroke="#1b1b22" stroke-width="2.6" stroke-linecap="round"/><circle cx="5.6" cy="-9.2" r="1.5" fill="${SKIN}"/>`,
                 ) +
-                "</g>",
-        ),
-    ],
-
-    fireworks: () => [
-        piece(
-            "sky",
-            "",
-            '<g class="hol-fireworks">' +
-                firework(300, 120, ["#ffd166", "#ff5a5f"], 0, 46) +
-                firework(560, 70, ["#ff7eb6", "#ffffff"], 1.3, 42) +
-                firework(700, 150, ["#ffffff", "#8fe3ff"], 2.2, 34) +
-                firework(1040, 86, ["#8fe3ff", "#ffd166"], 0.7, 46) +
-                firework(1270, 130, ["#b9f18c", "#ff7eb6"], 1.8, 38) +
-                firework(1450, 80, ["#ff5a5f", "#ffd166"], 2.8, 36) +
                 "</g>",
         ),
     ],
@@ -973,4 +940,42 @@ function decorAt(ms) {
     return christmas ? "christmas" : "none";
 }
 
-export const PlzenHolidays = { at, upcoming, props, easterSunday, cometProgress, decorAt };
+const ramp = (value, from, to) => Math.min(1, Math.max(0, (value - from) / (to - from)));
+
+/**
+ * How busy the New Year's fireworks are, before darkness: rising through the evening of 31 December
+ * to the midnight peak, dying out by dawn, then a few rockets again on the evening of 1 January.
+ *
+ * @param {number} ms the moment
+ * @param {number} minute local minutes after midnight
+ * @returns {number} 0 to 1
+ */
+function fireworksAt(ms, minute) {
+    const date = P.calendar(ms);
+    if (date.month === 12 && date.day === 31) {
+        return minute < 18 * 60
+            ? 0
+            : 0.12 +
+                  0.48 * ramp(minute, 18 * 60, 23 * 60 + 30) +
+                  0.4 * ramp(minute, 23 * 60 + 30, 24 * 60);
+    }
+    if (date.month === 1 && date.day === 1) {
+        if (minute < 3 * 60) {
+            return 1 - 0.85 * ramp(minute, 30, 3 * 60);
+        }
+
+        return minute < 6 * 60 ? 0.15 * (1 - ramp(minute, 3 * 60, 6 * 60)) : 0.12;
+    }
+
+    return 0;
+}
+
+export const PlzenHolidays = {
+    at,
+    upcoming,
+    props,
+    easterSunday,
+    cometProgress,
+    decorAt,
+    fireworksAt,
+};

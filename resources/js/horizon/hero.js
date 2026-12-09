@@ -1,4 +1,5 @@
 import { t } from "../i18n";
+import { fireworks } from "./fireworks";
 import { PlzenHolidays as H } from "./holidays";
 import { PlzenSky as P } from "./sky";
 
@@ -82,6 +83,7 @@ function mount(hero) {
     const moonLit = find("moon-lit");
     const moonLabel = find("moon-label");
     const rail = find("rail");
+    const fireworksShow = fireworks(find("fireworks"));
     const holidayLayers = [...hero.querySelectorAll("[data-holiday-layer]")];
     const holidayName = find("holiday-name");
     const holidayHint = find("holiday-hint");
@@ -172,6 +174,8 @@ function mount(hero) {
         const holiday = H.at(state.ms);
         showHoliday(holiday);
         scene.dataset.decor = H.decorAt(state.ms);
+        const darkness = 1 - P.ramp(state.elevation, -6, 2);
+        fireworksShow.setIntensity(H.fireworksAt(state.ms, state.minute) * darkness);
         const comet = H.cometProgress(holiday, state.minute);
         set("--comet-on", comet === null ? "0" : "1");
         if (comet !== null) {
