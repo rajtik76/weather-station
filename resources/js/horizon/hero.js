@@ -205,6 +205,7 @@ function mount(hero) {
                 ? P.sentence(state) + ", azimuth " + P.figure(state.azimuth) + "°"
                 : moonNote(state, moon, phase),
         );
+        scene.dataset.ready = "";
     }
 
     function detected(name, fallback) {
