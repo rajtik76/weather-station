@@ -118,7 +118,7 @@ it('shows every channel with its day extremes right below the hero', function ()
         ->assertOk()
         ->assertSeeInOrder([
             'Sensor in the shield', '16,48',
-            '>The rest of the balcony</h2>',
+            '>Latest readings</h2>',
             '>Humidity</dt>', '87,84', '%', 'min', '87,00', 'max', '88,00',
             '>Pressure, MSL</dt>', '1 021,39', 'hPa', 'min', '1 021,27', 'max', '1 021,48',
             '>Noise, LAeq</dt>', '59,1', 'dB(A)', 'min', '59,1', 'max', '59,1',
@@ -135,7 +135,7 @@ it('leaves channels the station does not send out of the channels row', function
 
     $this->get(route('overview'))
         ->assertOk()
-        ->assertSeeInOrder(['Sensor in the shield', '16,48', '>The rest of the balcony</h2>', '>Humidity</dt>', '87,84', '>Pressure, MSL</dt>', '1 021,39'], false)
+        ->assertSeeInOrder(['Sensor in the shield', '16,48', '>Latest readings</h2>', '>Humidity</dt>', '87,84', '>Pressure, MSL</dt>', '1 021,39'], false)
         ->assertDontSee('dB(A)')
         ->assertDontSee('lx</span>', false);
 });
@@ -182,12 +182,12 @@ it('updates every readout on the page when a poll brings a new reading', functio
     $this->assertThat([
         'Sensor in the shield', '18,73',
         'rising', '2,25 °C', 'an hour',
-        'The rest of the balcony',
-        'Humidity', '79,12', 'min', '78,55', 'max', '88,00', 'Δ/h', '−8,72',
-        'Pressure, MSL', '1 021,51', 'min', '1 021,27', 'max', '1 021,79', 'Δ/h', '+0,12',
-        'Noise, LAeq', '62,3', 'min', '59,1', 'max', '62,3', 'Δ/h', '+3,2',
-        'Light', '512', 'min', '260', 'max', '533', 'Δ/h', '+246',
+        'Latest readings',
+        'Humidity', '79,12', 'min', '78,55', 'max', '88,00',
         'Dew point', '15,03',
+        'Pressure, MSL', '1 021,51', 'min', '1 021,27', 'max', '1 021,79',
+        'Noise, LAeq', '62,3', 'min', '59,1', 'max', '62,3',
+        'Light', '512', 'min', '260', 'max', '533',
         'Last 24 hours', 'min 16,00 · max 19,37 °C',
     ], new SeeInOrder($overview->html()));
 });
@@ -216,10 +216,10 @@ it('prints temperature, humidity and pressure in the channels to the hundredth',
     $this->get(route('overview'))
         ->assertOk()
         ->assertSeeInOrder([
-            'The rest of the balcony',
-            'Humidity', '48,50', '%', 'min', '44,19', 'max', '93,33', 'Δ/h', '−41,62',
-            'Pressure, MSL', '1 013,71', 'hPa', 'min', '1 013,38', 'max', '1 014,84', 'Δ/h', '−1,06',
+            'Latest readings',
+            'Humidity', '48,50', '%', 'min', '44,19', 'max', '93,33',
             'Dew point', '10,24', '°C',
+            'Pressure, MSL', '1 013,71', 'hPa', 'min', '1 013,38', 'max', '1 014,84',
         ]);
 });
 
@@ -283,7 +283,7 @@ it('reads the light into the hero with the day\'s brightest and darkest sample',
 
     $this->get(route('overview'))
         ->assertOk()
-        ->assertSeeInOrder(['>The rest of the balcony</h2>', '>Light</dt>', '1 235', 'lx', 'min', '0', 'max', '6 100', 'VEML7700 in the shield'], false);
+        ->assertSeeInOrder(['>Latest readings</h2>', '>Light</dt>', '1 235', 'lx', 'min', '0', 'max', '6 100'], false);
 });
 
 it('leaves the light out of the hero for a day without it', function (): void {
@@ -294,7 +294,7 @@ it('leaves the light out of the hero for a day without it', function (): void {
     Livewire::test(Overview::class)
         ->assertDontSee('bg-aux', false)
         ->assertDontSee('>Light</h3>', false)
-        ->assertDontSee('VEML7700 in the shield');
+        ->assertDontSee('>Light</dt>', false);
 });
 
 it('leaves the noise out of the hero for a day without it', function (): void {
@@ -314,8 +314,8 @@ it('draws the last day under each readout', function (): void {
     $html = Livewire::test(Overview::class)->html();
 
     expect($html)->toContain('The last 24 hours in ten-minute windows')
-        ->and(substr_count($html, 'class="hz-reading"'))->toBe(3)
-        ->and(substr_count($html, 'class="hz-spark"'))->toBe(2);
+        ->and(substr_count($html, 'class="hz-reading"'))->toBe(4)
+        ->and(substr_count($html, 'class="hz-spark"'))->toBe(3);
 });
 
 it('says in the noise channel when the microphone hears rain, and nothing otherwise', function (?string $spectrum, string $note): void {
@@ -531,3 +531,22 @@ it('hands the sky the wind heard in the newest window and names it', function (i
     'a rumble of 72 dB' => [7200, 'breeze', 'Windy now'],
     'a quiet 25 Hz band' => [6000, 'calm', null],
 ]);
+
+it('names the wind in the readings row when the microphone listens', function (): void {
+    $this->travelTo(Date::parse('2026-03-15 12:00:00', 'UTC'));
+
+    Measurement::factory()->v4()->create([
+        'timestamp' => now()->subMinutes(10)->getTimestamp(),
+        'data' => (string) fullWindow([1873, 1811, 1937], [7912, 7855, 7999], [98123, 98101, 98150], 6234, [51234, 48800, 53300]),
+    ]);
+
+    $this->get(route('overview'))->assertOk()->assertSeeInOrder(['>Latest readings</h2>', '>Wind</dt>', 'Calm'], false);
+});
+
+it('leaves the wind out of the readings row without a microphone', function (): void {
+    $this->travelTo(Date::parse('2026-03-15 12:00:00', 'UTC'));
+
+    Measurement::factory()->v2()->create(['timestamp' => now()->subMinutes(10)->getTimestamp()]);
+
+    $this->get(route('overview'))->assertOk()->assertDontSee('>Wind</dt>', false);
+});

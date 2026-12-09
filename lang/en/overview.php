@@ -30,19 +30,19 @@ return [
     ],
 
     'channels' => [
-        'heading' => 'The rest of the balcony',
+        'heading' => 'Latest readings',
         'lede' => 'The last 24 hours in ten-minute windows, with the lowest and highest sample of the day.',
         'silent' => 'Missing from the newest window: the figure is the last one read.',
+        'shade' => 'In the shade',
         'dew_point' => 'Dew point',
-        'dew_point_note' => 'From the SHT4x temperature and humidity in the shield.',
-        'notes' => [
-            'h' => 'SHT4x, relative humidity.',
-            'p' => 'BMP280 indoors, reduced to sea level.',
-            'n' => 'INMP441 in the shield.',
-            'n_rain' => 'INMP441 in the shield. Rain heard now.',
-            'n_dry' => 'INMP441 in the shield. No rain heard.',
-            'l' => 'VEML7700 in the shield, behind the louvers.',
+        'wind' => 'Wind',
+        'wind_levels' => [
+            'calm' => 'Calm',
+            'breeze' => 'Breeze',
+            'strong' => 'Strong',
         ],
+        'rain_heard' => 'Rain heard now.',
+        'no_rain_heard' => 'No rain heard.',
     ],
 
     'about' => [

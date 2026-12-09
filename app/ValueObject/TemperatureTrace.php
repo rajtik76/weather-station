@@ -17,6 +17,18 @@ final readonly class TemperatureTrace
         return min([$measuredLow, ...$this->estimates()]);
     }
 
+    /**
+     * Lowest and highest shade estimate of the trace, or null without any.
+     *
+     * @return array{min: float, max: float}|null
+     */
+    public function estimateRange(): ?array
+    {
+        $estimates = $this->estimates();
+
+        return $estimates === [] ? null : ['min' => min($estimates), 'max' => max($estimates)];
+    }
+
     /** @return list<float> */
     private function estimates(): array
     {

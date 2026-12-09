@@ -30,19 +30,19 @@ return [
     ],
 
     'channels' => [
-        'heading' => 'Co dalšího balkon měří',
+        'heading' => 'Poslední měření',
         'lede' => 'Posledních 24 hodin v desetiminutových oknech, s nejnižším a nejvyšším vzorkem dne.',
         'silent' => 'V nejnovějším okně chybí, zobrazená hodnota je poslední naměřená.',
+        'shade' => 'Ve stínu',
         'dew_point' => 'Rosný bod',
-        'dew_point_note' => 'Z teploty a vlhkosti, které měří SHT4x v krytu.',
-        'notes' => [
-            'h' => 'SHT4x, relativní vlhkost.',
-            'p' => 'BMP280 v bytě, přepočteno na hladinu moře.',
-            'n' => 'INMP441 v krytu.',
-            'n_rain' => 'INMP441 v krytu. Právě je slyšet déšť.',
-            'n_dry' => 'INMP441 v krytu. Déšť není slyšet.',
-            'l' => 'VEML7700 v krytu, za lamelami.',
+        'wind' => 'Vítr',
+        'wind_levels' => [
+            'calm' => 'Bezvětří',
+            'breeze' => 'Vánek',
+            'strong' => 'Silný',
         ],
+        'rain_heard' => 'Právě je slyšet déšť.',
+        'no_rain_heard' => 'Déšť není slyšet.',
     ],
 
     'about' => [

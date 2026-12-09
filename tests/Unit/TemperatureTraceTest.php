@@ -25,3 +25,14 @@ it('does not present a previous estimate as the current one', function (): void 
 
     expect($trace->latest())->toBeNull();
 });
+
+it('spans the shade estimates and has no range without one', function (): void {
+    $trace = new TemperatureTrace([
+        ['timestamp' => 0, 'measured' => 12.0, 'estimated' => 10.5, 'reference' => null],
+        ['timestamp' => 600, 'measured' => 12.0, 'estimated' => null, 'reference' => null],
+        ['timestamp' => 1200, 'measured' => 12.0, 'estimated' => 8.25, 'reference' => null],
+    ]);
+
+    expect($trace->estimateRange())->toBe(['min' => 8.25, 'max' => 10.5])
+        ->and(new TemperatureTrace([['timestamp' => 0, 'measured' => 12.0, 'estimated' => null, 'reference' => null]])->estimateRange())->toBeNull();
+});
