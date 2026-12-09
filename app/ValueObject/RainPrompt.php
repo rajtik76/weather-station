@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace App\ValueObject;
 
+use App\Enums\Precipitation;
 use App\Models\RainReport;
 
-/** Discord prompt with ✅/❌ buttons; ✅ = raining for both detector states. */
+/** Discord prompt with ✅/🌨️/❌ buttons; ✅ = raining for both detector states. */
 final readonly class RainPrompt
 {
     private const string BUTTON_PREFIX = 'rain-report';
@@ -14,6 +15,8 @@ final readonly class RainPrompt
     private const int ACTION_ROW = 1;
 
     private const int BUTTON = 2;
+
+    private const int PRIMARY_STYLE = 1;
 
     private const int SUCCESS_STYLE = 3;
 
@@ -30,21 +33,27 @@ final readonly class RainPrompt
             'content' => $this->content(),
             'components' => [[
                 'type' => self::ACTION_ROW,
-                'components' => [$this->button(raining: true), $this->button(raining: false)],
+                'components' => array_map($this->button(...), Precipitation::cases()),
             ]],
         ];
     }
 
     /**
-     * @return ?array{id: int, raining: bool}
+     * @return ?array{id: int, precipitation: Precipitation}
      */
     public static function answer(string $customId): ?array
     {
-        if (preg_match('/^'.self::BUTTON_PREFIX.':(\d+):(yes|no)$/', $customId, $matches) !== 1) {
+        if (preg_match('/^'.self::BUTTON_PREFIX.':(\d+):(yes|snow|no)$/', $customId, $matches) !== 1) {
             return null;
         }
 
-        return ['id' => (int) $matches[1], 'raining' => $matches[2] === 'yes'];
+        $precipitation = match ($matches[2]) {
+            'yes' => Precipitation::Rain,
+            'snow' => Precipitation::Snow,
+            default => Precipitation::None,
+        };
+
+        return ['id' => (int) $matches[1], 'precipitation' => $precipitation];
     }
 
     private function content(): string
@@ -54,24 +63,39 @@ final readonly class RainPrompt
             ? "🌧️ Rain heard at {$at}. Is it raining?"
             : "🌤️ Rain no longer heard at {$at}. Is it raining?";
 
-        return match ($this->report->raining) {
-            true => $question."\nAnswer: ✅ raining",
-            false => $question."\nAnswer: ❌ not raining",
-            null => $question,
-        };
+        $precipitation = $this->report->precipitation;
+
+        return $precipitation === null ? $question : $question."\nAnswer: ".$this->emoji($precipitation).' '.$precipitation->label();
     }
 
     /**
      * @return array<string, mixed>
      */
-    private function button(bool $raining): array
+    private function button(Precipitation $precipitation): array
     {
         return [
             'type' => self::BUTTON,
-            'style' => $raining ? self::SUCCESS_STYLE : self::DANGER_STYLE,
-            'label' => $raining ? 'Raining' : 'Not raining',
-            'emoji' => ['name' => $raining ? '✅' : '❌'],
-            'custom_id' => self::BUTTON_PREFIX.':'.$this->report->id.':'.($raining ? 'yes' : 'no'),
+            'style' => match ($precipitation) {
+                Precipitation::Rain => self::SUCCESS_STYLE,
+                Precipitation::Snow => self::PRIMARY_STYLE,
+                Precipitation::None => self::DANGER_STYLE,
+            },
+            'label' => ucfirst($precipitation->label()),
+            'emoji' => ['name' => $this->emoji($precipitation)],
+            'custom_id' => self::BUTTON_PREFIX.':'.$this->report->id.':'.match ($precipitation) {
+                Precipitation::Rain => 'yes',
+                Precipitation::Snow => 'snow',
+                Precipitation::None => 'no',
+            },
         ];
+    }
+
+    private function emoji(Precipitation $precipitation): string
+    {
+        return match ($precipitation) {
+            Precipitation::Rain => '✅',
+            Precipitation::Snow => '🌨️',
+            Precipitation::None => '❌',
+        };
     }
 }

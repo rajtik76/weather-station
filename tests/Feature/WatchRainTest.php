@@ -61,12 +61,13 @@ it('asks on Discord when the detector starts hearing rain', function (string $lo
     expect($report->source)->toBe(RainReportSource::Detector)
         ->and($report->timestamp)->toBe($window)
         ->and($report->detected)->toBeTrue()
-        ->and($report->raining)->toBeNull()
+        ->and($report->precipitation)->toBeNull()
         ->and($report->discord_message_id)->toBe('1500000000000000001');
     Http::assertSent(fn (Request $request): bool => $request->hasHeader('Authorization', 'Bot testing-bot-token')
         && str_starts_with($request['content'], '🌧️ Rain heard at')
         && $request['components'][0]['components'][0]['custom_id'] === "rain-report:{$report->id}:yes"
-        && $request['components'][0]['components'][1]['custom_id'] === "rain-report:{$report->id}:no");
+        && $request['components'][0]['components'][1]['custom_id'] === "rain-report:{$report->id}:snow"
+        && $request['components'][0]['components'][2]['custom_id'] === "rain-report:{$report->id}:no");
 })->with(['07:01', '12:00', '21:59']);
 
 it('asks again when the detector stops hearing rain', function (): void {
@@ -264,7 +265,7 @@ it('does nothing until Discord is configured', function (): void {
     assertDatabaseCount('rain_reports', 0);
 });
 
-it('registers the rain and dry slash commands', function (): void {
+it('registers the rain, snow and dry slash commands', function (): void {
     Http::preventStrayRequests();
     configureDiscord();
     Http::fake([Discord::BASE_URL.'/applications/1400000000000000000/commands' => Http::response([])]);
@@ -272,5 +273,5 @@ it('registers the rain and dry slash commands', function (): void {
     expect(Artisan::call('discord:register-commands'))->toBe(0);
 
     Http::assertSent(fn (Request $request): bool => $request->method() === 'PUT'
-        && array_column($request->data(), 'name') === ['rain', 'dry']);
+        && array_column($request->data(), 'name') === ['rain', 'snow', 'dry']);
 });

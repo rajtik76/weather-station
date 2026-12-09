@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\Precipitation;
 use App\Enums\RainReportSource;
 use Database\Factories\RainReportFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -19,10 +20,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property RainReportSource $source
  * @property int $timestamp UTC epoch seconds; the window end for a detector report
  * @property ?bool $detected Null when no fresh noise window was at hand
- * @property ?bool $raining Null until the owner answers
+ * @property ?Precipitation $precipitation Null until the owner answers
  * @property ?string $discord_message_id
  */
-#[Fillable(['sensor_id', 'source', 'timestamp', 'detected', 'raining', 'discord_message_id'])]
+#[Fillable(['sensor_id', 'source', 'timestamp', 'detected', 'precipitation', 'discord_message_id'])]
 class RainReport extends Model
 {
     /** @use HasFactory<RainReportFactory> */
@@ -45,7 +46,7 @@ class RainReport extends Model
             'source' => RainReportSource::class,
             'timestamp' => 'integer',
             'detected' => 'boolean',
-            'raining' => 'boolean',
+            'precipitation' => Precipitation::class,
         ];
     }
 }

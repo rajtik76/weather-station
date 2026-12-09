@@ -26,7 +26,7 @@ class RainReportFactory extends Factory
             'source' => RainReportSource::Detector,
             'timestamp' => fake()->dateTimeBetween('-1 month')->getTimestamp(),
             'detected' => true,
-            'raining' => null,
+            'precipitation' => null,
             'discord_message_id' => (string) fake()->numerify('1###############'),
         ];
     }

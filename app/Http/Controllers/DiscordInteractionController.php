@@ -15,7 +15,7 @@ use App\ValueObject\RainPrompt;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** Discord interactions endpoint: /rain, /dry and the ✅/❌ buttons. */
+/** Discord interactions endpoint: /rain, /snow, /dry and the ✅/🌨️/❌ buttons. */
 class DiscordInteractionController extends Controller
 {
     private const int PING = 1;
@@ -76,10 +76,10 @@ class DiscordInteractionController extends Controller
             'source' => RainReportSource::Observer,
             'timestamp' => $now,
             'detected' => $heard,
-            'raining' => $command->raining(),
+            'precipitation' => $command->precipitation(),
         ]);
 
-        $logged = ($command->raining() ? 'Logged: raining at ' : 'Logged: not raining at ').LocalTime::of($now)->stamp().'.';
+        $logged = 'Logged: '.$command->precipitation()->label().' at '.LocalTime::of($now)->stamp().'.';
         $detector = match ($heard) {
             true => ' The detector hears rain.',
             false => ' The detector hears none.',
@@ -98,7 +98,7 @@ class DiscordInteractionController extends Controller
             return $this->reply('This report no longer exists.');
         }
 
-        $report->update(['raining' => $answer['raining']]);
+        $report->update(['precipitation' => $answer['precipitation']]);
 
         return response()->json(['type' => self::UPDATE_MESSAGE, 'data' => new RainPrompt($report)->message()]);
     }

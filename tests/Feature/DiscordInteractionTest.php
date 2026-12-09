@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Precipitation;
 use App\Enums\ProtocolVersion;
 use App\Enums\RainReportSource;
 use App\Models\Measurement;
@@ -64,7 +65,7 @@ it('answers Discord\'s ping', function (): void {
     discordInteraction(['type' => 1])->assertOk()->assertExactJson(['type' => 1]);
 });
 
-it('logs the owner\'s report next to what the detector hears', function (string $command, bool $raining, string $logged): void {
+it('logs the owner\'s report next to what the detector hears', function (string $command, Precipitation $precipitation, string $logged): void {
     freezeTime();
     $sensor = Sensor::factory()->create();
     Measurement::factory()->for($sensor)->create([
@@ -84,10 +85,11 @@ it('logs the owner\'s report next to what the detector hears', function (string 
         ->and($report->source)->toBe(RainReportSource::Observer)
         ->and($report->timestamp)->toBe(now()->getTimestamp())
         ->and($report->detected)->toBeFalse()
-        ->and($report->raining)->toBe($raining);
+        ->and($report->precipitation)->toBe($precipitation);
 })->with([
-    'rain' => ['rain', true, 'Logged: raining at '],
-    'dry' => ['dry', false, 'Logged: not raining at '],
+    'rain' => ['rain', Precipitation::Rain, 'Logged: raining at '],
+    'snow' => ['snow', Precipitation::Snow, 'Logged: snowing at '],
+    'dry' => ['dry', Precipitation::None, 'Logged: not raining at '],
 ]);
 
 it('logs the owner\'s report without a detector reading when the station is silent', function (): void {
@@ -105,19 +107,21 @@ it('logs the owner\'s report without a detector reading when the station is sile
     expect(RainReport::query()->sole()->detected)->toBeNull();
 });
 
-it('records the answer and marks it in the message, keeping the buttons for a change of mind', function (string $button, bool $raining, string $answer): void {
+it('records the answer and marks it in the message, keeping the buttons for a change of mind', function (string $button, Precipitation $precipitation, string $answer): void {
     $report = RainReport::factory()->create(['timestamp' => 1792606140, 'detected' => true]);
 
     $response = discordInteraction(['type' => 3, 'data' => ['custom_id' => "rain-report:{$report->id}:{$button}"]])->assertOk();
 
-    expect($report->refresh()->raining)->toBe($raining);
+    expect($report->refresh()->precipitation)->toBe($precipitation);
     $response->assertJsonPath('type', 7)
         ->assertJsonPath('data.content', '🌧️ Rain heard at '.LocalTime::of(1792606140)->stamp().". Is it raining?\nAnswer: ".$answer)
         ->assertJsonPath('data.components.0.components.0.custom_id', "rain-report:{$report->id}:yes")
-        ->assertJsonPath('data.components.0.components.1.custom_id', "rain-report:{$report->id}:no");
+        ->assertJsonPath('data.components.0.components.1.custom_id', "rain-report:{$report->id}:snow")
+        ->assertJsonPath('data.components.0.components.2.custom_id', "rain-report:{$report->id}:no");
 })->with([
-    'confirmed' => ['yes', true, '✅ raining'],
-    'refuted' => ['no', false, '❌ not raining'],
+    'confirmed' => ['yes', Precipitation::Rain, '✅ raining'],
+    'snow instead' => ['snow', Precipitation::Snow, '🌨️ snowing'],
+    'refuted' => ['no', Precipitation::None, '❌ not raining'],
 ]);
 
 it('tells the owner when the answered report is gone', function (): void {
@@ -131,7 +135,7 @@ it('rejects an interaction it does not handle', function (array $payload): void 
 
     assertDatabaseCount('rain_reports', 0);
 })->with([
-    'unknown command' => [['type' => 2, 'data' => ['name' => 'snow']]],
+    'unknown command' => [['type' => 2, 'data' => ['name' => 'hail']]],
     'autocomplete' => [['type' => 4]],
 ]);
 
@@ -143,7 +147,7 @@ it('takes reports only from the rain channel', function (array $payload): void {
         ->assertOk()
         ->assertExactJson(['type' => 4, 'data' => ['content' => 'Rain reports are taken only in the rain channel.', 'flags' => 64]]);
 
-    expect(RainReport::query()->sole()->raining)->toBeNull();
+    expect(RainReport::query()->sole()->precipitation)->toBeNull();
 })->with([
     'command' => [['type' => 2, 'data' => ['name' => 'rain']]],
     'button' => [['type' => 3, 'data' => ['custom_id' => 'rain-report:{id}:no']]],
