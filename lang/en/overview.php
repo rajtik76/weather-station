@@ -34,13 +34,6 @@ return [
         'lede' => 'The last 24 hours in ten-minute windows, with the lowest and highest sample of the day.',
         'silent' => 'Missing from the newest window: the figure is the last one read.',
         'shade' => 'In the shade',
-        'dew_point' => 'Dew point',
-        'wind' => 'Wind',
-        'wind_levels' => [
-            'calm' => 'Calm',
-            'breeze' => 'Breeze',
-            'strong' => 'Strong',
-        ],
         'rain_heard' => 'Rain heard now.',
         'no_rain_heard' => 'No rain heard.',
     ],

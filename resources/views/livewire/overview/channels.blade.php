@@ -8,7 +8,7 @@
     null => '',
 })
 
-@if ($this->channels !== [] || $this->dewPoint !== null)
+@if ($this->channels !== [])
     <x-horizon.section aria-labelledby="readings-h">
         <x-horizon.heading id="readings-h">{{ __('overview.channels.heading') }}</x-horizon.heading>
         <p class="hz-lede">{{ __('overview.channels.lede') }}</p>
@@ -30,12 +30,6 @@
                         <br>{{ $rainNote }}
                     @endif
                 </x-horizon.reading>
-                @if ($channel === \App\Enums\Channel::Humidity && $this->dewPoint !== null)
-                    <x-horizon.reading icon="dew-point" :label="__('overview.channels.dew_point')" :value="$celsius->format($this->dewPoint)" :unit="$celsius->unit()" />
-                @endif
-                @if ($channel === \App\Enums\Channel::Pressure && isset($this->metrics[\App\Enums\Channel::Noise->value]) && ! $this->isSilent)
-                    <x-horizon.reading icon="wind" :label="__('overview.channels.wind')" :value="__('overview.channels.wind_levels.'.($this->windIntensity?->value ?? 'calm'))" />
-                @endif
             @endforeach
         </dl>
     </x-horizon.section>

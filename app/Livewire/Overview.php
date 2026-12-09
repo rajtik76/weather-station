@@ -34,7 +34,6 @@ use Livewire\Attributes\Title;
  * @property-read list<DayRow> $lastDay
  * @property-read array<string, Figures> $metrics
  * @property-read list<Channel> $channels
- * @property-read ?float $dewPoint
  * @property-read TemperatureTrace $temperatureTrace
  * @property-read ?bool $rainHeard
  * @property-read ?RainSpell $rainNow
@@ -146,12 +145,6 @@ class Overview extends StationPage
             [Channel::Noise, Channel::Light],
             fn (Channel $channel): bool => isset($this->metrics[$channel->value]) && ($newest[$channel->value] ?? null) === null,
         ));
-    }
-
-    #[Computed]
-    public function dewPoint(): ?float
-    {
-        return $this->newestMeasurement === null ? null : Readout::of($this->newestMeasurement->data)->dewPoint();
     }
 
     /** Pauses shorter than RainHearing::DRY_SPELL_SECONDS belong to the same rain, as in rain:watch. */

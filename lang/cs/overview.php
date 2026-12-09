@@ -34,13 +34,6 @@ return [
         'lede' => 'Posledních 24 hodin v desetiminutových oknech, s nejnižším a nejvyšším vzorkem dne.',
         'silent' => 'V nejnovějším okně chybí, zobrazená hodnota je poslední naměřená.',
         'shade' => 'Ve stínu',
-        'dew_point' => 'Rosný bod',
-        'wind' => 'Vítr',
-        'wind_levels' => [
-            'calm' => 'Bezvětří',
-            'breeze' => 'Vánek',
-            'strong' => 'Silný',
-        ],
         'rain_heard' => 'Právě je slyšet déšť.',
         'no_rain_heard' => 'Déšť není slyšet.',
     ],
