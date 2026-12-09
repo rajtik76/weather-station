@@ -1,3 +1,3 @@
-<section {{ $attributes->class('hz-wrap hz-gutter hz-section') }}>
+<section {{ $attributes->class('hz-gutter hz-section') }}>
     {{ $slot }}
 </section>

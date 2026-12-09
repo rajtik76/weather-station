@@ -60,14 +60,8 @@
 
 @utility page-wrap {
     margin-inline: auto;
-    max-width: 1200px;
-    padding-inline: 16px;
-    @media (width >= 40rem) {
-        padding-inline: 24px;
-    }
-    @media (width >= 64rem) {
-        padding-inline: 40px;
-    }
+    max-width: var(--page-max);
+    padding-inline: var(--gutter);
 }
 
 @utility label-mono {

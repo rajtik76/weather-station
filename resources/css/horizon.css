@@ -24,6 +24,9 @@
     --moon-lit: 0.5;
     --day-ui: 1;
     --daylight: 1;
+    --page-max: 80rem;
+    --gutter: clamp(1.25rem, 4.5vw, 4rem);
+    --edge: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
 }
 
 .hz-serif {
@@ -52,7 +55,7 @@
     padding-bottom: calc(var(--strip) + var(--city-w) * 0.17);
 }
 .hz-gutter {
-    padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+    padding-inline: var(--edge);
 }
 
 /* scene */
@@ -1177,7 +1180,7 @@
 .hz-today {
     position: absolute;
     top: 6.4rem;
-    right: clamp(1.25rem, 4.5vw, 4rem);
+    right: var(--edge);
     z-index: 1;
     margin: 0;
     text-align: right;
@@ -1222,7 +1225,7 @@
 .hz-mock {
     position: absolute;
     top: 18.5rem;
-    right: clamp(1.25rem, 4.5vw, 4rem);
+    right: var(--edge);
     z-index: 1;
     display: grid;
     gap: 0.45rem;
@@ -1254,7 +1257,7 @@
 }
 .hz-copy {
     padding-top: clamp(1rem, 5vh, 3.5rem);
-    max-width: 62rem;
+    max-width: calc(62rem + 2 * (var(--edge) - var(--gutter)));
     animation: hz-arrive 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.15s;
 }
 @keyframes hz-arrive {
@@ -1461,10 +1464,6 @@
 /* page below the hero */
 .hz-main {
     background: linear-gradient(rgb(var(--near)), var(--bg) 22rem);
-}
-.hz-wrap {
-    max-width: 78rem;
-    margin-inline: auto;
 }
 .hz-section {
     padding-block: clamp(4rem, 9vw, 8rem);
@@ -1730,7 +1729,7 @@
     }
     .hz-today {
         position: static;
-        padding: 0.25rem clamp(1.25rem, 4.5vw, 4rem) 0;
+        padding: 0.25rem var(--gutter) 0;
         text-align: left;
         display: flex;
         flex-wrap: wrap;
@@ -1756,7 +1755,7 @@
         position: static;
         width: auto;
         max-width: 22rem;
-        margin: 0.75rem clamp(1.25rem, 4.5vw, 4rem) 0;
+        margin: 0.75rem var(--gutter) 0;
     }
     .hz-copy {
         padding-top: 1rem;

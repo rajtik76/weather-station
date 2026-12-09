@@ -1,7 +1,7 @@
 @props(['year'])
 
 <footer class="hz-footer">
-    <div class="hz-wrap hz-gutter">
+    <div class="hz-gutter">
         {{ $slot }}
         <p class="hz-sign">{{ __('site.footer.sign') }}</p>
         <div class="mt-4 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
