@@ -109,3 +109,15 @@ it('previews every page with the Open Graph image when shared', function (string
 
     expect(public_path('og.png'))->toBeReadableFile();
 })->with(['overview', 'charts', 'comparison']);
+
+it('sweeps the sky from midnight on the overview only', function (string $route, bool $sweeps): void {
+    $response = $this->get(route($route))->assertOk();
+
+    $sweeps
+        ? $response->assertSee('data-intro', false)
+        : $response->assertDontSee('data-intro', false);
+})->with([
+    'overview' => ['overview', true],
+    'charts' => ['charts', false],
+    'comparison' => ['comparison', false],
+]);

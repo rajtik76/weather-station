@@ -260,9 +260,9 @@ function scatter(count, seed = 7) {
 }
 
 /**
- * Runs the hero: a sweep from midnight to now on load, then real time, a time lapse or a scrubbed minute.
+ * Runs the hero: a sweep from midnight to now on load unless `intro` is false, then real time, a time lapse or a scrubbed minute.
  *
- * @param {{root: HTMLElement, render: Function, range?: HTMLInputElement, play?: HTMLElement, now?: HTMLElement, introMs?: number, loopMs?: number}} options
+ * @param {{root: HTMLElement, render: Function, range?: HTMLInputElement, play?: HTMLElement, now?: HTMLElement, intro?: boolean, introMs?: number, loopMs?: number}} options
  */
 function clock(options) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -387,7 +387,11 @@ function clock(options) {
         }
     }
 
-    intro();
+    if (options.intro === false) {
+        live();
+    } else {
+        intro();
+    }
 
     return { live, play, scrub, setOffset, today: () => today };
 }

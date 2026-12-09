@@ -259,6 +259,7 @@ function mount(hero) {
         range: find("scrub"),
         play: find("play"),
         now: find("now"),
+        intro: hero.hasAttribute("data-intro"),
     });
 
     if (holidayPick) {
