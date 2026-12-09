@@ -1120,6 +1120,31 @@
     font-size: 0.875rem;
     color: rgb(238 242 253 / 0.72);
 }
+.hz-langs {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+.hz-langs a {
+    display: inline-block;
+    padding: 0.3rem 0.45rem;
+    border-radius: 0.4rem;
+    text-decoration: none;
+    color: rgb(238 242 253 / 0.6);
+    transition: color 0.2s ease;
+}
+.hz-langs a:hover {
+    color: var(--ink);
+}
+.hz-langs a[aria-current] {
+    color: var(--ink);
+    background: rgb(238 242 253 / 0.12);
+}
 .hz-burger {
     display: none;
     place-items: center;

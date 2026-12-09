@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+
 const numberFormats = new Map();
 
 export function formatNumber(value, decimals) {
@@ -15,7 +17,9 @@ export function formatNumber(value, decimals) {
 }
 
 export function formatValue(value, channel) {
-    return value === null ? "n/a" : `${formatNumber(value, channel.decimals)} ${channel.unit}`;
+    return value === null
+        ? t("not_available")
+        : `${formatNumber(value, channel.decimals)} ${channel.unit}`;
 }
 
 export function formatStamp(wallClockMs) {
@@ -29,12 +33,12 @@ export function formatStamp(wallClockMs) {
 }
 
 export function formatLevel(value, unit) {
-    return value === null ? "n/a" : `${formatNumber(value, 1)} ${unit}`;
+    return value === null ? t("not_available") : `${formatNumber(value, 1)} ${unit}`;
 }
 
 export function formatLux(value) {
     if (value === null) {
-        return "n/a";
+        return t("not_available");
     }
 
     const decimals = value < 10 ? 2 : value < 100 ? 1 : 0;

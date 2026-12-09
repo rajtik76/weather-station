@@ -1,29 +1,29 @@
 {{-- Outside production only: previews a holiday, rain, snow or wind on the sky. The page data stays real. --}}
 <div class="hz-mock" wire:ignore>
-    <p>Preview controls, not shown in production</p>
-    <label>Holiday <select class="hz-select" data-holiday-pick><option value="">Today's date</option></select></label>
-    <label>Rain
+    <p>{{ __('site.preview.title') }}</p>
+    <label>{{ __('site.preview.holiday') }} <select class="hz-select" data-holiday-pick><option value="">{{ __('site.preview.today') }}</option></select></label>
+    <label>{{ __('site.preview.rain') }}
         <select class="hz-select" data-rain-pick>
-            <option value="detected">As detected</option>
-            <option value="none">None</option>
-            <option value="light">Light rain</option>
-            <option value="heavy">Heavy rain</option>
+            <option value="detected">{{ __('site.preview.as_detected') }}</option>
+            <option value="none">{{ __('site.preview.none') }}</option>
+            <option value="light">{{ __('site.preview.light_rain') }}</option>
+            <option value="heavy">{{ __('site.preview.heavy_rain') }}</option>
         </select>
     </label>
-    <label>Falls as
+    <label>{{ __('site.preview.falls_as') }}
         <select class="hz-select" data-fall-pick>
-            <option value="detected">As detected</option>
-            <option value="rain">Rain</option>
-            <option value="sleet">Sleet</option>
-            <option value="snow">Snow</option>
+            <option value="detected">{{ __('site.preview.as_detected') }}</option>
+            <option value="rain">{{ __('site.preview.rain') }}</option>
+            <option value="sleet">{{ __('site.preview.sleet') }}</option>
+            <option value="snow">{{ __('site.preview.snow') }}</option>
         </select>
     </label>
-    <label>Wind
+    <label>{{ __('site.preview.wind') }}
         <select class="hz-select" data-wind-pick>
-            <option value="detected">As detected</option>
-            <option value="calm">Calm</option>
-            <option value="breeze">Breeze</option>
-            <option value="strong">Strong wind</option>
+            <option value="detected">{{ __('site.preview.as_detected') }}</option>
+            <option value="calm">{{ __('site.preview.calm') }}</option>
+            <option value="breeze">{{ __('site.preview.breeze') }}</option>
+            <option value="strong">{{ __('site.preview.strong_wind') }}</option>
         </select>
     </label>
     <p class="hz-mock-hint" data-holiday-hint hidden></p>

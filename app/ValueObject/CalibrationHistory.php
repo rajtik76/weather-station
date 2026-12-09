@@ -45,7 +45,7 @@ final readonly class CalibrationHistory
                 'in_use_from' => $span['from'] ?? null,
                 'in_use_until' => $span['until'] ?? null,
                 'in_use_now' => $span !== null && $span['from'] <= $now && ($span['until'] === null || $now < $span['until']),
-                'judged_against' => $calibration->feature_version >= ShadeReference::SINCE_FEATURE_VERSION ? 'Shade reference' : 'Mikulka',
+                'judged_against' => $calibration->feature_version >= ShadeReference::SINCE_FEATURE_VERSION ? __('comparison.history.references.shade') : __('comparison.history.references.mikulka'),
             ];
         }
 

@@ -47,7 +47,7 @@ use Livewire\Attributes\Url;
  * @property-read list<Transmission> $recentTransmissions
  * @property-read list<Mark> $stationEvents
  */
-#[Title('Balcony Station Charts')]
+#[Title('charts.title')]
 class Charts extends StationPage
 {
     /** @return list<array{0: int, 1: int, 2: ?float}> */

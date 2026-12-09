@@ -1,7 +1,7 @@
 @php($page ??= 'overview')
 {{-- The menu folds behind a button on phones. Alpine owns the open state; wire:ignore.self keeps a poll's morph off its attributes. --}}
 <div class="hz-nav hz-gutter" x-data="{ open: false }" x-on:keydown.escape.window="open = false">
-    <a href="{{ route('overview', $this->sensorQuery()) }}" class="hz-brand" aria-label="Balcony Station, overview"><b>Balcony Station</b><span>Plzeň</span></a>
+    <a href="{{ $this->pageUrl('overview') }}" class="hz-brand" aria-label="{{ __('site.nav.brand') }}"><b>{{ __('site.name') }}</b><span>{{ __('site.place') }}</span></a>
     <button
         type="button"
         wire:ignore.self
@@ -10,23 +10,23 @@
         aria-controls="site-menu"
         aria-expanded="false"
         x-bind:aria-expanded="open ? 'true' : 'false'"
-        aria-label="Menu"
+        aria-label="{{ __('site.nav.menu') }}"
     >
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path x-show="! open" d="M4 7h16M4 12h16M4 17h16" />
             <path x-show="open" x-cloak d="M6 6l12 12M18 6L6 18" />
         </svg>
     </button>
-    <nav id="site-menu" aria-label="Main" class="hz-menu" wire:ignore.self x-bind:class="{ 'is-open': open }">
+    <nav id="site-menu" aria-label="{{ __('site.nav.main') }}" class="hz-menu" wire:ignore.self x-bind:class="{ 'is-open': open }">
         <ul class="hz-links">
-            <li><a href="{{ route('overview', $this->sensorQuery()) }}" @if ($page === 'overview') aria-current="page" @endif>Overview</a></li>
-            <li><a href="{{ route('charts', $this->sensorQuery()) }}" @if ($page === 'charts') aria-current="page" @endif>Charts</a></li>
-            <li><a href="{{ route('comparison', $this->sensorQuery()) }}" @if ($page === 'comparison') aria-current="page" @endif>Reference</a></li>
+            @foreach (['overview', 'charts', 'comparison'] as $link)
+                <li><a href="{{ $this->pageUrl($link) }}" @if ($page === $link) aria-current="page" @endif>{{ __('site.nav.'.$link) }}</a></li>
+            @endforeach
         </ul>
         @if ($this->hasSensorChoice)
             <label class="hz-sensor-pick">
-                <span>Sensor</span>
-                <select wire:model.live="sensor" class="hz-select cursor-pointer" aria-label="Choose a sensor">
+                <span>{{ __('site.nav.sensor') }}</span>
+                <select wire:model.live="sensor" class="hz-select cursor-pointer" aria-label="{{ __('site.nav.choose_sensor') }}">
                     @foreach ($this->sensors as $option)
                         <option value="{{ $option->slug }}">{{ $option->name }}</option>
                     @endforeach
@@ -38,12 +38,17 @@
                 wire:key="newest-{{ $this->newestMeasurement->timestamp }}"
                 @class(['hz-live hz-glass arrival', 'just-arrived' => $readingArrived ?? false])
                 @if ($this->isSilent) data-silent @endif
-                title="Newest reading from the station"
+                title="{{ __('site.nav.newest_reading') }}"
             >
                 <i aria-hidden="true"></i>
-                <span>{{ $this->isSilent ? 'Silent' : 'Live' }}, {{ $this->measuredAgo }}</span>
+                <span>{{ __($this->isSilent ? 'site.nav.silent' : 'site.nav.live', ['ago' => $this->measuredAgo]) }}</span>
                 <small>{{ $this->measuredAt }}</small>
             </p>
         @endif
+        <ul class="hz-langs" aria-label="{{ __('site.nav.language') }}">
+            @foreach (\App\Enums\Locale::cases() as $locale)
+                <li><a href="{{ $this->pageUrl($page, $locale) }}" hreflang="{{ $locale->value }}" lang="{{ $locale->value }}" title="{{ $locale->nativeName() }}" @if ($locale === \App\Enums\Locale::current()) aria-current="true" @endif>{{ $locale->code() }}</a></li>
+            @endforeach
+        </ul>
     </nav>
 </div>

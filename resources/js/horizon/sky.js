@@ -2,6 +2,8 @@
  * The Horizon sky: sun and moon over Plzeň, the day clock and the skyline drawing.
  */
 
+import { pageLocale, t } from "../i18n";
+
 const SITE = { latitude: 49.733242, longitude: 13.399911, zone: "Europe/Prague" };
 const VIEW = { azimuthMin: 40, azimuthMax: 320, elevationMax: 66 };
 const RAD = Math.PI / 180;
@@ -209,21 +211,21 @@ const COMPASS = [
 ];
 
 function compass(azimuth) {
-    return COMPASS[Math.round(azimuth / 45) % 8];
+    return t(`sky.compass.${COMPASS[Math.round(azimuth / 45) % 8]}`);
 }
 
 function phase(state) {
     if (state.elevation < -6) {
-        return "Night";
+        return t("sky.night");
     }
     if (state.elevation < HORIZON_DIP) {
-        return state.rising ? "Dawn" : "Dusk";
+        return t(state.rising ? "sky.dawn" : "sky.dusk");
     }
     if (state.elevation < 6) {
-        return state.rising ? "Sunrise" : "Sunset";
+        return t(state.rising ? "sky.sunrise" : "sky.sunset");
     }
 
-    return "Daylight";
+    return t("sky.daylight");
 }
 
 /** "Sun 14° up in the south-west" or "Sun 23° below the horizon". */
@@ -231,8 +233,8 @@ function sentence(state) {
     const degrees = figure(Math.abs(state.elevation)) + "°";
 
     return state.up
-        ? `Sun ${degrees} up in the ${compass(state.azimuth)}`
-        : `Sun ${degrees} below the horizon`;
+        ? t("sky.sun_up", { degrees, direction: compass(state.azimuth) })
+        : t("sky.sun_down", { degrees });
 }
 
 function random(seed) {
@@ -370,7 +372,7 @@ function skyline(slots = {}) {
         `<g class="sk-smoke"><circle cx="695" cy="262" r="5"/><circle cx="695" cy="262" r="5"/><circle cx="695" cy="262" r="5"/></g>` +
         `<g class="sk-lights sk-mid-lights">${midLights}</g>` +
         `<g class="sk-beacons"><circle cx="356" cy="197" r="2.2"/><circle cx="1527" cy="224" r="2.2"/><circle cx="1155" cy="260" r="2"/></g>` +
-        `<g class="sk-station"><title>Balcony Station</title><circle class="sk-station-ring" cx="112" cy="306" r="4"/><circle class="sk-station-ring" cx="112" cy="306" r="4"/><circle class="sk-station-dot" cx="112" cy="306" r="3.4"/></g>` +
+        `<g class="sk-station"><title>${t("site_name")}</title><circle class="sk-station-ring" cx="112" cy="306" r="4"/><circle class="sk-station-ring" cx="112" cy="306" r="4"/><circle class="sk-station-dot" cx="112" cy="306" r="3.4"/></g>` +
         (slots.mid ?? "") +
         `<g class="sk-near">${landmarks}${near}</g>` +
         `<g class="sk-lights sk-near-lights">${nearLights}</g>` +
@@ -641,20 +643,20 @@ function moon(ms) {
 }
 
 const MOON_PHASES = [
-    [0.03, "New moon"],
-    [0.22, "Waxing crescent"],
-    [0.28, "First quarter"],
-    [0.47, "Waxing gibbous"],
-    [0.53, "Full moon"],
-    [0.72, "Waning gibbous"],
-    [0.78, "Last quarter"],
-    [0.97, "Waning crescent"],
+    [0.03, "new"],
+    [0.22, "waxing-crescent"],
+    [0.28, "first-quarter"],
+    [0.47, "waxing-gibbous"],
+    [0.53, "full"],
+    [0.72, "waning-gibbous"],
+    [0.78, "last-quarter"],
+    [0.97, "waning-crescent"],
 ];
 
 function moonPhaseName(phase) {
     const match = MOON_PHASES.find(([limit]) => phase < limit);
 
-    return match ? match[1] : "New moon";
+    return t(`sky.moon_phases.${match ? match[1] : "new"}`);
 }
 
 /** Lit part of a disc centred on 0,0 with the bright limb pointing up; rotate it by -limb degrees. */
@@ -725,11 +727,12 @@ function timeLabel(ms) {
 
 const calendarParts = new Intl.DateTimeFormat("en-GB", {
     timeZone: SITE.zone,
-    weekday: "long",
     day: "numeric",
     month: "numeric",
     year: "numeric",
 });
+
+const weekdayName = new Intl.DateTimeFormat(pageLocale(), { timeZone: SITE.zone, weekday: "long" });
 
 /** @returns {{weekday: string, date: string, day: number, month: number, year: number}} date in the page's j.n.Y style */
 function calendar(ms) {
@@ -739,7 +742,7 @@ function calendar(ms) {
     }
 
     return {
-        weekday: parts.weekday,
+        weekday: weekdayName.format(new Date(ms)),
         date: `${Number(parts.day)}.${Number(parts.month)}.${parts.year}`,
         day: Number(parts.day),
         month: Number(parts.month),

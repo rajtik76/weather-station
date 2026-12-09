@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { formatLux, formatNumber } from "../format";
 import { lightAxis, plottedLux } from "../light-scale";
 import { LIGHT_COLUMN } from "../rows";
@@ -10,16 +11,19 @@ function lightColour() {
 
 function lightLines(row) {
     if (row[LIGHT_COLUMN.mean] === null) {
-        return [{ label: "Light", value: "n/a", strong: true }];
+        return [{ label: t("channels.light"), value: t("not_available"), strong: true }];
     }
 
     return [
         {
-            label: "Light",
+            label: t("channels.light"),
             value: formatLux(row[LIGHT_COLUMN.mean]),
             colour: lightColour(),
             strong: true,
-            detail: `${formatLux(row[LIGHT_COLUMN.min])} to ${formatLux(row[LIGHT_COLUMN.max])}`,
+            detail: t("range", {
+                from: formatLux(row[LIGHT_COLUMN.min]),
+                to: formatLux(row[LIGHT_COLUMN.max]),
+            }),
         },
     ];
 }
@@ -66,7 +70,7 @@ function lightOption(strip, colours) {
             },
             {
                 type: "line",
-                name: "Light",
+                name: t("channels.light"),
                 showSymbol: false,
                 lineStyle: { width: 1.5, color: colour },
                 itemStyle: { color: colour },

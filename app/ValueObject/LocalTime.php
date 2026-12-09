@@ -42,7 +42,7 @@ final readonly class LocalTime
     public function ago(): string
     {
         return $this->timestamp > CarbonImmutable::now()->getTimestamp()
-            ? 'just now'
+            ? __('site.just_now')
             : $this->moment()->diffForHumans();
     }
 

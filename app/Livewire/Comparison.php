@@ -28,7 +28,7 @@ use Livewire\Attributes\Url;
  * @property-read list<HistoryRow> $modelHistory
  * @property-read ?TemperatureCalibration $latestCandidate
  */
-#[Title('Balcony Station · Shade reference')]
+#[Title('comparison.title')]
 class Comparison extends StationPage
 {
     #[Url]

@@ -3,11 +3,11 @@
 <x-horizon.section aria-labelledby="about-h">
     <div class="hz-story">
         <div class="hz-prose">
-            <x-horizon.heading id="about-h">Measuring the air beyond the shield</x-horizon.heading>
-            <p class="hz-question">How closely can this balcony station estimate outdoor air temperature after correcting for heating inside its radiation shield?</p>
-            <p>An ESP32 on an east-facing balcony in Plzeň records temperature and humidity with an SHT4x in a radiation shield, and pressure with a BMP280 indoors. It samples every 30 seconds and sends a ten-minute summary. Light and sound are recorded alongside these measurements.</p>
-            <p>Every sunny morning the sun warms the shield and the sensor with it. The shade estimate subtracts that heating with a correction calibrated for this shield and its position on the balcony. It appears only when a valid calibration and enough light history are available.</p>
-            <a class="hz-link" href="{{ route('charts', $this->sensorQuery()) }}">Explore the measurement history</a>
+            <x-horizon.heading id="about-h">{{ __('overview.about.heading') }}</x-horizon.heading>
+            <p class="hz-question">{{ __('overview.about.question') }}</p>
+            <p>{{ __('overview.about.station') }}</p>
+            <p>{{ __('overview.about.correction') }}</p>
+            <a class="hz-link" href="{{ $this->pageUrl('charts') }}">{{ __('overview.about.explore') }}</a>
         </div>
 
         @if ($temperature !== null)
@@ -19,14 +19,14 @@
             @php($ticks = \App\ValueObject\Trace::ticks($traceLow, $traceHigh, fn (float $value): float => \App\ValueObject\Trace::levelOf($value, $traceLow, $traceHigh), [0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0]))
             <figure class="hz-card m-0">
                 <div class="hz-card-head">
-                    <h3>Last 24 hours</h3>
+                    <h3>{{ __('overview.about.last_day') }}</h3>
                     <div class="hz-legend">
-                        <span><i style="background: var(--ref)"></i>Shade estimate</span>
-                        <span><i style="background: var(--ch1)"></i>Sensor reading</span>
+                        <span><i style="background: var(--ref)"></i>{{ __('overview.about.shade_estimate') }}</span>
+                        <span><i style="background: var(--ch1)"></i>{{ __('overview.about.sensor_reading') }}</span>
                         <span>min {{ $celsius->format($temperature['dayMin']) }} · max {{ $celsius->format($temperature['dayMax']) }} {{ $celsius->unit() }}</span>
                     </div>
                 </div>
-                <div class="hz-plot" role="img" aria-label="Temperature over the last 24 hours, between {{ $celsius->format($temperature['dayMin']) }} and {{ $celsius->format($temperature['dayMax']) }} {{ $celsius->unit() }}, now {{ $celsius->format($temperature['now']) }} {{ $celsius->unit() }}.">
+                <div class="hz-plot" role="img" aria-label="{{ __('overview.about.plot_label', ['min' => $celsius->format($temperature['dayMin']), 'max' => $celsius->format($temperature['dayMax']), 'now' => $celsius->format($temperature['now']), 'unit' => $celsius->unit()]) }}">
                     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                         @foreach ($ticks as $tick)
                             <line class="hz-plot-grid" x1="0" x2="100" y1="{{ $tick['y'] }}" y2="{{ $tick['y'] }}" />
@@ -41,8 +41,8 @@
                     @endforeach
                     <span class="hz-plot-now" style="left: {{ $newest['x'] }}%; top: {{ $newest['y'] }}%; background: var(--ch1)" aria-hidden="true"></span>
                 </div>
-                <div class="hz-plot-axis"><span>24 h ago</span><span>now</span></div>
-                <p class="hz-card-note">Measured inside the radiation shield, {{ $celsius->unit() }}. The shade estimate subtracts the modelled heating of the shield. <a href="{{ route('comparison', $this->sensorQuery()) }}" class="link-ink">Compare with the shade reference</a>.</p>
+                <div class="hz-plot-axis"><span>{{ __('overview.about.day_ago') }}</span><span>{{ __('overview.about.now') }}</span></div>
+                <p class="hz-card-note">{{ __('overview.about.plot_note', ['unit' => $celsius->unit()]) }} <a href="{{ $this->pageUrl('comparison') }}" class="link-ink">{{ __('overview.about.compare') }}</a>.</p>
             </figure>
         @endif
     </div>

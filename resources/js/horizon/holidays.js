@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { PlzenSky } from "./sky";
 
 /**
@@ -6,7 +7,7 @@ import { PlzenSky } from "./sky";
  */
 
 const P = PlzenSky;
-const NIGHT_HINT = "Fireworks show after dark, press Play the day.";
+const NIGHT_HINT = t("holiday_night_hint");
 const RED = "#d7141a";
 const BLUE = "#11457e";
 const WHITE = "#ffffff";
@@ -20,7 +21,7 @@ const FIXED = [
         key: "new-year",
         day: 1,
         month: 1,
-        name: "New Year's Day, Restoration Day of the Czech State",
+        name: t("holidays.new-year"),
         parts: ["flags", "chimneySweep", "fireworks"],
         hint: NIGHT_HINT,
     },
@@ -28,64 +29,70 @@ const FIXED = [
         key: "labour-day",
         day: 1,
         month: 5,
-        name: "May Day",
+        name: t("holidays.labour-day"),
         parts: ["blossom", "maypole", "lovers"],
     },
-    { key: "victory-day", day: 8, month: 5, name: "Victory Day", parts: ["alliedFlags", "jeep"] },
+    {
+        key: "victory-day",
+        day: 8,
+        month: 5,
+        name: t("holidays.victory-day"),
+        parts: ["alliedFlags", "jeep"],
+    },
     {
         key: "cyril-methodius",
         day: 5,
         month: 7,
-        name: "Saints Cyril and Methodius Day",
+        name: t("holidays.cyril-methodius"),
         parts: ["flags", "saints"],
     },
     {
         key: "jan-hus",
         day: 6,
         month: 7,
-        name: "Jan Hus Day",
+        name: t("holidays.jan-hus"),
         parts: ["flags", "bonfire", "chalice"],
     },
     {
         key: "statehood",
         day: 28,
         month: 9,
-        name: "St. Wenceslas Day, Czech Statehood Day",
+        name: t("holidays.statehood"),
         parts: ["flags", "wenceslas"],
     },
     {
         key: "independence",
         day: 28,
         month: 10,
-        name: "Independent Czechoslovak State Day",
+        name: t("holidays.independence"),
         parts: ["flags", "towerFlag", "bunting", "linden"],
     },
     {
         key: "freedom",
         day: 17,
         month: 11,
-        name: "Struggle for Freedom and Democracy Day",
+        name: t("holidays.freedom"),
         parts: ["crowd", "candles", "havelHeart"],
     },
     {
         key: "christmas-eve",
         day: 24,
         month: 12,
-        name: "Christmas Eve",
+        name: t("holidays.christmas-eve"),
         parts: ["christmasTree", "carp", "bethlehemStar"],
     },
     {
         key: "christmas-day",
         day: 25,
         month: 12,
-        name: "Christmas Day",
+        name: t("holidays.christmas-day"),
         parts: ["christmasTree", "carp", "bethlehemStar"],
     },
     {
         key: "st-stephen",
         day: 26,
         month: 12,
-        name: "St. Stephen's Day",
+        name: t("holidays.st-stephen"),
         parts: ["christmasTree", "carp", "bethlehemStar"],
     },
 ];
@@ -119,13 +126,13 @@ function forYear(year) {
     const movable = [
         {
             key: "good-friday",
-            name: "Good Friday",
+            name: t("holidays.good-friday"),
             parts: ["blossom", "eggTree"],
             ...shifted(year, sunday, -2),
         },
         {
             key: "easter-monday",
-            name: "Easter Monday",
+            name: t("holidays.easter-monday"),
             parts: ["blossom", "eggTree", "pomlazka", "basket"],
             ...shifted(year, sunday, 1),
         },

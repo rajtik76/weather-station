@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { formatNumber } from "../format";
 import { COMPARISON_COLUMN } from "../rows";
 import { state } from "../state";
@@ -20,7 +21,7 @@ export function difference(
 
 export function formatDifference(value) {
     if (value === null) {
-        return "n/a";
+        return t("not_available");
     }
 
     const sign = value > 0 ? "+" : value < 0 ? "−" : "";

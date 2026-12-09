@@ -5,7 +5,7 @@
 ])
 
 <div {{ $attributes->class('instrument min-h-screen') }}>
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-screen focus:px-3 focus:py-2">Skip to content</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-screen focus:px-3 focus:py-2">{{ __('site.skip_to_content') }}</a>
     <header data-horizon @class(['hz-hero', 'hz-hero-compact' => $compact])>
         <x-horizon.sky :compact="$compact" />
         {{ $hero }}

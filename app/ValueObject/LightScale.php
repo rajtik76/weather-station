@@ -15,14 +15,14 @@ final readonly class LightScale
 
     public const string DEFAULT = self::LOG;
 
-    /** @var array<string, string> */
-    public const array LABELS = [self::LOG => 'Log', self::LINEAR => 'Linear'];
+    /** @var list<string> */
+    public const array SCALES = [self::LOG, self::LINEAR];
 
     private function __construct(public string $name) {}
 
     public static function of(string $name): self
     {
-        return new self(array_key_exists($name, self::LABELS) ? $name : self::DEFAULT);
+        return new self(in_array($name, self::SCALES, true) ? $name : self::DEFAULT);
     }
 
     public function is(string $name): bool

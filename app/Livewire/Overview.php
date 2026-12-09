@@ -45,7 +45,7 @@ use Livewire\Attributes\Title;
  * @property-read list<Channel> $silentChannels
  * @property-read array{lat: float, lng: float, radius: int} $approximateLocation
  */
-#[Title('Balcony Station')]
+#[Title('site.name')]
 class Overview extends StationPage
 {
     #[Computed]

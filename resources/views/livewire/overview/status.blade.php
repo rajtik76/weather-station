@@ -1,15 +1,15 @@
 @php($report = $this->stationReport)
-<ul class="hz-status" aria-label="Station status">
-    <li>Station <b>{{ $this->isSilent ? 'silent' : 'online' }}</b></li>
+<ul class="hz-status" aria-label="{{ __('overview.status.label') }}">
+    <li>{{ __('overview.status.station') }} <b>{{ __($this->isSilent ? 'overview.status.silent' : 'overview.status.online') }}</b></li>
     @if ($this->measuredAt !== null)
-        <li>Last reading <b>{{ $this->measuredAt }}</b></li>
+        <li>{{ __('overview.status.last_reading') }} <b>{{ $this->measuredAt }}</b></li>
     @endif
     @if ($report !== null)
-        <li>Firmware <b>{{ $report['firmware'] }}</b></li>
-        <li>Wi-Fi <b>{{ \App\ValueObject\Figure::withMinus($report['rssi']) }} dBm</b></li>
-        <li>Uptime <b>{{ $report['uptime'] }}</b></li>
-        <li>Buffered <b>{{ $report['buffered'] }}</b>, failed uploads <b>{{ $report['uploadFailures'] }}</b></li>
-        <li><a class="link-ink" href="{{ route('charts', $this->sensorQuery()) }}#station">Station report {{ $report['at'] }}</a></li>
+        <li>{{ __('overview.status.firmware') }} <b>{{ $report['firmware'] }}</b></li>
+        <li>{{ __('overview.status.wifi') }} <b>{{ \App\ValueObject\Figure::withMinus($report['rssi']) }} dBm</b></li>
+        <li>{{ __('overview.status.uptime') }} <b>{{ $report['uptime'] }}</b></li>
+        <li>{!! __('overview.status.buffered', ['buffered' => '<b>'.e($report['buffered']).'</b>', 'failed' => '<b>'.e($report['uploadFailures']).'</b>']) !!}</li>
+        <li><a class="link-ink" href="{{ $this->pageUrl('charts') }}#station">{{ __('overview.status.report', ['at' => $report['at']]) }}</a></li>
     @endif
-    <li>Samples every <b>30 s</b>, uploads every <b>10 min</b></li>
+    <li>{!! __('overview.status.cadence', ['sample' => '<b>30 s</b>', 'upload' => '<b>10 min</b>']) !!}</li>
 </ul>

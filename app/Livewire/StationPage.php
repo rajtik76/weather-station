@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire;
 
+use App\Enums\Locale;
 use App\Models\Measurement;
 use App\Models\Sensor;
 use App\Models\StationReport;
@@ -72,6 +73,11 @@ abstract class StationPage extends Component
     public function sensorQuery(): array
     {
         return $this->hasSensorChoice && $this->sensor !== null ? ['sensor' => $this->sensor] : [];
+    }
+
+    public function pageUrl(string $page, ?Locale $locale = null): string
+    {
+        return route(($locale ?? Locale::current())->routeName($page), $this->sensorQuery());
     }
 
     #[Computed]

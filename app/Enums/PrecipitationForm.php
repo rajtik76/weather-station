@@ -28,10 +28,6 @@ enum PrecipitationForm: string
 
     public function nowLabel(): string
     {
-        return match ($this) {
-            self::Rain => 'Raining now',
-            self::Sleet => 'Sleet now',
-            self::Snow => 'Snowing now',
-        };
+        return __('overview.hero.falling_now.'.$this->value);
     }
 }

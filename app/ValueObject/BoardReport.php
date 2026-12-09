@@ -36,7 +36,7 @@ final readonly class BoardReport
             'board' => isset($data['board']) ? (string) $data['board'] : null,
             'resetReason' => (string) $data['reset_reason'],
             'uptime' => $this->duration((int) $data['uptime']),
-            'network' => (int) $data['wifi_network'] === 0 ? 'primary' : 'backup',
+            'network' => __('charts.station.networks.'.((int) $data['wifi_network'] === 0 ? 'primary' : 'backup')),
             'rssi' => (int) $data['rssi'],
             'switches' => (int) $data['wifi_switches'],
             'heapFree' => (int) $data['heap_free'],
@@ -64,7 +64,7 @@ final readonly class BoardReport
         }
 
         return [
-            'clockDrift' => $this->signedMilliseconds((int) $data['clock_step_ms']).' in '.$this->duration($overSeconds),
+            'clockDrift' => __('charts.station.drift_over', ['drift' => $this->signedMilliseconds((int) $data['clock_step_ms']), 'duration' => $this->duration($overSeconds)]),
             'clockDriftWorst' => $this->signedMilliseconds((int) ($data['clock_step_max_ms'] ?? $data['clock_step_ms'])),
             'clockSynced' => LocalTime::of($syncedAt)->stamp(),
         ];

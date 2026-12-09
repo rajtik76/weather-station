@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { COMPARISON_COLUMN } from "../rows";
 import { difference, differenceStrip } from "./difference";
 
@@ -11,6 +12,6 @@ export function improvement(row) {
 
 export const improvementStrip = differenceStrip({
     key: "improvement",
-    lines: [{ label: "Improvement over the model in use", colourKey: "r", value: improvement }],
+    lines: [{ label: t("comparison.improvement"), colourKey: "r", value: improvement }],
     markZero: true,
 });

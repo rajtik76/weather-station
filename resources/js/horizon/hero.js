@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { PlzenHolidays as H } from "./holidays";
 import { PlzenSky as P } from "./sky";
 
@@ -43,22 +44,8 @@ const CLOUD = [
 ];
 const CLOUD_SPEED = { calm: 1, breeze: 3, strong: 7 };
 const LEAF_COLOURS = ["#d98a3a", "#b5651d", "#e0b04a", "#8a4b22"];
-const RAIN_PREVIEW_TEXT = {
-    light: {
-        rain: "Light rain, preview",
-        sleet: "Light sleet, preview",
-        snow: "Light snow, preview",
-    },
-    heavy: {
-        rain: "Heavy rain, preview",
-        sleet: "Heavy sleet, preview",
-        snow: "Heavy snow, preview",
-    },
-};
-const WIND_PREVIEW_TEXT = {
-    breeze: "Breeze, preview",
-    strong: "Strong wind, preview",
-};
+const RAIN_PREVIEWS = ["light", "heavy"];
+const WIND_PREVIEWS = ["breeze", "strong"];
 
 function mount(hero) {
     const root = document.documentElement;
@@ -146,13 +133,17 @@ function mount(hero) {
 
     function moonNote(state, moon, phase) {
         if (moon.elevation > 0) {
-            return `Moon ${P.figure(moon.elevation)}° up in the ${P.compass(moon.azimuth)}, ${phase.toLowerCase()}`;
+            return t("sky.moon_up", {
+                degrees: `${P.figure(moon.elevation)}°`,
+                direction: P.compass(moon.azimuth),
+                phase: phase.toLowerCase(),
+            });
         }
         const rise = P.nextMoonrise(state.today, state.ms);
 
         return (
-            `${phase}, moon below the horizon` +
-            (rise === null ? "" : `, rises ${P.timeLabel(rise)}`)
+            t("sky.moon_down", { phase }) +
+            (rise === null ? "" : t("sky.moon_rises", { time: P.timeLabel(rise) }))
         );
     }
 
@@ -186,7 +177,10 @@ function mount(hero) {
         text("date", calendar.date);
 
         const moon = P.moon(state.ms);
-        const phase = `${P.moonPhaseName(moon.phase)}, ${P.figure(moon.fraction * 100)} % lit`;
+        const phase = t("sky.moon_lit", {
+            phase: P.moonPhaseName(moon.phase),
+            percent: P.figure(moon.fraction * 100),
+        });
         const moonShown = moon.elevation > -1.5 ? 1 - P.ramp(state.elevation, -5, 2) : 0;
         set("--moon-x", Math.min(1.15, Math.max(-0.15, moon.x)).toFixed(4));
         set("--moon-y", moon.y.toFixed(4));
@@ -238,8 +232,16 @@ function mount(hero) {
         scene.dataset.rain = rain;
         scene.dataset.fall = fall;
         scene.dataset.wind = wind;
-        showPreview("rain", rainPreview || fallPreview ? RAIN_PREVIEW_TEXT[rain]?.[fall] : null);
-        showPreview("wind", WIND_PREVIEW_TEXT[windPreview]);
+        showPreview(
+            "rain",
+            (rainPreview || fallPreview) && RAIN_PREVIEWS.includes(rain)
+                ? t(`preview.${rain}.${fall}`)
+                : null,
+        );
+        showPreview(
+            "wind",
+            WIND_PREVIEWS.includes(windPreview) ? t(`preview.${windPreview}`) : null,
+        );
         scene.querySelectorAll(".hz-cloud").forEach((cloud) => {
             cloud
                 .getAnimations?.()

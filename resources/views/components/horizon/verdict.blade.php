@@ -13,7 +13,7 @@
     <h3>{{ $title }}</h3>
     <span class="hz-fig">{{ $figure($estimate) }}<span class="hz-unit">°C</span></span>
     <ul class="hz-bars">
-        <li>Estimate {{ $figure($estimate) }}<i style="--w: {{ $width($estimate) }}; background: var(--ref)"></i></li>
-        <li>Sensor {{ $figure($sensor) }}<i style="--w: {{ $width($sensor) }}; background: var(--ch1)"></i></li>
+        <li>{{ __('overview.verdict.estimate') }} {{ $figure($estimate) }}<i style="--w: {{ $width($estimate) }}; background: var(--ref)"></i></li>
+        <li>{{ __('overview.verdict.sensor') }} {{ $figure($sensor) }}<i style="--w: {{ $width($sensor) }}; background: var(--ch1)"></i></li>
     </ul>
 </div>

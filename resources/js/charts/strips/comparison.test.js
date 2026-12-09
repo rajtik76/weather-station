@@ -3,6 +3,7 @@ import { state } from "../state";
 import { comparisonStrip } from "./comparison";
 import { improvementStrip } from "./improvement";
 import { temperatureStrip } from "./weather";
+import { t } from "../../i18n";
 
 vi.mock("../theme", () => ({
     BAND_OPACITY: 0.16,
@@ -45,8 +46,8 @@ it("plots the shade reference and Mikulka minus the shade estimate and keeps mis
         "−0,50 °C",
     ]);
     expect(comparisonStrip.lines(state.comparisonRows[1]).map((line) => line.value)).toEqual([
-        "n/a",
-        "n/a",
+        t("not_available"),
+        t("not_available"),
     ]);
 });
 
@@ -84,13 +85,15 @@ it("pairs the weather correction by slot time and preserves an unavailable slot"
 
     const option = temperatureStrip.option(temperatureStrip, { grid: "#eeeeee" });
 
-    expect(option.series.find((series) => series.name === "Shade estimate").data).toEqual([
+    expect(
+        option.series.find((series) => series.name === t("channels.shade_estimate")).data,
+    ).toEqual([
         [1000, 11],
         [2000, null],
     ]);
     expect(
         temperatureStrip
             .lines(state.rows[1], temperatureStrip)
-            .find((line) => line.label === "Shade estimate").value,
-    ).toBe("n/a");
+            .find((line) => line.label === t("channels.shade_estimate")).value,
+    ).toBe(t("not_available"));
 });

@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { formatNumber, formatValue } from "../format";
 import { COLUMN } from "../rows";
 import { state } from "../state";
@@ -7,7 +8,7 @@ import { BAND_OPACITY, colourFor, mixColours } from "../theme";
 const CHANNELS = [
     {
         key: "t",
-        label: "Temperature",
+        label: t("channels.temperature"),
         unit: "°C",
         decimals: 2,
         axis: "t",
@@ -15,7 +16,7 @@ const CHANNELS = [
     },
     {
         key: "c",
-        label: "Shade estimate",
+        label: t("channels.shade_estimate"),
         unit: "°C",
         decimals: 2,
         axis: "t",
@@ -23,7 +24,7 @@ const CHANNELS = [
     },
     {
         key: "h",
-        label: "Humidity",
+        label: t("channels.humidity"),
         unit: "%",
         decimals: 2,
         axis: "h",
@@ -31,7 +32,7 @@ const CHANNELS = [
     },
     {
         key: "d",
-        label: "Dew point",
+        label: t("channels.dew_point"),
         unit: "°C",
         decimals: 2,
         axis: "t",
@@ -39,7 +40,7 @@ const CHANNELS = [
     },
     {
         key: "p",
-        label: "Pressure, MSL",
+        label: t("channels.pressure"),
         unit: "hPa",
         decimals: 2,
         axis: "p",
@@ -105,7 +106,7 @@ function spreadText(row, channel) {
         return "";
     }
 
-    return `${formatNumber(low, channel.decimals)} to ${formatNumber(high, channel.decimals)} ${channel.unit}`;
+    return `${t("range", { from: formatNumber(low, channel.decimals), to: formatNumber(high, channel.decimals) })} ${channel.unit}`;
 }
 
 function spreadOf(row, channel) {
@@ -187,12 +188,12 @@ function bandSeries(channel, yAxisIndex) {
     return [
         {
             ...shared,
-            name: `${channel.label} minimum`,
+            name: t("channels.minimum", { label: channel.label }),
             data: state.rows.map((row) => [row[COLUMN.time], row[lowColumn]]),
         },
         {
             ...shared,
-            name: `${channel.label} maximum`,
+            name: t("channels.maximum", { label: channel.label }),
             areaStyle: { color: colourFor(channel.key), opacity: BAND_OPACITY },
             data: state.rows.map((row) => [row[COLUMN.time], spread(row)]),
         },

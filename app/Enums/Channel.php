@@ -16,13 +16,7 @@ enum Channel: string
 
     public function label(): string
     {
-        return match ($this) {
-            self::Temperature => 'Temperature',
-            self::Humidity => 'Humidity',
-            self::Pressure => 'Pressure, MSL',
-            self::Noise => 'Noise, LAeq',
-            self::Light => 'Light',
-        };
+        return __('site.channels.'.$this->value);
     }
 
     public function code(): string

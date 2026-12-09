@@ -6,7 +6,7 @@
     'height',
 ])
 
-<section aria-label="{{ $label }} history" x-data="{ collapsed: false }" {{ $attributes->class('border-t border-line pt-5 first:border-t-0 first:pt-0') }}>
+<section aria-label="{{ __('site.strip.history', ['label' => $label]) }}" x-data="{ collapsed: false }" {{ $attributes->class('border-t border-line pt-5 first:border-t-0 first:pt-0') }}>
     <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2" x-bind:class="{ 'mb-3': ! collapsed }">
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[13px]">
             <span class="text-ink">{{ $channel }}</span>
@@ -18,8 +18,8 @@
             aria-controls="strip-{{ $key }}"
             x-bind:aria-expanded="collapsed ? 'false' : 'true'"
             aria-expanded="true"
-            x-bind:aria-label="(collapsed ? 'Show ' : 'Hide ') + @js($label)"
-            aria-label="Hide {{ $label }}"
+            x-bind:aria-label="collapsed ? @js(__('site.strip.show', ['label' => $label])) : @js(__('site.strip.hide', ['label' => $label]))"
+            aria-label="{{ __('site.strip.hide', ['label' => $label]) }}"
             class="grid size-8 cursor-pointer place-items-center rounded-md text-ink-3 hover:text-ink"
         >
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" class="transition-transform" x-bind:class="{ '-rotate-90': collapsed }"><path d="M3 5.5 7 9.5 11 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
