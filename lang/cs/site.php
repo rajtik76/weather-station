@@ -48,6 +48,7 @@ return [
 
     'preview' => [
         'title' => 'Ovládání náhledu, v produkci se nezobrazuje',
+        'day' => 'Den',
         'holiday' => 'Svátek',
         'today' => 'Dnešní datum',
         'as_detected' => 'Podle detekce',

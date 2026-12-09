@@ -507,6 +507,8 @@ it('offers the holiday and weather preview outside production only', function (s
     $html = Livewire::test(Overview::class)->html();
 
     expect(str_contains($html, 'data-holiday-pick'))->toBe($offered)
+        ->and(str_contains($html, 'data-day-pick'))->toBe($offered)
+        ->and(str_contains($html, 'data-preview '))->toBe($offered)
         ->and(str_contains($html, 'data-rain-pick'))->toBe($offered)
         ->and(str_contains($html, 'data-preview-wind'))->toBe($offered);
 })->with([

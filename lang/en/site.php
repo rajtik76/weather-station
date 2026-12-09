@@ -48,6 +48,7 @@ return [
 
     'preview' => [
         'title' => 'Preview controls, not shown in production',
+        'day' => 'Day',
         'holiday' => 'Holiday',
         'today' => "Today's date",
         'as_detected' => 'As detected',

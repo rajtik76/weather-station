@@ -52,6 +52,7 @@ const WINDOWS_OFF = [
     ["--windows-c", 24 * 60 + 45],
 ];
 const LEAF_COLOURS = ["#d98a3a", "#b5651d", "#e0b04a", "#8a4b22"];
+const PREVIEW_DAY_KEY = "horizon.preview-day";
 const RAIN_PREVIEWS = ["light", "heavy"];
 const WIND_PREVIEWS = ["breeze", "strong"];
 
@@ -89,6 +90,7 @@ function mount(hero) {
     const holidayLayers = [...hero.querySelectorAll("[data-holiday-layer]")];
     const holidayName = find("holiday-name");
     const holidayHint = find("holiday-hint");
+    const dayPick = find("day-pick");
     const holidayPick = find("holiday-pick");
     const rainPick = find("rain-pick");
     const fallPick = find("fall-pick");
@@ -271,6 +273,27 @@ function mount(hero) {
         });
     }
 
+    const previewing = hero.hasAttribute("data-preview");
+
+    function storedPreviewDay() {
+        try {
+            return previewing ? localStorage.getItem(PREVIEW_DAY_KEY) : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function offsetTo(isoDay) {
+        if (!isoDay) {
+            return 0;
+        }
+        const [year, month, day] = isoDay.split("-").map(Number);
+
+        return P.dayStart(Date.UTC(year, month - 1, day, 12)) - P.dayStart(Date.now());
+    }
+
+    const previewDay = storedPreviewDay();
+
     const clock = P.clock({
         root: find("clock") ?? scene,
         render,
@@ -278,21 +301,49 @@ function mount(hero) {
         play: find("play"),
         now: find("now"),
         intro: hero.hasAttribute("data-intro"),
+        offset: offsetTo(previewDay),
     });
 
+    function showPickedDay(isoDay) {
+        if (dayPick) {
+            dayPick.value = isoDay ?? "";
+        }
+        if (holidayPick) {
+            const listed = [...holidayPick.options].some((option) => option.value === isoDay);
+            holidayPick.value = listed ? isoDay : "";
+        }
+    }
+
+    function pickDay(isoDay) {
+        try {
+            if (isoDay) {
+                localStorage.setItem(PREVIEW_DAY_KEY, isoDay);
+            } else {
+                localStorage.removeItem(PREVIEW_DAY_KEY);
+            }
+        } catch {
+            // storage blocked: the preview stays page-local
+        }
+        showPickedDay(isoDay);
+        clock.setOffset(offsetTo(isoDay));
+    }
+
     if (holidayPick) {
-        const realToday = P.dayStart(Date.now());
+        const iso = (holiday) =>
+            `${holiday.year}-${String(holiday.month).padStart(2, "0")}-${String(holiday.day).padStart(2, "0")}`;
         holidayPick.insertAdjacentHTML(
             "beforeend",
             H.upcoming(Date.now())
                 .map(
                     (holiday) =>
-                        `<option value="${P.dayStart(holiday.ms) - realToday}">${holiday.day}.${holiday.month}.${holiday.year} ${holiday.name}</option>`,
+                        `<option value="${iso(holiday)}">${holiday.day}.${holiday.month}.${holiday.year} ${holiday.name}</option>`,
                 )
                 .join(""),
         );
-        holidayPick.addEventListener("change", () => clock.setOffset(Number(holidayPick.value)));
+        holidayPick.addEventListener("change", () => pickDay(holidayPick.value || null));
     }
+    dayPick?.addEventListener("change", () => pickDay(dayPick.value || null));
+    showPickedDay(previewDay);
     rainPick?.addEventListener("change", showWeather);
     fallPick?.addEventListener("change", showWeather);
     windPick?.addEventListener("change", showWeather);

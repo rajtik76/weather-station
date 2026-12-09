@@ -1,6 +1,7 @@
-{{-- Outside production only: previews a holiday, rain, snow or wind on the sky. The page data stays real. --}}
+{{-- Outside production only: previews any day, a holiday, rain, snow or wind on the sky. The page data stays real. --}}
 <div class="hz-mock" wire:ignore>
     <p>{{ __('site.preview.title') }}</p>
+    <label>{{ __('site.preview.day') }} <input type="date" class="hz-select" data-day-pick></label>
     <label>{{ __('site.preview.holiday') }} <select class="hz-select" data-holiday-pick><option value="">{{ __('site.preview.today') }}</option></select></label>
     <label>{{ __('site.preview.rain') }}
         <select class="hz-select" data-rain-pick>

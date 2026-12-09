@@ -262,13 +262,13 @@ function scatter(count, seed = 7) {
 /**
  * Runs the hero: a sweep from midnight to now on load unless `intro` is false, then real time, a time lapse or a scrubbed minute.
  *
- * @param {{root: HTMLElement, render: Function, range?: HTMLInputElement, play?: HTMLElement, now?: HTMLElement, intro?: boolean, introMs?: number, loopMs?: number}} options
+ * @param {{root: HTMLElement, render: Function, range?: HTMLInputElement, play?: HTMLElement, now?: HTMLElement, intro?: boolean, offset?: number, introMs?: number, loopMs?: number}} options
  */
 function clock(options) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const speed = DAY_MINUTES / (options.loopMs ?? 40000);
-    let offset = 0;
-    let today = day(Date.now());
+    let offset = options.offset ?? 0;
+    let today = day(Date.now() + offset);
     let mode = "live";
     let minute = 0;
     let frame = 0;
