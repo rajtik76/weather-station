@@ -961,4 +961,16 @@ function cometProgress(holiday, minute) {
     return day < 0 ? null : (day * 1440 + minute) / (CHRISTMAS.length * 1440);
 }
 
-export const PlzenHolidays = { at, upcoming, props, easterSunday, cometProgress };
+/**
+ * Decoration dressing the city on a local date: the Christmas tree stands from 24 December to Twelfth Night, 6 January.
+ *
+ * @returns {"christmas"|"none"}
+ */
+function decorAt(ms) {
+    const date = P.calendar(ms);
+    const christmas = (date.month === 12 && date.day >= 24) || (date.month === 1 && date.day <= 6);
+
+    return christmas ? "christmas" : "none";
+}
+
+export const PlzenHolidays = { at, upcoming, props, easterSunday, cometProgress, decorAt };

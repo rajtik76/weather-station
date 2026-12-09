@@ -37,3 +37,11 @@ it("moves the comet across the three Christmas days only", () => {
     expect(H.cometProgress(H.at(Date.UTC(2026, 11, 27, 12)), 0)).toBeNull();
     expect(H.cometProgress(H.at(Date.UTC(2027, 0, 1, 12)), 0)).toBeNull();
 });
+
+it("keeps the Christmas tree from 24 December to 6 January", () => {
+    expect(H.decorAt(Date.UTC(2026, 11, 23, 22, 59))).toBe("none");
+    expect(H.decorAt(Date.UTC(2026, 11, 23, 23, 0))).toBe("christmas");
+    expect(H.decorAt(Date.UTC(2026, 11, 29, 12))).toBe("christmas");
+    expect(H.decorAt(Date.UTC(2027, 0, 6, 22, 59))).toBe("christmas");
+    expect(H.decorAt(Date.UTC(2027, 0, 6, 23, 0))).toBe("none");
+});

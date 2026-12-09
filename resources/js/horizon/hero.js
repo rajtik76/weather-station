@@ -171,6 +171,7 @@ function mount(hero) {
         set("--day-ui", (1 - state.night).toFixed(3));
         const holiday = H.at(state.ms);
         showHoliday(holiday);
+        scene.dataset.decor = H.decorAt(state.ms);
         const comet = H.cometProgress(holiday, state.minute);
         set("--comet-on", comet === null ? "0" : "1");
         if (comet !== null) {

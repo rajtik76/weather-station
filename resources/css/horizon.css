@@ -375,6 +375,85 @@
     --on: 1;
     background-image: url("../images/horizon/plzen-windows-d.webp");
 }
+.hz-decor {
+    display: none;
+    position: absolute;
+    inset: auto 0 0;
+    aspect-ratio: 3200 / 790;
+}
+.hz-scene[data-decor="christmas"] .hz-decor {
+    display: block;
+}
+.hz-decor-paper,
+.hz-decor-engraving,
+.hz-decor-ink,
+.hz-decor-colour,
+.hz-decor-lights,
+.hz-decor-lights::after {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+.hz-decor-paper,
+.hz-decor-ink {
+    mask: url("../images/horizon/plzen-christmas.webp") center / 100% 100%;
+}
+.hz-decor-paper {
+    background: rgb(var(--s3));
+}
+.hz-decor-engraving {
+    background-image: url("../images/horizon/plzen-christmas.webp");
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+}
+.hz-decor-ink {
+    background: rgb(var(--near));
+    mix-blend-mode: lighten;
+}
+.hz-decor-colour {
+    background-image: url("../images/horizon/plzen-christmas-colour.webp");
+}
+.hz-decor-lights {
+    opacity: clamp(0, (var(--lights) - 0.2) * 1.6, 1);
+}
+.hz-decor-lights::after {
+    content: "";
+    animation: hz-fairy 1.4s ease-in-out infinite alternate;
+}
+.hz-decor-lights-a::after {
+    background-image: url("../images/horizon/plzen-christmas-lights-a.webp");
+}
+.hz-decor-lights-b::after {
+    background-image: url("../images/horizon/plzen-christmas-lights-b.webp");
+    animation-delay: -1.4s;
+}
+.hz-decor-star {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 2.6%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    overflow: visible;
+    fill: #ffd34d;
+    stroke: #fff3b0;
+    stroke-width: 1.2;
+    filter: drop-shadow(0 0 calc(0.3rem + 0.5rem * var(--lights)) rgb(255 214 90 / 0.95))
+        drop-shadow(0 0 calc(0.8rem + 1.6rem * var(--lights)) rgb(255 190 60 / 0.6));
+    animation: hz-star-glow 2.2s ease-in-out infinite alternate;
+}
+@keyframes hz-star-glow {
+    to {
+        scale: 1.12;
+    }
+}
+@keyframes hz-fairy {
+    to {
+        opacity: 0.2;
+    }
+}
 .hz-beacon {
     position: absolute;
     left: var(--x);
