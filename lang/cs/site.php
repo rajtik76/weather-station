@@ -29,6 +29,8 @@ return [
         'sign' => 'Balkonová stanice na východním balkonu v Plzni.',
         'about' => 'Meteostanice na plzeňském balkonu, která se snaží co nejpřesněji odhadnout teplotu venkovního vzduchu.',
         'reference' => 'Teplotní reference pro korekci: ČHMÚ Plzeň-Mikulka. Otevřená data Českého hydrometeorologického ústavu pod licencí CC BY 4.0.',
+        'skyline' => 'Panorama města nakreslené podle :photo Karla Basty pod licencí :licence.',
+        'skyline_photo' => 'fotografie',
         'made_by' => 'Autor',
         'source' => 'Zdrojový kód na GitHubu',
     ],

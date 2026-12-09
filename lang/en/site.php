@@ -29,6 +29,8 @@ return [
         'sign' => 'Balcony Station, an east-facing balcony in Plzeň.',
         'about' => 'A balcony weather station in Plzeň, working towards a more accurate estimate of outdoor air temperature.',
         'reference' => 'Temperature reference for the correction: ČHMÚ Plzeň-Mikulka. Open data from the Czech Hydrometeorological Institute, licensed CC BY 4.0.',
+        'skyline' => 'Skyline drawn after :photo by Karel Basta, licensed :licence.',
+        'skyline_photo' => 'a photo',
         'made_by' => 'Made by',
         'source' => 'Source on GitHub',
     ],

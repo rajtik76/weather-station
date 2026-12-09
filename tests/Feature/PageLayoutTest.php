@@ -50,6 +50,8 @@ it('credits the author, the reference data and the source in the footer', functi
         ->assertSee('alt="Vladislav Rajtmajer"', false)
         ->assertSee('ČHMÚ')
         ->assertSee('CC BY 4.0')
+        ->assertSee('Karel Basta')
+        ->assertSee('<a class="link-ink" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>', false)
         ->assertSee('https://github.com/rajtik76/weather-station');
 });
 
