@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ValueObject;
 
+use App\Enums\PrecipitationForm;
 use App\Enums\WindIntensity;
 
 /**
@@ -83,6 +84,11 @@ final readonly class Readout
         $noise = $this->noiseWindow();
 
         return $noise instanceof NoiseWindow ? RainDetector::hearsHeavy($noise->bands, $noise->laeq, $noise->la90) : null;
+    }
+
+    public function precipitationForm(): PrecipitationForm
+    {
+        return PrecipitationForm::forWetBulb(WetBulb::of($this->data)->celsius);
     }
 
     /** Null when calm or without microphone data. */

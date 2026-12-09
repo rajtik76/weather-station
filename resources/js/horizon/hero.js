@@ -3,7 +3,7 @@ import { PlzenSky as P } from "./sky";
 
 /**
  * Drives the Horizon sky behind `[data-horizon]`. The scene, the clock and the day bar carry wire:ignore, so a
- * Livewire poll never reaches what this paints; the detected rain and wind arrive by attribute on `[data-rain-state]`,
+ * Livewire poll never reaches what this paints; the detected rain, its form and wind arrive by attribute on `[data-rain-state]`,
  * an element the page always renders so a morph changes the attribute instead of swapping the node.
  */
 
@@ -43,9 +43,19 @@ const CLOUD = [
 ];
 const CLOUD_SPEED = { calm: 1, breeze: 3, strong: 7 };
 const LEAF_COLOURS = ["#d98a3a", "#b5651d", "#e0b04a", "#8a4b22"];
-const PREVIEW_TEXT = {
-    light: "Light rain, preview",
-    heavy: "Heavy rain, preview",
+const RAIN_PREVIEW_TEXT = {
+    light: {
+        rain: "Light rain, preview",
+        sleet: "Light sleet, preview",
+        snow: "Light snow, preview",
+    },
+    heavy: {
+        rain: "Heavy rain, preview",
+        sleet: "Heavy sleet, preview",
+        snow: "Heavy snow, preview",
+    },
+};
+const WIND_PREVIEW_TEXT = {
     breeze: "Breeze, preview",
     strong: "Strong wind, preview",
 };
@@ -88,6 +98,7 @@ function mount(hero) {
     const holidayHint = find("holiday-hint");
     const holidayPick = find("holiday-pick");
     const rainPick = find("rain-pick");
+    const fallPick = find("fall-pick");
     const windPick = find("wind-pick");
     let drawn = null;
     let shownHoliday;
@@ -205,22 +216,30 @@ function mount(hero) {
         );
     }
 
-    function showPreview(name, value) {
+    function showPreview(name, text) {
         const chip = find(`preview-${name}`);
         if (chip) {
-            chip.hidden = !PREVIEW_TEXT[value];
-            chip.querySelector("span").textContent = PREVIEW_TEXT[value] || "";
+            chip.hidden = !text;
+            chip.querySelector("span").textContent = text || "";
         }
     }
 
+    function picked(pick) {
+        return pick && pick.value !== "detected" ? pick.value : null;
+    }
+
     function showWeather() {
-        const rainPreview = rainPick && rainPick.value !== "detected" ? rainPick.value : null;
-        const windPreview = windPick && windPick.value !== "detected" ? windPick.value : null;
+        const rainPreview = picked(rainPick);
+        const fallPreview = picked(fallPick);
+        const windPreview = picked(windPick);
+        const rain = rainPreview ?? detected("rain", "none");
+        const fall = fallPreview ?? detected("fall", "rain");
         const wind = windPreview ?? detected("wind", "calm");
-        scene.dataset.rain = rainPreview ?? detected("rain", "none");
+        scene.dataset.rain = rain;
+        scene.dataset.fall = fall;
         scene.dataset.wind = wind;
-        showPreview("rain", rainPreview);
-        showPreview("wind", windPreview);
+        showPreview("rain", rainPreview || fallPreview ? RAIN_PREVIEW_TEXT[rain]?.[fall] : null);
+        showPreview("wind", WIND_PREVIEW_TEXT[windPreview]);
         scene.querySelectorAll(".hz-cloud").forEach((cloud) => {
             cloud
                 .getAnimations?.()
@@ -254,11 +273,12 @@ function mount(hero) {
         holidayPick.addEventListener("change", () => clock.setOffset(Number(holidayPick.value)));
     }
     rainPick?.addEventListener("change", showWeather);
+    fallPick?.addEventListener("change", showWeather);
     windPick?.addEventListener("change", showWeather);
     new MutationObserver(showWeather).observe(hero, {
         subtree: true,
         attributes: true,
-        attributeFilter: ["data-rain-state", "data-wind-state"],
+        attributeFilter: ["data-rain-state", "data-fall-state", "data-wind-state"],
     });
     showWeather();
 }

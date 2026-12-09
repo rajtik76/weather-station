@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire;
 
 use App\Enums\Channel;
+use App\Enums\PrecipitationForm;
 use App\Enums\RainIntensity;
 use App\Enums\WindIntensity;
 use App\Queries\RainHearing;
@@ -38,6 +39,7 @@ use Livewire\Attributes\Title;
  * @property-read ?bool $rainHeard
  * @property-read ?RainSpell $rainNow
  * @property-read ?RainIntensity $rainIntensity
+ * @property-read ?PrecipitationForm $precipitationForm
  * @property-read ?WindIntensity $windIntensity
  * @property-read Summary $referenceSummary
  * @property-read list<Channel> $silentChannels
@@ -175,6 +177,17 @@ class Overview extends StationPage
         }
 
         return Readout::of($this->newestMeasurement->data)->heavyRain() === true ? RainIntensity::Heavy : RainIntensity::Light;
+    }
+
+    /** Rain, sleet or snow by the newest reading's wet-bulb temperature, while a spell lasts. */
+    #[Computed]
+    public function precipitationForm(): ?PrecipitationForm
+    {
+        if (! $this->rainNow instanceof RainSpell || $this->newestMeasurement === null) {
+            return null;
+        }
+
+        return Readout::of($this->newestMeasurement->data)->precipitationForm();
     }
 
     /** The newest window alone: a gust spell has no pause rule yet. */

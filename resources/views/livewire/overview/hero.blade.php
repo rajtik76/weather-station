@@ -9,7 +9,7 @@
 @endunless
 
 <div class="hz-copy hz-gutter">
-    <span hidden data-rain-state="{{ $this->rainIntensity?->value ?? 'none' }}" data-wind-state="{{ $this->windIntensity?->value ?? 'calm' }}"></span>
+    <span hidden data-rain-state="{{ $this->rainIntensity?->value ?? 'none' }}" data-fall-state="{{ $this->precipitationForm?->value ?? 'rain' }}" data-wind-state="{{ $this->windIntensity?->value ?? 'calm' }}"></span>
     @if ($temperature === null)
         <p class="hz-kicker">Waiting for the first reading.</p>
     @else
@@ -34,7 +34,7 @@
     @endif
     <ul class="hz-chips">
         @if ($this->rainNow !== null)
-            <x-horizon.chip icon="rain" data-rain-now>Raining now, {{ $this->rainNow->span() }} · {{ $this->rainIntensity?->value }}</x-horizon.chip>
+            <x-horizon.chip :icon="$this->precipitationForm === \App\Enums\PrecipitationForm::Rain ? 'rain' : 'snow'" data-rain-now>{{ $this->precipitationForm?->nowLabel() }}, {{ $this->rainNow->span() }} · {{ $this->rainIntensity?->value }}</x-horizon.chip>
         @endif
         @if ($this->windIntensity !== null)
             <x-horizon.chip icon="wind" data-wind-now>{{ $this->windIntensity === \App\Enums\WindIntensity::Strong ? 'Strong wind now' : 'Windy now' }}</x-horizon.chip>

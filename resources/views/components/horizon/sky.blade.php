@@ -1,7 +1,7 @@
 {{-- resources/js/horizon/hero.js paints everything here; a Livewire morph must never reach it. --}}
 @props(['compact' => false])
 
-<div class="hz-scene" data-scene data-rain="none" data-wind="calm" aria-hidden="true" wire:ignore>
+<div class="hz-scene" data-scene data-rain="none" data-fall="rain" data-wind="calm" aria-hidden="true" wire:ignore>
     <div class="hz-stars" data-stars></div>
     <div class="hz-haze"></div>
     <div class="hz-sunglow hz-pin"></div>
@@ -35,6 +35,7 @@
     <svg class="hz-city" data-city viewBox="0 0 1600 400"></svg>
     <div class="hz-mist"></div>
     <div class="hz-rain"><i></i><i></i><i></i></div>
+    <div class="hz-snow"><i></i><i></i><i></i></div>
     <div class="hz-leaves" data-leaves></div>
     <div class="hz-ground"></div>
 </div>

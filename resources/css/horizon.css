@@ -455,6 +455,80 @@
         background-position: 0 var(--fall);
     }
 }
+/* data-fall: rain, sleet (drops and flakes) or snow */
+.hz-scene[data-fall="snow"] .hz-rain {
+    opacity: 0;
+}
+.hz-scene[data-fall="sleet"][data-rain="light"] .hz-rain {
+    opacity: 0.3;
+}
+.hz-scene[data-fall="sleet"][data-rain="heavy"] .hz-rain {
+    opacity: 0.6;
+}
+.hz-snow {
+    position: absolute;
+    inset: -35%;
+    pointer-events: none;
+    opacity: 0;
+    transform: rotate(calc(var(--tilt) * 1.6));
+    transition:
+        opacity 1.4s,
+        transform 1.4s;
+}
+.hz-scene[data-fall="snow"][data-rain="light"] .hz-snow,
+.hz-scene[data-fall="sleet"][data-rain="heavy"] .hz-snow {
+    opacity: 0.7;
+}
+.hz-scene[data-fall="snow"][data-rain="heavy"] .hz-snow {
+    opacity: 1;
+}
+.hz-scene[data-fall="sleet"][data-rain="light"] .hz-snow {
+    opacity: 0.5;
+}
+.hz-snow i {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='320' fill='%23f4f8ff'%3E%3Ccircle cx='20' cy='18' r='2.2'/%3E%3Ccircle cx='72' cy='140' r='1.6'/%3E%3Ccircle cx='118' cy='54' r='2.6'/%3E%3Ccircle cx='160' cy='220' r='1.8'/%3E%3Ccircle cx='208' cy='90' r='2.3'/%3E%3Ccircle cx='44' cy='250' r='2.5'/%3E%3Ccircle cx='96' cy='296' r='1.5'/%3E%3Ccircle cx='190' cy='286' r='2'/%3E%3Ccircle cx='140' cy='164' r='1.4'/%3E%3Ccircle cx='228' cy='180' r='1.7'/%3E%3C/svg%3E");
+    animation:
+        hz-snowfall var(--t) linear infinite,
+        hz-sway calc(var(--t) / 3) ease-in-out infinite alternate;
+}
+.hz-snow i:nth-child(1) {
+    --fall: 320px;
+    --sway: 14px;
+    --t: 9s;
+    background-size: 240px 320px;
+}
+.hz-snow i:nth-child(2) {
+    --fall: 230px;
+    --sway: -10px;
+    --t: 12s;
+    background-size: 170px 230px;
+    opacity: 0.55;
+}
+.hz-snow i:nth-child(3) {
+    --fall: 400px;
+    --sway: 18px;
+    --t: 6.5s;
+    background-size: 300px 400px;
+    display: none;
+}
+.hz-scene[data-rain="heavy"] .hz-snow i:nth-child(3) {
+    display: block;
+}
+@keyframes hz-snowfall {
+    to {
+        background-position: 0 var(--fall);
+    }
+}
+@keyframes hz-sway {
+    from {
+        transform: translateX(calc(var(--sway) * -1));
+    }
+    to {
+        transform: translateX(var(--sway));
+    }
+}
 .hz-mist {
     position: absolute;
     inset: auto 0 0;
@@ -1828,6 +1902,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
     .hz-rain,
+    .hz-snow,
     .hz-leaves,
     .hz-gusts {
         display: none !important;

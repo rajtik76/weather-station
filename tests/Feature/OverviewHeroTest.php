@@ -478,6 +478,22 @@ it('hands the sky the intensity of the rain heard now', function (?MeasurementDa
     'a dry pause in the spell' => [null, 'light'],
 ]);
 
+it('tells rain, sleet and snow apart by the wet-bulb temperature', function (int $temperature, string $form, string $chip): void {
+    $this->travelTo(Date::parse('2026-12-09 07:30:00', 'UTC'));
+    Measurement::factory()->for(Sensor::factory())->v3()->create([
+        'timestamp' => now()->subMinutes(5)->getTimestamp(),
+        'data' => (string) spectrumWindow(43.8, 0.5, laeq: 60.8, la90: 54.6, humidity: 9300, temperature: $temperature),
+    ]);
+
+    Livewire::test(Overview::class)
+        ->assertSeeHtml('data-fall-state="'.$form.'"')
+        ->assertSee($chip.', ');
+})->with([
+    'freezing point' => [10, 'snow', 'Snowing now'],
+    'just above it' => [150, 'sleet', 'Sleet now'],
+    'mild' => [300, 'rain', 'Raining now'],
+]);
+
 it('keeps the sky dry without rain', function (): void {
     Measurement::factory()->create(['timestamp' => now()->subMinutes(5)->getTimestamp()]);
 
