@@ -5,8 +5,6 @@
     --s1: 63 143 224;
     --s2: 142 197 240;
     --s3: 216 236 251;
-    --far: 134 180 226;
-    --mid: 63 109 166;
     --near: 20 41 77;
     --sun: 255 251 232;
     --cloud: 255 255 255;
@@ -15,9 +13,11 @@
     --sun-y: 0.3;
     --stars: 0;
     --lights: 0;
+    --windows-a: 1;
+    --windows-b: 1;
+    --windows-c: 1;
     --sun-glow: 0.4;
     --golden: 0;
-    --mx: 0;
     --moon-x: 0.5;
     --moon-y: -0.2;
     --moon-on: 0;
@@ -35,7 +35,7 @@
 .hz-hero {
     --strip: 5.75rem;
     --city-w: max(100vw, 900px);
-    --horizon: calc(var(--strip) + var(--city-w) * 0.04375);
+    --horizon: calc(var(--strip) + var(--city-w) * 0.0667);
     --sky-h: calc(100% - var(--horizon) - 4.5rem);
     position: relative;
     isolation: isolate;
@@ -265,112 +265,105 @@
     }
 }
 
-/* skyline */
-.hz-city {
+/* skyline: resources/images/horizon/plzen.webp multiplied into a paper-coloured silhouette; paper first, or the antialiased edge shows untinted engraving */
+.hz-city,
+.hz-holiday-sky {
     position: absolute;
     left: 50%;
     bottom: var(--strip);
+    pointer-events: none;
+}
+.hz-city {
+    width: calc(var(--city-w) + 40px);
+    margin-left: calc(var(--city-w) / -2 - 20px);
+    aspect-ratio: 3200 / 688;
+}
+.hz-city-engraving,
+.hz-city-paper,
+.hz-city-ink,
+.hz-city-windows {
+    position: absolute;
+    inset: 0;
+}
+.hz-city-paper,
+.hz-city-ink {
+    mask: url("../images/horizon/plzen.webp") center / 100% 100%;
+}
+.hz-city-paper {
+    background: rgb(var(--s3));
+}
+.hz-city-engraving {
+    background: url("../images/horizon/plzen.webp") center / 100% 100%;
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+}
+.hz-city-ink {
+    background: rgb(var(--near));
+    mix-blend-mode: lighten;
+}
+.hz-city-windows {
+    background: center / 100% 100% no-repeat;
+    opacity: calc(clamp(0, (var(--lights) - 0.4) * 1.7, 1) * var(--on));
+}
+.hz-city-windows-a {
+    --on: var(--windows-a);
+    background-image: url("../images/horizon/plzen-windows-a.webp");
+}
+.hz-city-windows-b {
+    --on: var(--windows-b);
+    background-image: url("../images/horizon/plzen-windows-b.webp");
+}
+.hz-city-windows-c {
+    --on: var(--windows-c);
+    background-image: url("../images/horizon/plzen-windows-c.webp");
+}
+.hz-city-windows-d {
+    --on: 1;
+    background-image: url("../images/horizon/plzen-windows-d.webp");
+}
+.hz-beacon {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: max(4px, calc(var(--city-w) * 0.004));
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    opacity: var(--lights);
+}
+.hz-beacon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #ff3b30;
+    box-shadow:
+        0 0 0.4rem 0.2rem rgb(255 59 48 / 0.7),
+        0 0 1.2rem 0.5rem rgb(255 59 48 / 0.3);
+    animation: hz-beacon 1.6s steps(1) infinite var(--d);
+}
+@keyframes hz-beacon {
+    35% {
+        opacity: 0;
+    }
+}
+.hz-holiday-sky {
     width: calc(var(--city-w) + 96px);
     margin-left: calc(var(--city-w) / -2 - 48px);
     aspect-ratio: 4 / 1;
-    display: block;
     overflow: hidden;
-}
-.hz-city g {
-    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.sk-far {
-    fill: rgb(var(--far));
-    transform: translateX(calc(var(--mx) * -5px));
-}
-.sk-mid,
-.sk-mid-lights,
-.sk-smoke,
-.sk-beacons,
-.sk-station,
-.hol-mid {
-    transform: translateX(calc(var(--mx) * -11px));
-}
-.sk-mid {
-    fill: rgb(var(--mid));
-}
-.sk-near,
-.sk-near-lights,
-.hol-near {
-    transform: translateX(calc(var(--mx) * -20px));
-}
-.sk-near {
-    fill: rgb(var(--near));
-}
-.sk-win {
-    fill: #ffd98c;
-    opacity: var(--lights);
-}
-.sk-beacons circle {
-    fill: #ff5252;
-    opacity: var(--lights);
-    animation: hz-beacon 2.6s steps(1) infinite;
-}
-@keyframes hz-beacon {
-    50% {
-        fill: transparent;
-    }
-}
-.sk-smoke circle {
-    fill: rgb(var(--far));
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: hz-smoke 10s linear infinite;
-}
-.sk-smoke circle:nth-child(2) {
-    animation-delay: -3.3s;
-}
-.sk-smoke circle:nth-child(3) {
-    animation-delay: -6.6s;
-}
-@keyframes hz-smoke {
-    0% {
-        transform: translate(0, 0) scale(0.6);
-        opacity: 0;
-    }
-    14% {
-        opacity: 0.6;
-    }
-    100% {
-        transform: translate(var(--smoke-x, -52px), var(--smoke-y, -76px)) scale(3.4);
-        opacity: 0;
-    }
-}
-.sk-station-dot {
-    fill: #8dffc0;
-}
-.sk-station-ring {
-    fill: none;
-    stroke: #8dffc0;
-    stroke-width: 1.2;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: hz-ping 3.2s ease-out infinite;
-}
-.sk-station-ring:nth-of-type(2) {
-    animation-delay: -1.6s;
-}
-@keyframes hz-ping {
-    from {
-        transform: scale(1);
-        opacity: 0.9;
-    }
-    to {
-        transform: scale(4.5);
-        opacity: 0;
-    }
 }
 .hz-ground {
     position: absolute;
     inset: auto 0 0;
     height: calc(var(--strip) + 1px);
     background: rgb(var(--near));
+}
+.hz-ground::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100%;
+    height: calc(var(--city-w) * 0.014);
+    background: linear-gradient(transparent, rgb(var(--near)));
 }
 
 /* weather: data-rain and data-wind sit on the scene */
@@ -397,13 +390,9 @@
 }
 .hz-scene[data-wind="breeze"] {
     --tilt: 12deg;
-    --smoke-x: -112px;
-    --smoke-y: -46px;
 }
 .hz-scene[data-wind="strong"] {
     --tilt: 26deg;
-    --smoke-x: -176px;
-    --smoke-y: -20px;
 }
 .hz-rain {
     position: absolute;
@@ -621,33 +610,6 @@
         transform: rotate(-1turn);
     }
 }
-.hz-scene[data-wind="breeze"] .sk-tree,
-.hz-scene[data-wind="strong"] .sk-tree {
-    transform-box: fill-box;
-    transform-origin: center bottom;
-    animation: hz-treesway 1.7s ease-in-out infinite alternate;
-}
-.hz-scene[data-wind="strong"] .sk-tree {
-    animation-name: hz-treebend;
-    animation-duration: 0.7s;
-}
-@keyframes hz-treesway {
-    from {
-        transform: skewX(2deg);
-    }
-    to {
-        transform: skewX(11deg);
-    }
-}
-@keyframes hz-treebend {
-    from {
-        transform: skewX(12deg);
-    }
-    to {
-        transform: skewX(26deg);
-    }
-}
-
 /* holiday props, drawn by resources/js/horizon/holidays.js */
 .hol-matte {
     filter: brightness(calc(0.42 + 0.58 * var(--daylight)));

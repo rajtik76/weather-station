@@ -17,13 +17,13 @@ const SKY = [
     [12, ["#1d5cb4", "#4f93dc", "#a5cdee", "#f2e4c8"]],
     [28, ["#1a5fbd", "#3f8fe0", "#8ec5f0", "#d8ecfb"]],
 ];
-const CITY = [
-    [-18, ["#0c1430", "#080e22", "#03050b"]],
-    [-6, ["#4a3a72", "#251f4e", "#0a0a1e"]],
-    [-1, ["#9a5a80", "#4b2f63", "#150f2c"]],
-    [4, ["#b98a94", "#5a4672", "#1a1836"]],
-    [12, ["#8fb2d8", "#476a9c", "#172a4c"]],
-    [28, ["#86b4e2", "#3f6da6", "#14294d"]],
+const CITY_INK = [
+    [-18, ["#03050b"]],
+    [-6, ["#0a0a1e"]],
+    [-1, ["#150f2c"]],
+    [4, ["#1a1836"]],
+    [12, ["#172a4c"]],
+    [28, ["#14294d"]],
 ];
 const SUN = [
     [-4, ["#ff5f2e"]],
@@ -43,6 +43,13 @@ const CLOUD = [
     [12, ["#ffffff"]],
 ];
 const CLOUD_SPEED = { calm: 1, breeze: 3, strong: 7 };
+const EVENING_START = 15 * 60;
+const WINDOWS_FADE = 25;
+const WINDOWS_OFF = [
+    ["--windows-a", 22 * 60],
+    ["--windows-b", 23 * 60 + 15],
+    ["--windows-c", 24 * 60 + 45],
+];
 const LEAF_COLOURS = ["#d98a3a", "#b5651d", "#e0b04a", "#8a4b22"];
 const RAIN_PREVIEWS = ["light", "heavy"];
 const WIND_PREVIEWS = ["breeze", "strong"];
@@ -54,11 +61,6 @@ function mount(hero) {
     const text = (name, value) =>
         hero.querySelectorAll(`[data-${name}]`).forEach((node) => (node.textContent = value));
 
-    find("city").innerHTML = P.skyline({
-        back: '<g data-holiday-layer="sky"></g>',
-        mid: '<g class="hol-mid" data-holiday-layer="mid"></g>',
-        front: '<g class="hol-near" data-holiday-layer="near"></g>',
-    });
     find("stars").innerHTML = P.scatter(120)
         .map(
             (star) =>
@@ -154,10 +156,7 @@ function mount(hero) {
         }
         const set = (name, value) => root.style.setProperty(name, value);
         P.palette(SKY, state.elevation).forEach((colour, index) => set("--s" + index, colour));
-        const city = P.palette(CITY, state.elevation);
-        set("--far", city[0]);
-        set("--mid", city[1]);
-        set("--near", city[2]);
+        set("--near", P.palette(CITY_INK, state.elevation)[0]);
         set("--sun", P.palette(SUN, state.elevation)[0]);
         set("--cloud", P.palette(CLOUD, state.elevation)[0]);
         set("--sun-x", state.x.toFixed(4));
@@ -166,6 +165,11 @@ function mount(hero) {
         set("--daylight", state.daylight.toFixed(3));
         set("--murk", P.palette(MURK, state.daylight)[0]);
         set("--lights", (1 - P.ramp(state.elevation, -6, 2)).toFixed(3));
+        const sinceEvening = (state.minute - EVENING_START + 24 * 60) % (24 * 60);
+        WINDOWS_OFF.forEach(([name, off]) => {
+            const offAfter = off - EVENING_START;
+            set(name, (1 - P.ramp(sinceEvening, offAfter - WINDOWS_FADE, offAfter)).toFixed(3));
+        });
         set("--golden", (state.golden * 0.9).toFixed(3));
         set("--sun-glow", Math.max(state.golden * 0.85, state.daylight * 0.5).toFixed(3));
         set("--day-ui", (1 - state.night).toFixed(3));
@@ -248,10 +252,6 @@ function mount(hero) {
                 .forEach((animation) => (animation.playbackRate = CLOUD_SPEED[wind]));
         });
     }
-
-    hero.addEventListener("pointermove", (event) => {
-        root.style.setProperty("--mx", ((event.clientX / window.innerWidth) * 2 - 1).toFixed(3));
-    });
 
     const clock = P.clock({
         root: find("clock") ?? scene,

@@ -32,7 +32,19 @@
         <path pathLength="1000" style="--d: -3.1s" d="M1650,250C1300,220 1100,300 820,250S380,220 240,270" />
         <path pathLength="1000" style="--d: -1.3s" d="M1650,470C1420,440 1300,500 1120,470S900,450 840,490c-30,18-56-10-30-26" />
     </svg>
-    <svg class="hz-city" data-city viewBox="0 0 1600 400"></svg>
+    <svg class="hz-holiday-sky" viewBox="0 0 1600 400"><g data-holiday-layer="sky"></g></svg>
+    <div class="hz-city">
+        <span class="hz-city-paper"></span>
+        <span class="hz-city-engraving"></span>
+        <span class="hz-city-ink"></span>
+        <span class="hz-city-windows hz-city-windows-a"></span>
+        <span class="hz-city-windows hz-city-windows-b"></span>
+        <span class="hz-city-windows hz-city-windows-c"></span>
+        <span class="hz-city-windows hz-city-windows-d"></span>
+        <span class="hz-beacon" style="--x: 39.89%; --y: 3.05%; --d: 0s"></span>
+        <span class="hz-beacon" style="--x: 24.95%; --y: 53.49%; --d: -0.55s"></span>
+        <span class="hz-beacon" style="--x: 75.62%; --y: 58.14%; --d: -1.1s"></span>
+    </div>
     <div class="hz-mist"></div>
     <div class="hz-rain"><i></i><i></i><i></i></div>
     <div class="hz-snow"><i></i><i></i><i></i></div>

@@ -1,5 +1,5 @@
 /**
- * The Horizon sky: sun and moon over Plzeň, the day clock and the skyline drawing.
+ * The Horizon sky: sun and moon over Plzeň and the day clock.
  */
 
 import { pageLocale, t } from "../i18n";
@@ -257,127 +257,6 @@ function scatter(count, seed = 7) {
         size: 1 + next() * 1.8,
         delay: next() * 6,
     }));
-}
-
-const BLOCKS = [
-    [40, 300, 64],
-    [112, 280, 52],
-    [172, 310, 70],
-    [1180, 296, 58],
-    [1246, 312, 80],
-    [1336, 286, 50],
-    [1396, 318, 90],
-    [1500, 304, 62],
-];
-
-/**
- * Plzeň looking south, viewBox 0 0 1600 400, ground at y 400, true horizon at y 330.
- * Left to right: Radyně ruin on its hill, housing blocks with the station balcony, the heating plant,
- * the brewery water tower and Jubilee Gate, the town hall gables, St. Bartholomew, the Franciscan spire,
- * the Great Synagogue, Škoda halls, more blocks and the Krkavec mast.
- *
- * @param {{back?: string, mid?: string, front?: string}} slots markup placed behind the city, between mid and near, in front
- */
-function skyline(slots = {}) {
-    const next = random(41);
-    const far =
-        '<path d="M0,400V326C80,318 170,296 250,290L262,288V270h4v-6h4v6h8v-6h4v6h4v18C380,296 470,330 620,334C800,338 900,312 1060,308C1180,305 1260,322 1340,318C1420,314 1470,290 1520,284L1526,283V226h2v57C1560,286 1585,292 1600,296V400Z"/>';
-
-    let mid = "";
-    let midLights = "";
-    for (const [x, y, width] of BLOCKS) {
-        mid += `<rect x="${x}" y="${y}" width="${width}" height="${400 - y}"/>`;
-        mid += `<rect x="${x + width * 0.3}" y="${y - 5}" width="${width * 0.22}" height="5"/>`;
-        const columns = Math.floor((width - 8) / 9);
-        for (let row = 0; y + 7 + row * 11 < 366; row++) {
-            for (let column = 0; column < columns; column++) {
-                if (next() < 0.4) {
-                    midLights += `<rect class="sk-win" x="${x + 6 + column * 9}" y="${y + 7 + row * 11}" width="4" height="5"/>`;
-                }
-            }
-        }
-    }
-    mid +=
-        '<rect x="300" y="332" width="92" height="68"/>' +
-        '<path d="M350,400L353,200h6l3,200Z"/>' +
-        '<path d="M394,400l2-150h5l2,150Z"/>' +
-        '<path d="M462,400L465,290h14l3,110Z"/>' +
-        '<rect x="458" y="282" width="28" height="8"/>' +
-        '<rect x="463" y="262" width="18" height="20"/>' +
-        '<path d="M459,262L472,236L485,262Z"/>' +
-        '<path d="M520,400V308h8v-8h94v8h8V400h-18v-56a17,17 0 0 0-34,0v56h-12v-56a17,17 0 0 0-34,0v56Z"/>' +
-        '<path d="M558,300L575,286L592,300Z"/>' +
-        '<rect x="650" y="322" width="60" height="78"/>' +
-        '<path d="M690,322l2-52h6l2,52Z"/>' +
-        '<path d="M1098,400V340l20-14v14l20-14v14l20-14v14h22V400Z"/>' +
-        '<path d="M1150,400l2-138h6l2,138Z"/>';
-
-    let near = "";
-    let nearLights = "";
-    for (let x = -12; x < 1612;) {
-        const width = 24 + next() * 30;
-        const wall = 12 + next() * 16;
-        const roof = 8 + next() * 7;
-        const top = 400 - wall;
-        const shape = next();
-        if (shape < 0.6) {
-            near += `<path d="M${x.toFixed(1)},400V${top.toFixed(1)}l${(width / 2).toFixed(1)}-${roof.toFixed(1)} ${(width / 2).toFixed(1)},${roof.toFixed(1)}V400Z"/>`;
-        } else if (shape < 0.85) {
-            near += `<path d="M${x.toFixed(1)},400V${top.toFixed(1)}l5-${roof.toFixed(1)}h${(width - 10).toFixed(1)}l5,${roof.toFixed(1)}V400Z"/>`;
-        } else {
-            near += `<rect x="${x.toFixed(1)}" y="${(top - roof * 0.5).toFixed(1)}" width="${width.toFixed(1)}" height="${(wall + roof * 0.5).toFixed(1)}"/>`;
-        }
-        if (next() < 0.55) {
-            nearLights += `<rect class="sk-win" x="${(x + 5 + next() * (width - 13)).toFixed(1)}" y="${(top + 3).toFixed(1)}" width="3" height="4"/>`;
-        }
-        x += width - 1;
-    }
-    for (let i = 0; i < 46; i++) {
-        const x = next() * 1600;
-        const radius = 7 + next() * 8;
-        near += `<ellipse class="sk-tree" cx="${x.toFixed(1)}" cy="${(400 - radius * 0.6).toFixed(1)}" rx="${radius.toFixed(1)}" ry="${(radius * 0.85).toFixed(1)}"/>`;
-    }
-    const landmarks =
-        '<path d="M690,400V330l10-22 10,22h1l10-30 10,30h1l10-22 10,22V400Z"/>' +
-        '<rect x="719" y="288" width="4" height="14"/>' +
-        '<path d="M758,400V306l14-16 14,16V400Z"/>' +
-        '<rect x="786" y="212" width="28" height="188"/>' +
-        '<rect x="782" y="206" width="36" height="7"/>' +
-        '<path d="M783,206l2-14 2,14ZM813,206l2-14 2,14Z"/>' +
-        '<rect x="790" y="188" width="20" height="18"/>' +
-        '<path d="M789,188L800,82L811,188Z"/>' +
-        '<path d="M799.2,84V70h1.6v14ZM796,73.2h8v1.6h-8Z"/>' +
-        '<path d="M814,400V318l10-56h68l10,56V400Z"/>' +
-        '<path d="M857,262l3-26 3,26Z"/>' +
-        '<path d="M902,400V334l6-30h22l8,30V400Z"/>' +
-        '<path d="M952,400V330h6l3-38 3,38h6V400Z"/>' +
-        '<rect x="1012" y="296" width="18" height="104"/>' +
-        '<path d="M1009,296C1005,280 1016,276 1021,262C1026,276 1037,280 1033,296Z"/>' +
-        '<rect x="1020.2" y="250" width="1.6" height="13"/>' +
-        '<rect x="1072" y="296" width="18" height="104"/>' +
-        '<path d="M1069,296C1065,280 1076,276 1081,262C1086,276 1097,280 1093,296Z"/>' +
-        '<rect x="1080.2" y="250" width="1.6" height="13"/>' +
-        '<path d="M1030,400V326l21-26 21,26V400Z"/>';
-    nearLights +=
-        '<circle class="sk-win" cx="800" cy="232" r="3.2"/>' +
-        '<rect class="sk-win" x="832" y="336" width="3" height="22"/>' +
-        '<rect class="sk-win" x="850" y="336" width="3" height="22"/>' +
-        '<rect class="sk-win" x="868" y="336" width="3" height="22"/>' +
-        '<circle class="sk-win" cx="1051" cy="330" r="4"/>';
-
-    return (
-        (slots.back ?? "") +
-        `<g class="sk-far">${far}</g>` +
-        `<g class="sk-mid">${mid}</g>` +
-        `<g class="sk-smoke"><circle cx="695" cy="262" r="5"/><circle cx="695" cy="262" r="5"/><circle cx="695" cy="262" r="5"/></g>` +
-        `<g class="sk-lights sk-mid-lights">${midLights}</g>` +
-        `<g class="sk-beacons"><circle cx="356" cy="197" r="2.2"/><circle cx="1527" cy="224" r="2.2"/><circle cx="1155" cy="260" r="2"/></g>` +
-        `<g class="sk-station"><title>${t("site_name")}</title><circle class="sk-station-ring" cx="112" cy="306" r="4"/><circle class="sk-station-ring" cx="112" cy="306" r="4"/><circle class="sk-station-dot" cx="112" cy="306" r="3.4"/></g>` +
-        (slots.mid ?? "") +
-        `<g class="sk-near">${landmarks}${near}</g>` +
-        `<g class="sk-lights sk-near-lights">${nearLights}</g>` +
-        (slots.front ?? "")
-    );
 }
 
 /**
@@ -773,7 +652,6 @@ export const PlzenSky = {
     sentence,
     scatter,
     random,
-    skyline,
     clock,
     dayGradient,
     arcPoints,
