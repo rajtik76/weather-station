@@ -125,9 +125,11 @@ it('sweeps the sky from midnight on the overview only', function (string $route,
 it('carries a previewed day onto every page outside production only', function (string $route, string $environment, bool $previews): void {
     $this->app['env'] = $environment;
 
-    $html = $this->get(route($route))->assertOk()->getContent();
+    $response = $this->get(route($route))->assertOk();
 
-    expect(str_contains($html, 'data-preview '))->toBe($previews);
+    $previews
+        ? $response->assertSee('data-preview ', false)
+        : $response->assertDontSee('data-preview ', false);
 })->with([
     'charts locally' => ['charts', 'local', true],
     'comparison locally' => ['comparison', 'local', true],
