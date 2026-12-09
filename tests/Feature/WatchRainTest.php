@@ -154,6 +154,34 @@ it('does not ask in the morning about a change heard at night', function (): voi
     Http::assertNothingSent();
 });
 
+it('does not say rain stopped when its start never reached Discord', function (): void {
+    freezeTime();
+    Http::preventStrayRequests();
+    configureDiscord();
+    $sensor = Sensor::factory()->create();
+    RainReport::factory()->for($sensor)->create(['timestamp' => now()->getTimestamp() - 7200, 'detected' => true, 'discord_message_id' => null]);
+    RainReport::factory()->for($sensor)->create(['timestamp' => now()->getTimestamp() - 60, 'detected' => false, 'discord_message_id' => null]);
+
+    expect(Artisan::call('rain:watch'))->toBe(0);
+
+    Http::assertNothingSent();
+});
+
+it('says rain stopped when Discord last heard of it starting, despite an unsent flip in between', function (): void {
+    freezeTime();
+    Http::preventStrayRequests();
+    Http::fake([configureDiscord() => Http::response(['id' => '1500000000000000007'])]);
+    $sensor = Sensor::factory()->create();
+    RainReport::factory()->for($sensor)->create(['timestamp' => now()->getTimestamp() - 1800, 'detected' => true]);
+    RainReport::factory()->for($sensor)->create(['timestamp' => now()->getTimestamp() - 1200, 'detected' => false, 'discord_message_id' => null]);
+    RainReport::factory()->for($sensor)->create(['timestamp' => now()->getTimestamp() - 600, 'detected' => true, 'discord_message_id' => null]);
+    $end = RainReport::factory()->for($sensor)->create(['timestamp' => now()->getTimestamp() - 60, 'detected' => false, 'discord_message_id' => null]);
+
+    expect(Artisan::call('rain:watch'))->toBe(0);
+
+    expect($end->refresh()->discord_message_id)->toBe('1500000000000000007');
+});
+
 it('waits half an hour after a prompt before asking again', function (): void {
     freezeTime();
     Http::preventStrayRequests();
@@ -161,11 +189,11 @@ it('waits half an hour after a prompt before asking again', function (): void {
         ->push(['id' => '1500000000000000005'])
         ->push(['id' => '1500000000000000006'])]);
     $sensor = Sensor::factory()->create();
-    RainReport::factory()->for($sensor)->create(['timestamp' => now()->getTimestamp() - 60, 'detected' => false, 'discord_message_id' => null]);
+    RainReport::factory()->for($sensor)->create(['timestamp' => now()->getTimestamp() - 60, 'detected' => true, 'discord_message_id' => null]);
     Artisan::call('rain:watch');
 
     travel(10)->minutes();
-    $next = RainReport::factory()->for($sensor)->create(['timestamp' => now()->getTimestamp() - 60, 'detected' => true, 'discord_message_id' => null]);
+    $next = RainReport::factory()->for($sensor)->create(['timestamp' => now()->getTimestamp() - 60, 'detected' => false, 'discord_message_id' => null]);
     Artisan::call('rain:watch');
 
     Http::assertSentCount(1);

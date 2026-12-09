@@ -96,7 +96,7 @@ class WatchRain extends Command
             ->orderByDesc('timestamp')
             ->first();
 
-        if (! $report instanceof RainReport) {
+        if (! $report instanceof RainReport || ($report->detected === false && ! $this->wasStartPosted($sensor, $report))) {
             return;
         }
 
@@ -104,6 +104,18 @@ class WatchRain extends Command
         Cache::put(self::LAST_PROMPT_KEY, true, self::PROMPT_GAP_SECONDS);
 
         $this->info($sensor->name.': '.($report->detected === true ? 'rain heard' : 'rain no longer heard').' at '.LocalTime::of($report->timestamp)->stamp().', asked on Discord.');
+    }
+
+    /** The last prompt Discord got before this end said rain was heard. */
+    private function wasStartPosted(Sensor $sensor, RainReport $end): bool
+    {
+        $lastPosted = $this->detectorReports($sensor)
+            ->where('timestamp', '<', $end->timestamp)
+            ->whereNotNull('discord_message_id')
+            ->orderByDesc('timestamp')
+            ->first();
+
+        return $lastPosted?->detected === true;
     }
 
     /** Today's QUIET_UNTIL_HOUR as a timestamp, null during quiet hours. */
