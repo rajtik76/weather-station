@@ -80,6 +80,7 @@ return [
 
     'holidays' => [
         'new-year' => 'Nový rok, Den obnovy samostatného českého státu',
+        'epiphany' => 'Tři králové',
         'labour-day' => 'Svátek práce',
         'victory-day' => 'Den vítězství',
         'cyril-methodius' => 'Den slovanských věrozvěstů Cyrila a Metoděje',
@@ -92,5 +93,9 @@ return [
         'st-stephen' => '2. svátek vánoční',
         'good-friday' => 'Velký pátek',
         'easter-monday' => 'Velikonoční pondělí',
+        'advent-1' => '1. neděle adventní',
+        'advent-2' => '2. neděle adventní',
+        'advent-3' => '3. neděle adventní',
+        'advent-4' => '4. neděle adventní',
     ],
 ];

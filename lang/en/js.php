@@ -80,6 +80,7 @@ return [
 
     'holidays' => [
         'new-year' => "New Year's Day, Restoration Day of the Czech State",
+        'epiphany' => "Three Kings' Day",
         'labour-day' => 'May Day',
         'victory-day' => 'Victory Day',
         'cyril-methodius' => 'Saints Cyril and Methodius Day',
@@ -92,5 +93,9 @@ return [
         'st-stephen' => "St. Stephen's Day",
         'good-friday' => 'Good Friday',
         'easter-monday' => 'Easter Monday',
+        'advent-1' => 'First Sunday of Advent',
+        'advent-2' => 'Second Sunday of Advent',
+        'advent-3' => 'Third Sunday of Advent',
+        'advent-4' => 'Fourth Sunday of Advent',
     ],
 ];

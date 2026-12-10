@@ -26,6 +26,13 @@ const FIXED = [
         hint: NIGHT_HINT,
     },
     {
+        key: "epiphany",
+        day: 6,
+        month: 1,
+        name: t("holidays.epiphany"),
+        parts: [],
+    },
+    {
         key: "labour-day",
         day: 1,
         month: 5,
@@ -121,6 +128,28 @@ function shifted(year, sunday, days) {
     return { day: date.getUTCDate(), month: date.getUTCMonth() + 1 };
 }
 
+/** @returns {number} December day of the fourth Advent Sunday: the Sunday on or before 24 December */
+function fourthAdventSunday(year) {
+    return 24 - new Date(Date.UTC(year, 11, 24)).getUTCDay();
+}
+
+/** Advent Sundays named like holidays; Christmas Eve keeps its own name when it is the fourth. */
+function adventSundays(year) {
+    const fourth = { month: 12, day: fourthAdventSunday(year) };
+
+    return [1, 2, 3, 4]
+        .map((sunday) => ({
+            key: `advent-${sunday}`,
+            name: t(`holidays.advent-${sunday}`),
+            parts: [],
+            ...shifted(year, fourth, (sunday - 4) * 7),
+        }))
+        .filter(
+            (advent) =>
+                !FIXED.some((fixed) => fixed.day === advent.day && fixed.month === advent.month),
+        );
+}
+
 function forYear(year) {
     const sunday = easterSunday(year);
     const movable = [
@@ -138,7 +167,7 @@ function forYear(year) {
         },
     ];
 
-    return [...FIXED, ...movable]
+    return [...FIXED, ...movable, ...adventSundays(year)]
         .map((holiday) => ({
             ...holiday,
             year,
@@ -168,6 +197,7 @@ function upcoming(ms) {
         .map((holiday) =>
             holiday.ms >= today ? holiday : following.find((next) => next.key === holiday.key),
         )
+        .filter((holiday) => holiday !== undefined)
         .sort((a, b) => a.month - b.month || a.day - b.day);
 }
 

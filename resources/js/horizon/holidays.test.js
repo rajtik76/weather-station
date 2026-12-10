@@ -9,6 +9,7 @@ it("finds Easter Sunday by the Gregorian computus", () => {
 it("names the holiday on its Prague calendar date", () => {
     expect(H.at(Date.UTC(2026, 11, 24, 12)).key).toBe("christmas-eve");
     expect(H.at(Date.UTC(2027, 2, 29, 12)).key).toBe("easter-monday");
+    expect(H.at(Date.UTC(2027, 0, 6, 12)).key).toBe("epiphany");
     expect(H.at(Date.UTC(2026, 10, 18, 12))).toBeNull();
 });
 
@@ -68,4 +69,21 @@ it("builds the New Year's fireworks to midnight and lets them die out by dawn", 
 it("greets the new year on 1 January only", () => {
     expect(H.newYearAt(Date.UTC(2027, 0, 1, 12))).toBe(2027);
     expect(H.newYearAt(Date.UTC(2026, 11, 31, 12))).toBeNull();
+});
+
+it("names the Advent Sundays and lets Christmas Eve keep its name on a Sunday", () => {
+    expect(H.at(Date.UTC(2026, 10, 29, 12)).key).toBe("advent-1");
+    expect(H.at(Date.UTC(2026, 11, 13, 12)).key).toBe("advent-3");
+    expect(H.at(Date.UTC(2026, 11, 20, 12)).key).toBe("advent-4");
+    expect(H.at(Date.UTC(2026, 11, 21, 12))).toBeNull();
+    expect(H.at(Date.UTC(2023, 11, 3, 12)).key).toBe("advent-1");
+    expect(H.at(Date.UTC(2023, 11, 24, 12)).key).toBe("christmas-eve");
+});
+
+it("lists the coming days even when next year has no fourth Advent Sunday of its own", () => {
+    const keys = H.upcoming(Date.UTC(2027, 11, 20, 12)).map((holiday) => holiday.key);
+
+    expect(keys).not.toContain(undefined);
+    expect(keys).not.toContain("advent-4");
+    expect(keys).toContain("christmas-eve");
 });
