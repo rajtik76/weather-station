@@ -6,7 +6,7 @@ return [
     'name' => 'Balkonová stanice',
     'place' => 'Plzeň',
     'description' => 'Teplota, vlhkost a tlak z balkonu v Plzni. Projekt odhaduje skutečnou teplotu venkovního vzduchu tak, že odečítá ohřev radiačního krytu. Jako reference slouží stanice ČHMÚ Plzeň-Mikulka.',
-    'og_image_alt' => 'Balkonová stanice nad siluetou Plzně při západu slunce',
+    'og_image_alt' => 'Balkonová stanice nad rytinou Plzně v odpoledním slunci',
     'skip_to_content' => 'Přeskočit na obsah',
     'just_now' => 'právě teď',
 

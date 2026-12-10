@@ -6,7 +6,7 @@ return [
     'name' => 'Balcony Station',
     'place' => 'Plzeň',
     'description' => 'Temperature, humidity and pressure from a balcony in Plzeň. A project to estimate outdoor air temperature by correcting radiation shield heating, using ČHMÚ Plzeň-Mikulka as a reference.',
-    'og_image_alt' => 'Balcony Station over the Plzeň skyline at sunset',
+    'og_image_alt' => 'Balcony Station over an engraved Plzeň skyline in the afternoon sun',
     'skip_to_content' => 'Skip to content',
     'just_now' => 'just now',
 
