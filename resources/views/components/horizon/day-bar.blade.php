@@ -1,5 +1,5 @@
 <div class="hz-daybar hz-gutter" wire:ignore>
-    <button class="hz-btn" data-play type="button" data-play-label="{{ __('site.day_bar.play') }}" data-pause-label="{{ __('site.day_bar.pause') }}" aria-pressed="false">
+    <button class="hz-btn hz-play" data-play type="button" data-play-label="{{ __('site.day_bar.play') }}" data-pause-label="{{ __('site.day_bar.pause') }}" aria-pressed="false">
         <svg class="hz-i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5,0.5 9.5,5 1.5,9.5Z" /></svg>
         <svg class="hz-i-pause" viewBox="0 0 10 10" aria-hidden="true"><path d="M1,0.5h3v9H1ZM6,0.5h3v9H6Z" /></svg>
         <span data-label>{{ __('site.day_bar.play') }}</span>

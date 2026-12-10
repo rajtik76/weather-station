@@ -1451,7 +1451,7 @@
     display: flex;
     align-items: flex-start;
     font: 400 clamp(7rem, min(23vw, 37vh), 21rem)/0.84 var(--font-display);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
     text-shadow: 0 0.02em 0.4em rgb(4 8 24 / 0.28);
 }
@@ -2041,34 +2041,56 @@
     .hz-today-time {
         display: none;
     }
+    .hz-today {
+        justify-content: center;
+        text-align: center;
+    }
+    .hz-copy {
+        padding-top: clamp(1.5rem, 8svh, 4rem);
+        text-align: center;
+    }
     .hz-kicker {
         font-size: 1rem;
     }
     .hz-temp {
-        font-size: clamp(4.5rem, 24vw, 7rem);
+        justify-content: center;
+        font-size: clamp(5rem, 28vw, 8rem);
     }
     .hz-sensor {
-        gap: 0.15rem 0;
-        font-size: 0.9375rem;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.15rem;
+        font-size: 0.875rem;
     }
     .hz-sensor span + span {
         padding-left: 0;
         border-left: 0;
-        flex-basis: 100%;
+    }
+    .hz-chips {
+        justify-content: center;
+        margin-top: 1.25rem;
     }
     .hz-chip {
         font-size: 0.875rem;
     }
     .hz-daybar {
-        grid-template-columns: auto auto 1fr;
-        justify-items: start;
-        row-gap: 0.25rem;
+        grid-template-columns: 1fr auto 1fr;
+        column-gap: 0.5rem;
+        row-gap: 0.75rem;
         align-content: center;
     }
     .hz-track {
         grid-column: 1 / -1;
         grid-row: 1;
-        justify-self: stretch;
+    }
+    .hz-play {
+        grid-column: 2;
+        grid-row: 2;
+    }
+    .hz-now-slot {
+        grid-column: 3;
+        grid-row: 2;
+        margin-left: 0;
     }
     .hz-track-notes {
         position: static;
