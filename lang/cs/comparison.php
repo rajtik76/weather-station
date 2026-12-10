@@ -16,10 +16,10 @@ return [
     'legend_reference' => 'Stínová reference − odhad ve stínu',
     'legend_mikulka' => 'Mikulka − odhad ve stínu, čárkovaně',
     'no_day_matches' => 'Pro tento den zatím nejsou spárovaná měření.',
-    'day_note' => 'Desetiminutové sloty, čas Europe/Prague. Kladná hodnota znamená, že reference je teplejší. Mimo ranní slunce na krytu a hodinu po něm jsou obě čáry stejné. Uvnitř tohoto okna se stínová reference objeví až ve chvíli, kdy je kryt znovu hodinu ve stínu. Ve dnech bez obou kotev se neobjeví vůbec. Mezera znamená chybějící data nebo nedostupnou korekci. Data ČHMÚ mohou dorazit později. Dny se změnou času mají 23 nebo 25 hodin.',
-    'improvement_strip' => 'Zlepšení přetrénovaného modelu',
+    'day_note' => 'Desetiminutové intervaly v místním čase (Europe/Prague). Kladná hodnota znamená, že referenční teplota je vyšší než odhad. Obě křivky se mohou lišit jen v době, kdy na kryt ráno svítí slunce, a v první hodině poté. Pro tento časový úsek se stínová reference zobrazí až poté, co je kryt opět hodinu ve stínu. Pokud chybí některá ze dvou kotev, stínová reference se pro tento úsek nezobrazí. Mezera znamená chybějící data nebo nedostupnou korekci. Data ČHMÚ mohou dorazit později. Dny se změnou času mají 23 nebo 25 hodin.',
+    'improvement_strip' => 'Zlepšení znovu natrénovaného modelu',
     'improvement_legend' => 'Zlepšení modelu #:id · :status oproti používanému modelu',
-    'improvement_note' => '|stínová reference − používaný model| − |stínová reference − model #:id| ve stejných desetiminutových slotech. Kladná hodnota znamená, že přetrénovaný model je blíž stínové referenci, záporná, že je dál. Kreslí se jen ve validačních dnech modelu.',
+    'improvement_note' => '|stínová reference − používaný model| − |stínová reference − model #:id| ve stejných desetiminutových intervalech. Kladná hodnota znamená, že znovu natrénovaný model je stínové referenci blíž. Záporná hodnota znamená, že je od ní dál. Graf zobrazuje jen dny, kdy se model ověřuje.',
 
     'candidate' => [
         'kicker' => 'Model ve validaci',
@@ -35,7 +35,7 @@ return [
         'shade_estimate' => 'Odhad ve stínu',
         'no_matches' => 'Zatím žádná spárovaná korigovaná měření. Je potřeba ověřená kalibrace, měření světla a referenční data.',
         'unavailable' => 'Vyřazené shody s referencí, protože korekce nebyla k dispozici: :count.',
-        'note' => 'Rozdíly se znaménkem jsou stanice minus stínová reference. Kladná hodnota znamená, že je stanice teplejší. Mimo ranní slunce a hodinu po něm je referencí samotná Mikulka, takže se do výsledku promítají i místní rozdíly v počasí mezi oběma místy. Měření z tohoto okna ve dnech bez obou kotev se vynechávají. Historické odhady používají jen kalibrace, které byly v době měření už ověřené.',
+        'note' => 'Rozdíl získáme odečtením stínové reference od teploty na balkonu. Kladná hodnota znamená, že na balkonu vychází vyšší teplota. Místní odchylku zohledňujeme od chvíle, kdy na kryt ráno začne svítit slunce, až do hodiny po jeho zastínění. Po zbytek dne slouží jako reference přímo teplota z Mikulky, takže se do výsledku promítají i místní rozdíly v počasí. Pokud chybí některá ze dvou kotev, měření z tohoto ranního úseku se vynechají. Historické odhady používají jen kalibrace, které byly v době měření už ověřené.',
         'difference' => 'Rozdíl, °C',
         'rows' => [
             'mae' => 'Průměrná absolutní odchylka',
@@ -49,8 +49,8 @@ return [
         'kicker' => 'Všechny kalibrace · nezávisle na zvoleném datu',
         'heading' => 'Historie modelů',
         'empty' => 'Zatím žádné kalibrace.',
-        'none_in_use' => 'Stránku teď nekoriguje žádný model, odhad ve stínu proto není k dispozici.',
-        'note' => 'Průměrná absolutní odchylka ve validačních dnech každého modelu, porovnaná s modelem, který se používal před ním, a to na měřeních, kde mají odhad oba. Referencí je ta, proti které se model při validaci hodnotil: do příchodu stínové reference samotná Mikulka, od té doby stínová reference. Zlepšení je MAE předchozího modelu minus MAE tohoto modelu. Kladná hodnota znamená, že je tento model k referenci blíž. Model ve validaci ukazuje dosavadní dny. Pomlčka u předchozího modelu znamená, že se žádný nepoužíval, a MAE tohoto modelu pak pokrývá všechna jeho validační měření. Zvýrazněný řádek koriguje stránku právě teď.',
+        'none_in_use' => 'Odhad teploty ve stínu není k dispozici, protože se momentálně nepoužívá žádný model.',
+        'note' => 'Průměrnou absolutní odchylku (MAE) obou modelů porovnáváme za dny, kdy se novější model ověřoval, a jen u měření, pro která mají odhad oba. Používáme stejnou referenci jako při ověřování modelu. Zpočátku to byla samotná Mikulka, později stínová reference. Zlepšení spočítáme tak, že od MAE předchozího modelu odečteme MAE novějšího modelu. Kladná hodnota znamená, že je novější model blíž referenci. U modelu, který se stále ověřuje, tabulka zahrnuje dosavadní dny ověřování. Pomlčka ve sloupci s MAE předchozího modelu znamená, že se žádný nepoužíval. MAE novějšího modelu pak vychází ze všech měření použitých k jeho ověření. Zvýrazněný řádek označuje právě používaný model.',
         'columns' => [
             'model' => 'Model',
             'status' => 'Stav',
@@ -87,7 +87,7 @@ return [
         'line' => 'Od chvíle, kdy slunce dopadne na kryt, do hodiny po jeho odchodu z krytu vyprchává naakumulované teplo. Po tu dobu vede odchylka po přímce od první kotvy ke druhé. Průběh rána přitom dál určuje Mikulka.',
         'outside' => 'Mimo toto okno je stínovou referencí samotná Mikulka.',
         'no_anchors' => 'Den bez obou kotev nemá v tomto okně stínovou referenci. Jeho měření z tohoto okna se do kalibrace ani validace nezapočítávají.',
-        'fitting' => 'Korekce se ladí na stínovou referenci a přetrénovaný model nahradí ten používaný jen tehdy, když proti ní nevyjde hůř. Za zatažených rán od 1. října do 5. listopadu 2026, kdy se kryt neohřívá a správný rozdíl je nula, byla stínová reference v průměru 0,21 °C od nuly a Mikulka 0,52 °C.',
+        'fitting' => 'Korekci ladíme podle stínové reference. Znovu natrénovaný model nahradí ten používaný, pokud při porovnání s touto referencí dopadne stejně dobře nebo lépe. Za zatažených rán od 1. října do 5. listopadu 2026, kdy se kryt neohřívá a očekávaný rozdíl je nulový, činila průměrná odchylka od nuly 0,21 °C u stínové reference a 0,52 °C u Mikulky.',
         'assumption' => 'Přímka je předpoklad: během slunečného rána se místní odchylka může měnit nerovnoměrně a test za zataženého počasí to ověřit nedokáže. Shoda se stínovou referencí dokládá lepší korekci krytu. Není to ale měření chyby, která na balkonu zbývá.',
     ],
 ];

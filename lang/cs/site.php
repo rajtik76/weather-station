@@ -70,7 +70,7 @@ return [
     'channels' => [
         't' => 'Teplota',
         'h' => 'Vlhkost',
-        'p' => 'Tlak, hladina moře',
+        'p' => 'Tlak přepočtený na hladinu moře',
         'n' => 'Hluk, LAeq',
         'l' => 'Světlo',
     ],

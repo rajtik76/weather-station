@@ -13,7 +13,7 @@ return [
     'strips' => [
         'channels' => 'Kanály',
         'whole_record' => 'Celý záznam',
-        'navigator' => 'Celý záznam s vyznačeným zobrazeným oknem. Tažením jeho okrajů se posunete v čase.',
+        'navigator' => 'Přehled celého záznamu s vyznačeným aktuálním výřezem. Tažením výřezu se posunete v čase. Tažením jeho okrajů změníte rozsah.',
         'empty' => 'V tomto rozsahu nic není',
         'empty_note' => 'Mezi :from a :to stanice nic nenaměřila. Zvolte širší rozsah nebo zrušte přiblížení.',
         'temperature_humidity' => 'Teplota a vlhkost',
@@ -24,7 +24,7 @@ return [
         'noise_band' => 'LA90 až LA10',
         'spectrum' => 'Spektrum hluku',
         'spectrum_range' => 'Třetinooktávové spektrum, 25 Hz až 8 kHz',
-        'spectrum_marks' => 'Déšť je vyznačený nahoře, vítr dole, silný tučně',
+        'spectrum_marks' => 'Déšť je vyznačený nahoře a vítr dole. Silný déšť i silný vítr mají výraznější značky.',
         'light_in_shield' => 'Světlo v krytu',
         'light_scale' => 'Měřítko světla',
         'light_scales' => [

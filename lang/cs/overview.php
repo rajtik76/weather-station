@@ -13,9 +13,9 @@ return [
         'shield_correction' => 'Korekce krytu',
         'estimate_needs' => 'Je potřeba platná kalibrace a historie osvětlení.',
         'estimate_unavailable' => 'Odhad ve stínu není pro toto měření k dispozici.',
-        'sensor_steady' => 'Senzor beze změny.',
-        'sensor_rising' => 'Senzor stoupá o :value za hodinu.',
-        'sensor_falling' => 'Senzor klesá o :value za hodinu.',
+        'sensor_steady' => 'Naměřená teplota se nemění.',
+        'sensor_rising' => 'Naměřená teplota stoupá o :value za hodinu.',
+        'sensor_falling' => 'Naměřená teplota klesá o :value za hodinu.',
         'rain_intensity' => [
             'light' => 'slabě',
             'heavy' => 'silně',
@@ -32,7 +32,7 @@ return [
     'channels' => [
         'heading' => 'Poslední měření',
         'lede' => 'Posledních 24 hodin v desetiminutových oknech, s nejnižším a nejvyšším vzorkem dne.',
-        'silent' => 'V nejnovějším okně chybí, zobrazená hodnota je poslední naměřená.',
+        'silent' => 'V posledním desetiminutovém intervalu měření chybí. Zobrazujeme poslední naměřenou hodnotu.',
         'shade' => 'Ve stínu',
         'rain_heard' => 'Právě je slyšet déšť.',
         'no_rain_heard' => 'Déšť není slyšet.',
@@ -99,6 +99,6 @@ return [
         'database' => 'měření, události',
         'dashboard' => 'Web',
         'dashboard_note' => 'Livewire, tato stránka',
-        'caption' => 'Cesta signálu · každá tečka jsou data na cestě, v barvě svého kanálu',
+        'caption' => 'Cesta signálu · každá tečka znázorňuje přenos dat a má barvu příslušného kanálu',
     ],
 ];

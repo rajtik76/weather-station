@@ -12,7 +12,7 @@ return [
         'shade_estimate' => 'Odhad ve stínu',
         'humidity' => 'Vlhkost',
         'dew_point' => 'Rosný bod',
-        'pressure' => 'Tlak, hladina moře',
+        'pressure' => 'Tlak přepočtený na hladinu moře',
         'light' => 'Světlo',
         'minimum' => ':label, minimum',
         'maximum' => ':label, maximum',
@@ -74,7 +74,7 @@ return [
         ],
     ],
 
-    'holiday_night_hint' => 'Ohňostroj je vidět po setmění, stiskněte Přehrát den.',
+    'holiday_night_hint' => 'Ohňostroj uvidíte po setmění. Stiskněte tlačítko „Přehrát den“.',
 
     'new_year_sign' => 'Šťastný nový rok :year',
 
