@@ -395,6 +395,7 @@
 .hz-kings-paper,
 .hz-kings-engraving,
 .hz-kings-ink,
+.hz-kings-colour,
 .hz-decor-paper,
 .hz-decor-engraving,
 .hz-decor-ink,
@@ -422,6 +423,10 @@
 .hz-kings-ink {
     background: rgb(var(--near));
     mix-blend-mode: lighten;
+}
+.hz-kings-colour {
+    background-image: url("../images/horizon/plzen-kings-colour.webp");
+    mix-blend-mode: color;
 }
 .hz-decor-paper,
 .hz-decor-ink {

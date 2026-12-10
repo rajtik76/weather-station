@@ -69,6 +69,7 @@
                 <span class="hz-kings-paper"></span>
                 <span class="hz-kings-engraving"></span>
                 <span class="hz-kings-ink"></span>
+                <span class="hz-kings-colour"></span>
             </div>
             <span class="hz-decor-paper"></span>
             <span class="hz-decor-engraving"></span>
