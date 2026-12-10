@@ -1,3 +1,4 @@
+import { createCalendar, daysBetween, fromRules } from "@rajtik76/whats-on";
 import { t } from "../i18n";
 import { PlzenSky } from "./sky";
 
@@ -16,189 +17,196 @@ const WOOD = "#5a3b2e";
 const SKIN = "#f1c9a5";
 const LAYERS = ["sky", "mid", "near"];
 
-const FIXED = [
+/** First entry of a day wins: fixed holidays stay ahead of the Advent Sundays. */
+const HOLIDAY_RULES = [
     {
-        key: "new-year",
-        day: 1,
-        month: 1,
-        name: t("holidays.new-year"),
-        parts: ["flags", "chimneySweep"],
-        hint: NIGHT_HINT,
+        id: "new-year",
+        title: t("holidays.new-year"),
+        on: "01-01",
+        data: { parts: ["flags", "chimneySweep"], hint: NIGHT_HINT },
     },
     {
-        key: "epiphany",
-        day: 6,
-        month: 1,
-        name: t("holidays.epiphany"),
-        parts: [],
+        id: "epiphany",
+        title: t("holidays.epiphany"),
+        on: "01-06",
+        data: { parts: [] },
     },
     {
-        key: "labour-day",
-        day: 1,
-        month: 5,
-        name: t("holidays.labour-day"),
-        parts: ["blossom", "maypole", "lovers"],
+        id: "labour-day",
+        title: t("holidays.labour-day"),
+        on: "05-01",
+        data: { parts: ["blossom", "maypole", "lovers"] },
     },
     {
-        key: "victory-day",
-        day: 8,
-        month: 5,
-        name: t("holidays.victory-day"),
-        parts: ["alliedFlags", "jeep"],
+        id: "victory-day",
+        title: t("holidays.victory-day"),
+        on: "05-08",
+        data: { parts: ["alliedFlags", "jeep"] },
     },
     {
-        key: "cyril-methodius",
-        day: 5,
-        month: 7,
-        name: t("holidays.cyril-methodius"),
-        parts: ["flags", "saints"],
+        id: "cyril-methodius",
+        title: t("holidays.cyril-methodius"),
+        on: "07-05",
+        data: { parts: ["flags", "saints"] },
     },
     {
-        key: "jan-hus",
-        day: 6,
-        month: 7,
-        name: t("holidays.jan-hus"),
-        parts: ["flags", "bonfire", "chalice"],
+        id: "jan-hus",
+        title: t("holidays.jan-hus"),
+        on: "07-06",
+        data: { parts: ["flags", "bonfire", "chalice"] },
     },
     {
-        key: "statehood",
-        day: 28,
-        month: 9,
-        name: t("holidays.statehood"),
-        parts: ["flags", "wenceslas"],
+        id: "statehood",
+        title: t("holidays.statehood"),
+        on: "09-28",
+        data: { parts: ["flags", "wenceslas"] },
     },
     {
-        key: "independence",
-        day: 28,
-        month: 10,
-        name: t("holidays.independence"),
-        parts: ["flags", "towerFlag", "bunting", "linden"],
+        id: "independence",
+        title: t("holidays.independence"),
+        on: "10-28",
+        data: { parts: ["flags", "towerFlag", "bunting", "linden"] },
     },
     {
-        key: "freedom",
-        day: 17,
-        month: 11,
-        name: t("holidays.freedom"),
-        parts: ["crowd", "candles", "havelHeart"],
+        id: "freedom",
+        title: t("holidays.freedom"),
+        on: "11-17",
+        data: { parts: ["crowd", "candles", "havelHeart"] },
     },
     {
-        key: "christmas-eve",
-        day: 24,
-        month: 12,
-        name: t("holidays.christmas-eve"),
-        parts: ["christmasTree", "carp"],
+        id: "christmas-eve",
+        title: t("holidays.christmas-eve"),
+        on: "12-24",
+        data: { parts: ["christmasTree", "carp"] },
     },
     {
-        key: "christmas-day",
-        day: 25,
-        month: 12,
-        name: t("holidays.christmas-day"),
-        parts: ["christmasTree", "carp"],
+        id: "christmas-day",
+        title: t("holidays.christmas-day"),
+        on: "12-25",
+        data: { parts: ["christmasTree", "carp"] },
     },
     {
-        key: "st-stephen",
-        day: 26,
-        month: 12,
-        name: t("holidays.st-stephen"),
-        parts: ["christmasTree", "carp"],
+        id: "st-stephen",
+        title: t("holidays.st-stephen"),
+        on: "12-26",
+        data: { parts: ["christmasTree", "carp"] },
+    },
+    {
+        id: "good-friday",
+        title: t("holidays.good-friday"),
+        on: { easter: -2 },
+        data: { parts: ["blossom", "eggTree"] },
+    },
+    {
+        id: "easter-monday",
+        title: t("holidays.easter-monday"),
+        on: { easter: 1 },
+        data: { parts: ["blossom", "eggTree", "pomlazka", "basket"] },
+    },
+    {
+        id: "advent-1",
+        title: t("holidays.advent-1"),
+        on: { nth: 4, weekday: "sun", before: "12-25" },
+        data: { parts: [] },
+    },
+    {
+        id: "advent-2",
+        title: t("holidays.advent-2"),
+        on: { nth: 3, weekday: "sun", before: "12-25" },
+        data: { parts: [] },
+    },
+    {
+        id: "advent-3",
+        title: t("holidays.advent-3"),
+        on: { nth: 2, weekday: "sun", before: "12-25" },
+        data: { parts: [] },
+    },
+    {
+        id: "advent-4",
+        title: t("holidays.advent-4"),
+        on: { nth: 1, weekday: "sun", before: "12-25" },
+        data: { parts: [] },
     },
 ];
 
-/** Anonymous Gregorian computus. */
-function easterSunday(year) {
-    const a = year % 19;
-    const b = Math.floor(year / 100);
-    const c = year % 100;
-    const d = Math.floor(b / 4);
-    const e = b % 4;
-    const f = Math.floor((b + 8) / 25);
-    const g = Math.floor((b - f + 1) / 3);
-    const h = (19 * a + b - d - g + 15) % 30;
-    const i = Math.floor(c / 4);
-    const k = c % 4;
-    const l = (32 + 2 * e + 2 * i - h - k) % 7;
-    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+const HOLIDAYS = fromRules("holidays", HOLIDAY_RULES);
+const RANK = new Map(HOLIDAY_RULES.map((rule, index) => [rule.id, index]));
 
-    return { month: Math.floor((h + l - 7 * m + 114) / 31), day: ((h + l - 7 * m + 114) % 31) + 1 };
+const SEASONS = fromRules("seasons", [
+    {
+        id: "advent",
+        title: "Advent",
+        from: { nth: 4, weekday: "sun", before: "12-25" },
+        to: "12-24",
+    },
+    { id: "christmas", title: "Christmas", from: "12-24", to: "01-05" },
+    { id: "epiphany", title: "Twelfth Night", on: "01-06" },
+]);
+
+const CALENDAR = createCalendar([HOLIDAYS, SEASONS]);
+
+/** @returns {string} the local day of `ms` as YYYY-MM-DD */
+function localDay(ms) {
+    const date = P.calendar(ms);
+
+    return `${date.year}-${String(date.month).padStart(2, "0")}-${String(date.day).padStart(2, "0")}`;
 }
 
-function shifted(year, sunday, days) {
-    const date = new Date(Date.UTC(year, sunday.month - 1, sunday.day + days, 12));
+function toHoliday(entry) {
+    const [year, month, day] = entry.start.split("-").map(Number);
 
-    return { day: date.getUTCDate(), month: date.getUTCMonth() + 1 };
+    return { key: entry.id, name: entry.title, ...entry.data, year, month, day };
 }
 
-/** @returns {number} December day of the fourth Advent Sunday: the Sunday on or before 24 December */
-function fourthAdventSunday(year) {
-    return 24 - new Date(Date.UTC(year, 11, 24)).getUTCDay();
+const lastDay = { day: "", entries: [] };
+
+function entriesOn(day) {
+    if (lastDay.day !== day) {
+        lastDay.day = day;
+        lastDay.entries = CALENDAR.on(day);
+    }
+
+    return lastDay.entries;
 }
 
-/** Advent Sundays named like holidays; Christmas Eve keeps its own name when it is the fourth. */
-function adventSundays(year) {
-    const fourth = { month: 12, day: fourthAdventSunday(year) };
-
-    return [1, 2, 3, 4]
-        .map((sunday) => ({
-            key: `advent-${sunday}`,
-            name: t(`holidays.advent-${sunday}`),
-            parts: [],
-            ...shifted(year, fourth, (sunday - 4) * 7),
-        }))
-        .filter(
-            (advent) =>
-                !FIXED.some((fixed) => fixed.day === advent.day && fixed.month === advent.month),
-        );
-}
-
-function forYear(year) {
-    const sunday = easterSunday(year);
-    const movable = [
-        {
-            key: "good-friday",
-            name: t("holidays.good-friday"),
-            parts: ["blossom", "eggTree"],
-            ...shifted(year, sunday, -2),
-        },
-        {
-            key: "easter-monday",
-            name: t("holidays.easter-monday"),
-            parts: ["blossom", "eggTree", "pomlazka", "basket"],
-            ...shifted(year, sunday, 1),
-        },
-    ];
-
-    return [...FIXED, ...movable, ...adventSundays(year)]
-        .map((holiday) => ({
-            ...holiday,
-            year,
-            ms: Date.UTC(year, holiday.month - 1, holiday.day, 12),
-        }))
-        .sort((a, b) => a.ms - b.ms);
+function seasonOn(ms, id) {
+    return (
+        entriesOn(localDay(ms)).find((entry) => entry.calendar === "seasons" && entry.id === id) ??
+        null
+    );
 }
 
 /** @returns {object|null} the holiday on the local date of `ms` */
 function at(ms) {
-    const date = P.calendar(ms);
+    const first = entriesOn(localDay(ms)).find((entry) => entry.calendar === "holidays");
 
-    return (
-        forYear(date.year).find(
-            (holiday) => holiday.day === date.day && holiday.month === date.month,
-        ) ?? null
-    );
+    return first === undefined ? null : toHoliday(first);
 }
 
 /** Next occurrence of each holiday on or after the local date of `ms`, in calendar order. */
 function upcoming(ms) {
-    const date = P.calendar(ms);
-    const today = Date.UTC(date.year, date.month - 1, date.day, 12);
-    const following = forYear(date.year + 1);
+    const today = localDay(ms);
+    const endOfNextYear = `${Number(today.slice(0, 4)) + 1}-12-31`;
+    const firstOfDay = new Map();
+    for (const entry of CALENDAR.between(today, endOfNextYear)) {
+        const current = firstOfDay.get(entry.start);
+        if (
+            entry.calendar === "holidays" &&
+            (current === undefined || RANK.get(entry.id) < RANK.get(current.id))
+        ) {
+            firstOfDay.set(entry.start, entry);
+        }
+    }
+    const taken = new Set();
+    const coming = [];
+    for (const entry of [...firstOfDay.values()].sort((a, b) => a.start.localeCompare(b.start))) {
+        if (!taken.has(entry.id)) {
+            taken.add(entry.id);
+            coming.push(toHoliday(entry));
+        }
+    }
 
-    return forYear(date.year)
-        .map((holiday) =>
-            holiday.ms >= today ? holiday : following.find((next) => next.key === holiday.key),
-        )
-        .filter((holiday) => holiday !== undefined)
-        .sort((a, b) => a.month - b.month || a.day - b.day);
+    return coming.sort((a, b) => a.month - b.month || a.day - b.day);
 }
 
 const n = (value) => (Math.round(value * 100) / 100).toString();
@@ -965,13 +973,11 @@ function cometProgress(holiday, minute) {
  * @returns {"christmas"|"epiphany"|"none"}
  */
 function decorAt(ms) {
-    const date = P.calendar(ms);
-    if (date.month === 1 && date.day === 6) {
+    if (seasonOn(ms, "epiphany") !== null) {
         return "epiphany";
     }
-    const christmas = (date.month === 12 && date.day >= 24) || (date.month === 1 && date.day <= 5);
 
-    return christmas ? "christmas" : "none";
+    return seasonOn(ms, "christmas") === null ? "none" : "christmas";
 }
 
 /**
@@ -981,15 +987,9 @@ function decorAt(ms) {
  * @returns {number} 0 to 4, 0 outside Advent
  */
 function adventCandles(ms) {
-    const date = P.calendar(ms);
-    if (date.month < 11 || (date.month === 12 && date.day > 24)) {
-        return 0;
-    }
-    const fourthSunday = fourthAdventSunday(date.year);
-    const dayOfDecember = date.month === 12 ? date.day : date.day - 30;
-    const sundaysAhead = Math.max(0, Math.ceil((fourthSunday - dayOfDecember) / 7));
+    const advent = seasonOn(ms, "advent");
 
-    return Math.max(0, 4 - sundaysAhead);
+    return advent === null ? 0 : Math.floor(daysBetween(advent.start, localDay(ms)) / 7) + 1;
 }
 
 const ramp = (value, from, to) => Math.min(1, Math.max(0, (value - from) / (to - from)));
@@ -1037,7 +1037,6 @@ export const PlzenHolidays = {
     at,
     upcoming,
     props,
-    easterSunday,
     cometProgress,
     decorAt,
     adventCandles,

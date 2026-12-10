@@ -1,11 +1,6 @@
 import { expect, it } from "vite-plus/test";
 import { PlzenHolidays as H } from "./holidays";
 
-it("finds Easter Sunday by the Gregorian computus", () => {
-    expect(H.easterSunday(2026)).toEqual({ month: 4, day: 5 });
-    expect(H.easterSunday(2027)).toEqual({ month: 3, day: 28 });
-});
-
 it("names the holiday on its Prague calendar date", () => {
     expect(H.at(Date.UTC(2026, 11, 24, 12)).key).toBe("christmas-eve");
     expect(H.at(Date.UTC(2027, 2, 29, 12)).key).toBe("easter-monday");
@@ -109,4 +104,24 @@ it("lists the coming days even when next year has no fourth Advent Sunday of its
     expect(keys).not.toContain(undefined);
     expect(keys).not.toContain("advent-4");
     expect(keys).toContain("christmas-eve");
+});
+
+it("lists next year's fourth Advent Sunday after this one fell on Christmas Eve", () => {
+    const coming = H.upcoming(Date.UTC(2023, 11, 26, 12));
+
+    expect(coming.find((holiday) => holiday.key === "advent-4")).toMatchObject({
+        year: 2024,
+        month: 12,
+        day: 22,
+    });
+});
+
+it("lists Easter of next year once this year's has passed", () => {
+    const coming = H.upcoming(Date.UTC(2029, 3, 10, 12));
+
+    expect(coming.find((holiday) => holiday.key === "easter-monday")).toMatchObject({
+        year: 2030,
+        month: 4,
+        day: 22,
+    });
 });
