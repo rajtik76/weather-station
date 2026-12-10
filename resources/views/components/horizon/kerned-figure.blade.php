@@ -1,3 +1,3 @@
-{{-- Instrument Serif: 7 and 1 nearly touch. --}}
+{{-- Instrument Serif: 7-1 and 1-2 nearly touch. --}}
 @props(['value'])
-{!! str_replace('71', '7<span class="hz-kern">1</span>', e($value)) !!}
+{!! preg_replace('/(?<=7)1|(?<=1)2/', '<span class="hz-kern">$0</span>', e($value)) !!}
