@@ -14,14 +14,20 @@
         <p class="hz-kicker">{{ __('overview.hero.waiting') }}</p>
     @else
         @php($shadeNow = $this->temperatureTrace->latest())
-        <p class="hz-kicker">{{ __($shadeNow === null ? 'overview.hero.in_shield' : 'overview.hero.in_shade') }}</p>
-        <h1 class="hz-temp"><span class="sr-only">{{ __($shadeNow === null ? 'overview.hero.sensor_temperature' : 'overview.hero.shade_temperature') }} </span>{{ $celsius->format($shadeNow ?? $temperature['now']) }}<span class="hz-temp-unit">{{ $celsius->unit() }}</span></h1>
+        @php($shieldCorrection = $shadeNow === null ? null : round($shadeNow - $temperature['now'], 2))
+        @php([$kicker, $temperatureLabel] = match (true) {
+            $shadeNow === null => ['in_shield', 'sensor_temperature'],
+            $this->isDaylight => ['in_shade', 'shade_temperature'],
+            default => ['outdoors', 'outdoor_temperature'],
+        })
+        <p class="hz-kicker">{{ __('overview.hero.'.$kicker) }}</p>
+        <h1 class="hz-temp"><span class="sr-only">{{ __('overview.hero.'.$temperatureLabel) }} </span>{{ $celsius->format($shadeNow ?? $temperature['now']) }}<span class="hz-temp-unit">{{ $celsius->unit() }}</span></h1>
         <p class="hz-sensor">
             <span>{{ __('overview.hero.sensor_in_shield') }} <b>{{ $celsius->format($temperature['now']) }} {{ $celsius->unit() }}</b></span>
-            @if ($shadeNow !== null)
-                <span title="{{ __('overview.hero.shield_correction') }}">{{ __('overview.hero.shield_correction') }} <b>{{ $celsius->format($shadeNow - $temperature['now'], signed: true) }} {{ $celsius->unit() }}</b></span>
-            @else
+            @if ($shadeNow === null)
                 <span title="{{ __('overview.hero.estimate_needs') }}">{{ __('overview.hero.estimate_unavailable') }}</span>
+            @elseif ($shieldCorrection != 0)
+                <span>{{ __('overview.hero.shield_correction') }} <b>{{ $celsius->format($shieldCorrection, signed: true) }} {{ $celsius->unit() }}</b></span>
             @endif
             <span>
                 @if (abs($temperature['delta']) < 0.05)

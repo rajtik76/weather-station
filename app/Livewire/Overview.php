@@ -15,6 +15,7 @@ use App\ValueObject\ComparisonDay;
 use App\ValueObject\DayFigures;
 use App\ValueObject\RainSpell;
 use App\ValueObject\Readout;
+use App\ValueObject\SolarPosition;
 use App\ValueObject\StationSite;
 use App\ValueObject\TemperatureComparison;
 use App\ValueObject\TemperatureTrace;
@@ -40,6 +41,7 @@ use Livewire\Attributes\Title;
  * @property-read ?RainIntensity $rainIntensity
  * @property-read ?PrecipitationForm $precipitationForm
  * @property-read ?WindIntensity $windIntensity
+ * @property-read bool $isDaylight
  * @property-read Summary $referenceSummary
  * @property-read list<Channel> $silentChannels
  * @property-read array{lat: float, lng: float, radius: int} $approximateLocation
@@ -192,6 +194,13 @@ class Overview extends StationPage
         }
 
         return Readout::of($this->newestMeasurement->data)->wind();
+    }
+
+    /** Shade exists only while the sun is above the horizon. */
+    #[Computed]
+    public function isDaylight(): bool
+    {
+        return SolarPosition::at(now()->getTimestamp(), StationSite::LATITUDE, StationSite::LONGITUDE)->elevation > 0;
     }
 
     /**

@@ -6,6 +6,7 @@ use App\Enums\Channel;
 use App\Livewire\Overview;
 use App\Models\Measurement;
 use App\Models\Sensor;
+use App\Models\TemperatureCalibration;
 use App\ValueObject\LightWindow;
 use App\ValueObject\MeasurementDataV1;
 use App\ValueObject\MeasurementDataV2;
@@ -528,3 +529,40 @@ it('hands the sky the wind heard in the newest window and names it', function (i
     'a rumble of 72 dB' => [7200, 'breeze', 'Windy now'],
     'a quiet 25 Hz band' => [6000, 'calm', null],
 ]);
+
+function correctedHero(string $at): void
+{
+    $end = Date::parse($at)->getTimestamp();
+    test()->travelTo(Date::createFromTimestampUTC($end + 60));
+    $sensor = Sensor::factory()->create();
+    correctionHistory($sensor, $end);
+    TemperatureCalibration::factory()->for($sensor)->create();
+}
+
+it('calls the corrected figure the shade temperature only while the sun is up', function (string $at, string $kicker, string $label): void {
+    correctedHero($at);
+
+    $this->get(route('overview'))
+        ->assertOk()
+        ->assertSeeInOrder([$kicker, $label]);
+})->with([
+    'day' => ['2026-10-16T07:00:00Z', 'In the shade, right now', 'Shade temperature in Plzeň:'],
+    'night' => ['2026-10-16T20:00:00Z', 'Outside, right now', 'Outdoor temperature in Plzeň:'],
+]);
+
+it('shows the shield correction while the sun heats the shield', function (): void {
+    correctedHero('2026-10-16T07:00:00Z');
+
+    $this->get(route('overview'))
+        ->assertOk()
+        ->assertSeeInOrder(['Shield correction', '−0,90 °C']);
+});
+
+it('hides a shield correction that rounds to zero', function (): void {
+    correctedHero('2026-10-16T20:00:00Z');
+
+    $this->get(route('overview'))
+        ->assertOk()
+        ->assertSee('Outside, right now')
+        ->assertDontSee('Shield correction');
+});
