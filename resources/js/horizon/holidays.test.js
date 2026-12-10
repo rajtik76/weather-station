@@ -42,8 +42,14 @@ it("keeps the Christmas tree from 24 December to 6 January", () => {
     expect(H.decorAt(Date.UTC(2026, 11, 23, 22, 59))).toBe("none");
     expect(H.decorAt(Date.UTC(2026, 11, 23, 23, 0))).toBe("christmas");
     expect(H.decorAt(Date.UTC(2026, 11, 29, 12))).toBe("christmas");
-    expect(H.decorAt(Date.UTC(2027, 0, 6, 22, 59))).toBe("christmas");
+    expect(H.decorAt(Date.UTC(2027, 0, 5, 22, 59))).toBe("christmas");
+    expect(H.decorAt(Date.UTC(2027, 0, 6, 22, 59))).toBe("epiphany");
     expect(H.decorAt(Date.UTC(2027, 0, 6, 23, 0))).toBe("none");
+});
+
+it("sends the Three Kings along the hills on Twelfth Night only", () => {
+    expect(H.decorAt(Date.UTC(2027, 0, 5, 23, 0))).toBe("epiphany");
+    expect(H.decorAt(Date.UTC(2026, 0, 6, 12))).toBe("epiphany");
 });
 
 it("builds the New Year's fireworks to midnight and lets them die out by dawn", () => {

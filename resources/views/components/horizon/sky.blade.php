@@ -65,6 +65,11 @@
         <span class="hz-city-windows hz-city-windows-c"></span>
         <span class="hz-city-windows hz-city-windows-d"></span>
         <div class="hz-decor">
+            <div class="hz-kings">
+                <span class="hz-kings-paper"></span>
+                <span class="hz-kings-engraving"></span>
+                <span class="hz-kings-ink"></span>
+            </div>
             <span class="hz-decor-paper"></span>
             <span class="hz-decor-engraving"></span>
             <span class="hz-decor-ink"></span>

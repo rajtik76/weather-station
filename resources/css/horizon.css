@@ -381,9 +381,20 @@
     inset: auto 0 0;
     aspect-ratio: 3200 / 790;
 }
-.hz-scene[data-decor="christmas"] .hz-decor {
+.hz-scene:is([data-decor="christmas"], [data-decor="epiphany"]) .hz-decor {
     display: block;
 }
+.hz-kings {
+    display: none;
+    position: absolute;
+    inset: 0;
+}
+.hz-scene[data-decor="epiphany"] .hz-kings {
+    display: block;
+}
+.hz-kings-paper,
+.hz-kings-engraving,
+.hz-kings-ink,
 .hz-decor-paper,
 .hz-decor-engraving,
 .hz-decor-ink,
@@ -395,6 +406,22 @@
     background-position: center;
     background-size: 100% 100%;
     background-repeat: no-repeat;
+}
+.hz-kings-paper,
+.hz-kings-ink {
+    mask: url("../images/horizon/plzen-kings.webp") center / 100% 100%;
+}
+.hz-kings-paper {
+    background: rgb(var(--s3));
+}
+.hz-kings-engraving {
+    background-image: url("../images/horizon/plzen-kings.webp");
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+}
+.hz-kings-ink {
+    background: rgb(var(--near));
+    mix-blend-mode: lighten;
 }
 .hz-decor-paper,
 .hz-decor-ink {

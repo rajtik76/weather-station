@@ -929,13 +929,17 @@ function cometProgress(holiday, minute) {
 }
 
 /**
- * Decoration dressing the city on a local date: the Christmas tree stands from 24 December to Twelfth Night, 6 January.
+ * Decoration dressing the city on a local date: the Christmas tree stands from 24 December to Twelfth Night, 6 January,
+ * and on Twelfth Night the Three Kings ride along the hills beside it.
  *
- * @returns {"christmas"|"none"}
+ * @returns {"christmas"|"epiphany"|"none"}
  */
 function decorAt(ms) {
     const date = P.calendar(ms);
-    const christmas = (date.month === 12 && date.day >= 24) || (date.month === 1 && date.day <= 6);
+    if (date.month === 1 && date.day === 6) {
+        return "epiphany";
+    }
+    const christmas = (date.month === 12 && date.day >= 24) || (date.month === 1 && date.day <= 5);
 
     return christmas ? "christmas" : "none";
 }
