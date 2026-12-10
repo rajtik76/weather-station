@@ -45,6 +45,19 @@ final readonly class Discord
             fn (RainCommand $command): array => ['name' => $command->value, 'description' => $command->description(), 'type' => 1],
             RainCommand::cases(),
         );
+        $commands[] = [
+            'name' => DiscordSilence::COMMAND,
+            'description' => 'Pause rain prompts for a few hours',
+            'type' => 1,
+            'options' => [[
+                'type' => 4,
+                'name' => DiscordSilence::HOURS_OPTION,
+                'description' => 'How many hours, '.DiscordSilence::DEFAULT_HOURS.' when left out',
+                'required' => false,
+                'min_value' => 1,
+                'max_value' => DiscordSilence::MAX_HOURS,
+            ]],
+        ];
 
         $this->client()->put('/applications/'.$this->required('application_id').'/commands', $commands)->throw();
     }

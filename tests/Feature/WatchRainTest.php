@@ -8,6 +8,7 @@ use App\Models\Measurement;
 use App\Models\RainReport;
 use App\Models\Sensor;
 use App\Queries\Discord;
+use App\Queries\DiscordSilence;
 use App\ValueObject\LocalTime;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Client\Request;
@@ -207,6 +208,80 @@ it('waits half an hour after a prompt before asking again', function (): void {
     expect($next->refresh()->discord_message_id)->toBe('1500000000000000006');
 });
 
+it('does not ask while silenced', function (): void {
+    freezeTime();
+    Http::preventStrayRequests();
+    configureDiscord();
+    resolve(DiscordSilence::class)->start(4);
+    heardWindow(Sensor::factory()->create(), now()->getTimestamp() - 60, rainy: true);
+
+    expect(Artisan::call('rain:watch'))->toBe(0);
+
+    Http::assertNothingSent();
+    expect(RainReport::query()->sole()->discord_message_id)->toBeNull();
+});
+
+it('does not ask after a silence about a change heard during it', function (): void {
+    freezeTime();
+    Http::preventStrayRequests();
+    configureDiscord();
+    resolve(DiscordSilence::class)->start(1);
+    RainReport::factory()->create(['timestamp' => now()->getTimestamp() + 1800, 'detected' => true, 'discord_message_id' => null]);
+
+    travel(61)->minutes();
+
+    expect(Artisan::call('rain:watch'))->toBe(0);
+
+    Http::assertNothingSent();
+});
+
+it('does not say rain stopped after a silence when it started before it', function (int $endAfterSilence): void {
+    freezeTime();
+    Http::preventStrayRequests();
+    configureDiscord();
+    $sensor = Sensor::factory()->create();
+    RainReport::factory()->for($sensor)->create(['timestamp' => now()->getTimestamp() - 600, 'detected' => true]);
+    resolve(DiscordSilence::class)->start(1);
+
+    travel(60 + $endAfterSilence)->minutes();
+    RainReport::factory()->for($sensor)->create(['timestamp' => now()->getTimestamp() - 60, 'detected' => false, 'discord_message_id' => null]);
+
+    expect(Artisan::call('rain:watch'))->toBe(0);
+
+    Http::assertNothingSent();
+})->with(['right after' => [5], 'hours later' => [180]]);
+
+it('keeps the night quiet when a silence ends during it', function (string $silencedAt, int $hours, string $checkedAt, int $heardMinutesAgo): void {
+    travelTo(CarbonImmutable::parse('2026-10-25 '.$silencedAt, LocalTime::TIMEZONE));
+    Http::preventStrayRequests();
+    configureDiscord();
+    resolve(DiscordSilence::class)->start($hours);
+
+    travelTo(CarbonImmutable::parse('2026-10-26 '.$checkedAt, LocalTime::TIMEZONE));
+    freezeTime();
+    RainReport::factory()->create(['timestamp' => now()->getTimestamp() - $heardMinutesAgo * 60, 'detected' => true, 'discord_message_id' => null]);
+
+    expect(Artisan::call('rain:watch'))->toBe(0);
+
+    Http::assertNothingSent();
+})->with([
+    'ended at 3:00, checked at 4:00' => ['21:00', 6, '04:00', 1],
+    'ended at 3:00, morning after a night change' => ['21:00', 6, '07:05', 120],
+]);
+
+it('asks as usual once a silence is over', function (): void {
+    freezeTime();
+    Http::preventStrayRequests();
+    Http::fake([configureDiscord() => Http::response(['id' => '1500000000000000008'])]);
+    resolve(DiscordSilence::class)->start(1);
+
+    travel(61)->minutes();
+    heardWindow(Sensor::factory()->create(), now()->getTimestamp() - 60, rainy: true);
+
+    expect(Artisan::call('rain:watch'))->toBe(0)
+        ->and(RainReport::query()->sole()->discord_message_id)->toBe('1500000000000000008');
+});
+
 it('reads a stale window as no answer, not as a dry sky', function (): void {
     freezeTime();
     Http::preventStrayRequests();
@@ -265,7 +340,7 @@ it('does nothing until Discord is configured', function (): void {
     assertDatabaseCount('rain_reports', 0);
 });
 
-it('registers the rain, snow and dry slash commands', function (): void {
+it('registers the rain, snow, dry and silent slash commands', function (): void {
     Http::preventStrayRequests();
     configureDiscord();
     Http::fake([Discord::BASE_URL.'/applications/1400000000000000000/commands' => Http::response([])]);
@@ -273,5 +348,6 @@ it('registers the rain, snow and dry slash commands', function (): void {
     expect(Artisan::call('discord:register-commands'))->toBe(0);
 
     Http::assertSent(fn (Request $request): bool => $request->method() === 'PUT'
-        && array_column($request->data(), 'name') === ['rain', 'snow', 'dry']);
+        && array_column($request->data(), 'name') === ['rain', 'snow', 'dry', 'silent']
+        && $request->data()[3]['options'][0]['name'] === 'hours');
 });

@@ -8,6 +8,7 @@ use App\Enums\RainReportSource;
 use App\Models\RainReport;
 use App\Models\Sensor;
 use App\Queries\Discord;
+use App\Queries\DiscordSilence;
 use App\Queries\RainHearing;
 use App\Queries\Stations;
 use App\ValueObject\LocalTime;
@@ -32,7 +33,7 @@ class WatchRain extends Command
 
     private const string LAST_PROMPT_KEY = 'rain:watch:last-prompt';
 
-    public function handle(Stations $stations, RainHearing $hearing, Discord $discord): int
+    public function handle(Stations $stations, RainHearing $hearing, Discord $discord, DiscordSilence $silence): int
     {
         if (! $discord->isConfigured()) {
             $this->line('Discord is not configured.');
@@ -45,7 +46,7 @@ class WatchRain extends Command
         foreach ($stations->all() as $sensor) {
             try {
                 $this->recordChange($sensor, $hearing);
-                $this->postNewest($sensor, $discord);
+                $this->postNewest($sensor, $discord, $silence);
             } catch (Throwable $exception) {
                 $failed = true;
                 $this->error($sensor->name.': '.$exception->getMessage());
@@ -81,22 +82,22 @@ class WatchRain extends Command
         ]);
     }
 
-    /** Newest unsent report only; retried until Discord accepts it. */
-    private function postNewest(Sensor $sensor, Discord $discord): void
+    /** Newest unsent report only; retried until Discord accepts it. Changes heard while silenced are never sent. */
+    private function postNewest(Sensor $sensor, Discord $discord, DiscordSilence $silence): void
     {
         $promptHoursStart = $this->promptHoursStart();
 
-        if ($promptHoursStart === null || Cache::has(self::LAST_PROMPT_KEY)) {
+        if ($promptHoursStart === null || $silence->isActive() || Cache::has(self::LAST_PROMPT_KEY)) {
             return;
         }
 
         $report = $this->detectorReports($sensor)
             ->whereNull('discord_message_id')
-            ->where('timestamp', '>=', $promptHoursStart)
+            ->where('timestamp', '>=', max($promptHoursStart, $silence->endedAt()))
             ->orderByDesc('timestamp')
             ->first();
 
-        if (! $report instanceof RainReport || ($report->detected === false && ! $this->wasStartPosted($sensor, $report))) {
+        if (! $report instanceof RainReport || ($report->detected === false && ! $this->wasStartPosted($sensor, $report, $silence))) {
             return;
         }
 
@@ -106,11 +107,12 @@ class WatchRain extends Command
         $this->info($sensor->name.': '.($report->detected === true ? 'rain heard' : 'rain no longer heard').' at '.LocalTime::of($report->timestamp)->stamp().', asked on Discord.');
     }
 
-    /** The last prompt Discord got before this end said rain was heard. */
-    private function wasStartPosted(Sensor $sensor, RainReport $end): bool
+    /** The last prompt Discord got before this end said rain was heard, and no silence came after it. */
+    private function wasStartPosted(Sensor $sensor, RainReport $end, DiscordSilence $silence): bool
     {
         $lastPosted = $this->detectorReports($sensor)
             ->where('timestamp', '<', $end->timestamp)
+            ->where('timestamp', '>=', $silence->startedAt())
             ->whereNotNull('discord_message_id')
             ->orderByDesc('timestamp')
             ->first();

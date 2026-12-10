@@ -8,6 +8,7 @@ use App\Enums\RainReportSource;
 use App\Models\Measurement;
 use App\Models\RainReport;
 use App\Models\Sensor;
+use App\Queries\DiscordSilence;
 use App\ValueObject\LocalTime;
 use Illuminate\Testing\TestResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -123,6 +124,32 @@ it('records the answer and marks it in the message, keeping the buttons for a ch
     'snow instead' => ['snow', Precipitation::Snow, '🌨️ snowing'],
     'refuted' => ['no', Precipitation::None, '❌ not raining'],
 ]);
+
+it('silences the prompts for four hours or for the hours given', function (array $options, int $hours): void {
+    freezeTime();
+    $silence = resolve(DiscordSilence::class);
+
+    discordInteraction(['type' => 2, 'data' => ['name' => 'silent', 'options' => $options]])
+        ->assertOk()
+        ->assertExactJson(['type' => 4, 'data' => [
+            'content' => "🔕 No prompts for {$hours} h, until ".LocalTime::of(now()->getTimestamp() + $hours * 3600)->stamp().'.',
+        ]]);
+
+    expect($silence->isActive())->toBeTrue()
+        ->and($silence->startedAt())->toBe(now()->getTimestamp())
+        ->and($silence->endedAt())->toBe(now()->getTimestamp() + $hours * 3600);
+})->with([
+    'default' => [[], 4],
+    'hours given' => [[['name' => 'hours', 'type' => 4, 'value' => 9]], 9],
+]);
+
+it('refuses a silence out of range', function (int $hours): void {
+    discordInteraction(['type' => 2, 'data' => ['name' => 'silent', 'options' => [['name' => 'hours', 'type' => 4, 'value' => $hours]]]])
+        ->assertOk()
+        ->assertJsonPath('data.content', 'Silence takes 1 to 72 hours.');
+
+    expect(resolve(DiscordSilence::class)->isActive())->toBeFalse();
+})->with([0, 73]);
 
 it('tells the owner when the answered report is gone', function (): void {
     discordInteraction(['type' => 3, 'data' => ['custom_id' => 'rain-report:999:yes']])

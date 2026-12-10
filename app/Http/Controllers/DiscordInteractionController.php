@@ -8,6 +8,7 @@ use App\Enums\RainCommand;
 use App\Enums\RainReportSource;
 use App\Models\RainReport;
 use App\Queries\Discord;
+use App\Queries\DiscordSilence;
 use App\Queries\RainHearing;
 use App\Queries\Stations;
 use App\ValueObject\LocalTime;
@@ -15,7 +16,7 @@ use App\ValueObject\RainPrompt;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** Discord interactions endpoint: /rain, /snow, /dry and the ✅/🌨️/❌ buttons. */
+/** Discord interactions endpoint: /rain, /snow, /dry, /silent and the ✅/🌨️/❌ buttons. */
 class DiscordInteractionController extends Controller
 {
     private const int PING = 1;
@@ -32,7 +33,7 @@ class DiscordInteractionController extends Controller
 
     private const int EPHEMERAL = 64;
 
-    public function __invoke(Request $request, Stations $stations, RainHearing $hearing, Discord $discord): JsonResponse
+    public function __invoke(Request $request, Stations $stations, RainHearing $hearing, Discord $discord, DiscordSilence $silence): JsonResponse
     {
         $type = $request->integer('type');
 
@@ -48,7 +49,9 @@ class DiscordInteractionController extends Controller
         }
 
         return match ($type) {
-            self::APPLICATION_COMMAND => $this->observe($request, $stations, $hearing),
+            self::APPLICATION_COMMAND => $request->string('data.name')->value() === DiscordSilence::COMMAND
+                ? $this->silence($request, $silence)
+                : $this->observe($request, $stations, $hearing),
             self::MESSAGE_COMPONENT => $this->answer($request),
             default => $this->unsupported(),
         };
@@ -87,6 +90,20 @@ class DiscordInteractionController extends Controller
         };
 
         return $this->reply($logged.$detector);
+    }
+
+    private function silence(Request $request, DiscordSilence $silence): JsonResponse
+    {
+        $option = collect($request->array('data.options'))->firstWhere('name', DiscordSilence::HOURS_OPTION);
+        $hours = is_array($option) && is_int($option['value'] ?? null) ? $option['value'] : DiscordSilence::DEFAULT_HOURS;
+
+        if ($hours < 1 || $hours > DiscordSilence::MAX_HOURS) {
+            return $this->reply('Silence takes 1 to '.DiscordSilence::MAX_HOURS.' hours.');
+        }
+
+        $until = $silence->start($hours);
+
+        return $this->reply("🔕 No prompts for {$hours} h, until ".LocalTime::of($until)->stamp().'.');
     }
 
     private function answer(Request $request): JsonResponse
