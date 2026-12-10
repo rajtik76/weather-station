@@ -21,7 +21,7 @@
             default => ['outdoors', 'outdoor_temperature'],
         })
         <p class="hz-kicker">{{ __('overview.hero.'.$kicker) }}</p>
-        <h1 class="hz-temp"><span class="sr-only">{{ __('overview.hero.'.$temperatureLabel) }} </span>{{ $celsius->format($shadeNow ?? $temperature['now']) }}<span class="hz-temp-unit">{{ $celsius->unit() }}</span></h1>
+        <h1 class="hz-temp"><span class="sr-only">{{ __('overview.hero.'.$temperatureLabel) }} </span><x-horizon.kerned-figure :value="$celsius->format($shadeNow ?? $temperature['now'])" /><span class="hz-temp-unit">{{ $celsius->unit() }}</span></h1>
         <p class="hz-sensor">
             <span>{{ __('overview.hero.sensor_in_shield') }} <b>{{ $celsius->format($temperature['now']) }} {{ $celsius->unit() }}</b></span>
             @if ($shadeNow === null)

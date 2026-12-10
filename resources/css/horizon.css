@@ -1451,9 +1451,11 @@
     display: flex;
     align-items: flex-start;
     font: 400 clamp(7rem, min(23vw, 37vh), 21rem)/0.84 var(--font-display);
-    letter-spacing: -0.01em;
-    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
     text-shadow: 0 0.02em 0.4em rgb(4 8 24 / 0.28);
+}
+.hz-kern {
+    margin-left: 0.05em;
 }
 .hz-temp-unit {
     font-size: 0.3em;
