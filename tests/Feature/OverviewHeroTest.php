@@ -530,6 +530,19 @@ it('hands the sky the wind heard in the newest window and names it', function (i
     'a quiet 25 Hz band' => [6000, 'calm', null],
 ]);
 
+it('hands the sky the rain, its form and the wind on every page', function (string $page): void {
+    Measurement::factory()->for(Sensor::factory())->v3()->create([
+        'timestamp' => now()->subMinutes(5)->getTimestamp(),
+        'data' => (string) spectrumWindow(52.0, 3.0, laeq: 66.0, la90: 56.0, humidity: 9300, temperature: 10),
+    ]);
+
+    $html = (string) $this->get(route($page))->getContent();
+
+    expect($html)->toContain('data-rain-state="heavy"')
+        ->toContain('data-fall-state="snow"')
+        ->toContain('data-wind-state="');
+})->with(['overview', 'charts', 'comparison']);
+
 function correctedHero(string $at): void
 {
     $end = Date::parse($at)->getTimestamp();

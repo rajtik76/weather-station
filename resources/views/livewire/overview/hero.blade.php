@@ -9,7 +9,6 @@
 @endunless
 
 <div class="hz-copy hz-gutter">
-    <span hidden data-rain-state="{{ $this->rainIntensity?->value ?? 'none' }}" data-fall-state="{{ $this->precipitationForm?->value ?? 'rain' }}" data-wind-state="{{ $this->windIntensity?->value ?? 'calm' }}"></span>
     @if ($temperature === null)
         <p class="hz-kicker">{{ __('overview.hero.waiting') }}</p>
     @else

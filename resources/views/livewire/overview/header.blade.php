@@ -1,5 +1,6 @@
 @php($page ??= 'overview')
 {{-- The menu folds behind a button on phones. Alpine owns the open state; wire:ignore.self keeps a poll's morph off its attributes. --}}
+<span hidden data-rain-state="{{ $this->rainIntensity?->value ?? 'none' }}" data-fall-state="{{ $this->precipitationForm?->value ?? 'rain' }}" data-wind-state="{{ $this->windIntensity?->value ?? 'calm' }}"></span>
 <div class="hz-nav hz-gutter" x-data="{ open: false }" x-on:keydown.escape.window="open = false">
     <a href="{{ $this->pageUrl('overview') }}" class="hz-brand" aria-label="{{ __('site.nav.brand') }}"><b>{{ __('site.name') }}</b><span>{{ __('site.place') }}</span></a>
     <button

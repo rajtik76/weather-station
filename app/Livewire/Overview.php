@@ -5,15 +5,9 @@ declare(strict_types=1);
 namespace App\Livewire;
 
 use App\Enums\Channel;
-use App\Enums\PrecipitationForm;
-use App\Enums\RainIntensity;
-use App\Enums\WindIntensity;
-use App\Queries\RainHearing;
 use App\Queries\TemperatureHistory;
-use App\ValueObject\ChartWindow;
 use App\ValueObject\ComparisonDay;
 use App\ValueObject\DayFigures;
-use App\ValueObject\RainSpell;
 use App\ValueObject\Readout;
 use App\ValueObject\SolarPosition;
 use App\ValueObject\StationSite;
@@ -37,10 +31,6 @@ use Livewire\Attributes\Title;
  * @property-read list<Channel> $channels
  * @property-read TemperatureTrace $temperatureTrace
  * @property-read ?bool $rainHeard
- * @property-read ?RainSpell $rainNow
- * @property-read ?RainIntensity $rainIntensity
- * @property-read ?PrecipitationForm $precipitationForm
- * @property-read ?WindIntensity $windIntensity
  * @property-read bool $isDaylight
  * @property-read Summary $referenceSummary
  * @property-read list<Channel> $silentChannels
@@ -62,9 +52,6 @@ class Overview extends StationPage
     /** Blurs the public map into a circle this wide. */
     private const int LOCATION_RADIUS_METRES = 800;
 
-    /** Start of the trailing 24 hours, fixed per request so the measured and estimated traces share rows. */
-    private ?int $dayStart = null;
-
     /** Stamp of the newest reading already on screen; null before the station's first. */
     #[Locked]
     public ?int $shownReadingAt = null;
@@ -80,11 +67,6 @@ class Overview extends StationPage
         parent::updatedSensor();
         unset($this->newestMeasurement);
         $this->shownReadingAt = $this->newestMeasurement?->timestamp;
-    }
-
-    private function dayStart(): int
-    {
-        return $this->dayStart ??= now()->subDay()->getTimestamp();
     }
 
     public function render(): View
@@ -147,53 +129,6 @@ class Overview extends StationPage
             [Channel::Noise, Channel::Light],
             fn (Channel $channel): bool => isset($this->metrics[$channel->value]) && ($newest[$channel->value] ?? null) === null,
         ));
-    }
-
-    /** Pauses shorter than RainHearing::DRY_SPELL_SECONDS belong to the same rain, as in rain:watch. */
-    #[Computed]
-    public function rainNow(): ?RainSpell
-    {
-        if ($this->isSilent) {
-            return null;
-        }
-
-        return RainSpell::current(
-            $this->record()->rainSince($this->dayStart()),
-            intdiv(RainHearing::DRY_SPELL_SECONDS, ChartWindow::STEP_SECONDS),
-        );
-    }
-
-    /** Heavy while the newest window rings the shield, light for the rest of a spell. */
-    #[Computed]
-    public function rainIntensity(): ?RainIntensity
-    {
-        if (! $this->rainNow instanceof RainSpell || $this->newestMeasurement === null) {
-            return null;
-        }
-
-        return Readout::of($this->newestMeasurement->data)->heavyRain() === true ? RainIntensity::Heavy : RainIntensity::Light;
-    }
-
-    /** Rain, sleet or snow by the newest reading's wet-bulb temperature, while a spell lasts. */
-    #[Computed]
-    public function precipitationForm(): ?PrecipitationForm
-    {
-        if (! $this->rainNow instanceof RainSpell || $this->newestMeasurement === null) {
-            return null;
-        }
-
-        return Readout::of($this->newestMeasurement->data)->precipitationForm();
-    }
-
-    /** The newest window alone: a gust spell has no pause rule yet. */
-    #[Computed]
-    public function windIntensity(): ?WindIntensity
-    {
-        if ($this->isSilent || $this->newestMeasurement === null) {
-            return null;
-        }
-
-        return Readout::of($this->newestMeasurement->data)->wind();
     }
 
     /** Shade exists only while the sun is above the horizon. */
