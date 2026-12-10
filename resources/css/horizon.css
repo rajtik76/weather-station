@@ -1382,6 +1382,7 @@
 }
 .hz-temp {
     margin: 0;
+    padding-bottom: 0.1em;
     display: flex;
     align-items: flex-start;
     font: 400 clamp(7rem, min(23vw, 37vh), 21rem)/0.84 var(--font-display);
