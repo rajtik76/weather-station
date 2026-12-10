@@ -178,6 +178,9 @@ function mount(hero) {
         const holiday = H.at(state.ms);
         showHoliday(holiday);
         scene.dataset.decor = H.decorAt(state.ms);
+        const candles = H.adventCandles(state.ms);
+        scene.dataset.advent = String(candles);
+        set("--advent", String(candles));
         const darkness = 1 - P.ramp(state.elevation, -6, 2);
         fireworksShow.setIntensity(H.fireworksAt(state.ms, state.minute) * darkness);
         const year = H.newYearAt(state.ms);

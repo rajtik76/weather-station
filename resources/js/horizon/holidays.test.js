@@ -71,6 +71,29 @@ it("greets the new year on 1 January only", () => {
     expect(H.newYearAt(Date.UTC(2026, 11, 31, 12))).toBeNull();
 });
 
+it("lights one more Advent candle each Advent Sunday until Christmas Eve ends", () => {
+    const local = (month, day) => Date.UTC(2026, month - 1, day) - 3600e3;
+
+    expect(H.adventCandles(local(11, 28) + 86399e3)).toBe(0);
+    expect(H.adventCandles(local(11, 29))).toBe(1);
+    expect(H.adventCandles(local(12, 5))).toBe(1);
+    expect(H.adventCandles(local(12, 6))).toBe(2);
+    expect(H.adventCandles(local(12, 13))).toBe(3);
+    expect(H.adventCandles(local(12, 20))).toBe(4);
+    expect(H.adventCandles(local(12, 24) + 86399e3)).toBe(4);
+    expect(H.adventCandles(local(12, 25))).toBe(0);
+    expect(H.adventCandles(local(10, 31))).toBe(0);
+});
+
+it("makes Christmas Eve the fourth Advent Sunday when it falls on a Sunday", () => {
+    const local = (month, day) => Date.UTC(2023, month - 1, day) - 3600e3;
+
+    expect(H.adventCandles(local(12, 2))).toBe(0);
+    expect(H.adventCandles(local(12, 3))).toBe(1);
+    expect(H.adventCandles(local(12, 23))).toBe(3);
+    expect(H.adventCandles(local(12, 24))).toBe(4);
+});
+
 it("names the Advent Sundays and lets Christmas Eve keep its name on a Sunday", () => {
     expect(H.at(Date.UTC(2026, 10, 29, 12)).key).toBe("advent-1");
     expect(H.at(Date.UTC(2026, 11, 13, 12)).key).toBe("advent-3");

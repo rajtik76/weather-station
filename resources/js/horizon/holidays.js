@@ -974,6 +974,24 @@ function decorAt(ms) {
     return christmas ? "christmas" : "none";
 }
 
+/**
+ * Candles burning on the Advent wreath on a local date: one more from each Advent Sunday,
+ * the fourth being the last Sunday on or before 24 December; all four until Christmas Eve ends.
+ *
+ * @returns {number} 0 to 4, 0 outside Advent
+ */
+function adventCandles(ms) {
+    const date = P.calendar(ms);
+    if (date.month < 11 || (date.month === 12 && date.day > 24)) {
+        return 0;
+    }
+    const fourthSunday = fourthAdventSunday(date.year);
+    const dayOfDecember = date.month === 12 ? date.day : date.day - 30;
+    const sundaysAhead = Math.max(0, Math.ceil((fourthSunday - dayOfDecember) / 7));
+
+    return Math.max(0, 4 - sundaysAhead);
+}
+
 const ramp = (value, from, to) => Math.min(1, Math.max(0, (value - from) / (to - from)));
 
 /**
@@ -1022,6 +1040,7 @@ export const PlzenHolidays = {
     easterSunday,
     cometProgress,
     decorAt,
+    adventCandles,
     fireworksAt,
     newYearAt,
 };

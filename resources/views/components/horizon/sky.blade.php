@@ -57,6 +57,16 @@
     <svg class="hz-holiday-sky" viewBox="0 0 1600 400"><g data-holiday-layer="sky"></g></svg>
     <canvas class="hz-fireworks" data-fireworks></canvas>
     <div class="hz-city">
+        <div class="hz-advent">
+            <span class="hz-advent-paper"></span>
+            <span class="hz-advent-engraving"></span>
+            <span class="hz-advent-ink"></span>
+            <span class="hz-advent-colour"></span>
+            <svg class="hz-advent-flame" viewBox="-10 -30 20 38" style="--x: 55.90%; --y: 53.87%; --i: 1"><path d="M0,-28C5,-17 9,-9 9,-2A9,9 0 0 1 -9,-2C-9,-9 -5,-17 0,-28Z" /><path class="hz-advent-core" d="M0,-16C3,-9 5,-5 5,-1A5,5 0 0 1 -5,-1C-5,-5 -3,-9 0,-16Z" /></svg>
+            <svg class="hz-advent-flame" viewBox="-10 -30 20 38" style="--x: 54.71%; --y: 50.13%; --i: 2"><path d="M0,-28C5,-17 9,-9 9,-2A9,9 0 0 1 -9,-2C-9,-9 -5,-17 0,-28Z" /><path class="hz-advent-core" d="M0,-16C3,-9 5,-5 5,-1A5,5 0 0 1 -5,-1C-5,-5 -3,-9 0,-16Z" /></svg>
+            <svg class="hz-advent-flame" viewBox="-10 -30 20 38" style="--x: 60.48%; --y: 49.16%; --i: 3"><path d="M0,-28C5,-17 9,-9 9,-2A9,9 0 0 1 -9,-2C-9,-9 -5,-17 0,-28Z" /><path class="hz-advent-core" d="M0,-16C3,-9 5,-5 5,-1A5,5 0 0 1 -5,-1C-5,-5 -3,-9 0,-16Z" /></svg>
+            <svg class="hz-advent-flame" viewBox="-10 -30 20 38" style="--x: 61.56%; --y: 51.67%; --i: 4"><path d="M0,-28C5,-17 9,-9 9,-2A9,9 0 0 1 -9,-2C-9,-9 -5,-17 0,-28Z" /><path class="hz-advent-core" d="M0,-16C3,-9 5,-5 5,-1A5,5 0 0 1 -5,-1C-5,-5 -3,-9 0,-16Z" /></svg>
+        </div>
         <span class="hz-city-paper"></span>
         <span class="hz-city-engraving"></span>
         <span class="hz-city-ink"></span>

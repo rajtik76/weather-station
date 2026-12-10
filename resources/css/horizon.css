@@ -375,11 +375,71 @@
     --on: 1;
     background-image: url("../images/horizon/plzen-windows-d.webp");
 }
-.hz-decor {
+.hz-decor,
+.hz-advent {
     display: none;
     position: absolute;
     inset: auto 0 0;
     aspect-ratio: 3200 / 790;
+}
+.hz-scene:is([data-advent="1"], [data-advent="2"], [data-advent="3"], [data-advent="4"])
+    .hz-advent {
+    display: block;
+}
+.hz-advent-paper,
+.hz-advent-engraving,
+.hz-advent-ink,
+.hz-advent-colour {
+    position: absolute;
+    inset: 0;
+}
+.hz-advent-paper,
+.hz-advent-ink {
+    mask: url("../images/horizon/plzen-advent.webp") center / 100% 100%;
+}
+.hz-advent-paper {
+    background: rgb(var(--s3));
+}
+.hz-advent-engraving {
+    background: url("../images/horizon/plzen-advent.webp") center / 100% 100%;
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+}
+.hz-advent-ink {
+    background: rgb(var(--near));
+    mix-blend-mode: lighten;
+}
+.hz-advent-colour {
+    background: url("../images/horizon/plzen-advent-colour.webp") center / 100% 100%;
+    mix-blend-mode: color;
+}
+.hz-advent-flame {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 0.5%;
+    translate: -50% -88%;
+    overflow: visible;
+    fill: #ffb03a;
+    opacity: clamp(0, calc(var(--advent, 0) - var(--i) + 1), 1);
+    transform-origin: 50% 90%;
+    filter: drop-shadow(0 0 calc(0.15rem + 0.35rem * var(--lights)) rgb(255 200 90 / 0.95))
+        drop-shadow(0 0 calc(0.4rem + 1.2rem * var(--lights)) rgb(255 170 50 / 0.55));
+    animation: hz-flicker 1.7s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.43s);
+}
+.hz-advent-core {
+    fill: #fff4c8;
+}
+@keyframes hz-flicker {
+    40% {
+        scale: 0.94 1.06;
+        rotate: -3deg;
+    }
+    to {
+        scale: 1.04 0.95;
+        rotate: 2deg;
+    }
 }
 .hz-scene:is([data-decor="christmas"], [data-decor="epiphany"]) .hz-decor {
     display: block;
