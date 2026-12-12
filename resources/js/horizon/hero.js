@@ -68,7 +68,7 @@ function mount(hero) {
     find("stars").innerHTML = P.scatter(120)
         .map(
             (star) =>
-                `<i style="left:${star.x}%;top:${star.y}%;width:${star.size}px;height:${star.size}px;animation-delay:-${star.delay}s"></i>`,
+                `<i style="left:${star.x}%;top:${star.y}%;width:${star.size}px;height:${star.size}px;opacity:${(0.4 + star.delay / 10).toFixed(2)}"></i>`,
         )
         .join("");
     find("leaves").innerHTML = P.scatter(16, 31)

@@ -112,7 +112,6 @@
     position: absolute;
     border-radius: 50%;
     background: #fff;
-    animation: hz-twinkle 5s ease-in-out infinite;
 }
 @keyframes hz-twinkle {
     50% {
