@@ -659,6 +659,7 @@
 .hz-rain i {
     position: absolute;
     inset: 0;
+    top: calc(var(--fall) * -1);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='340'%3E%3Cpath d='M18 12v34M64 150v26M103 60v40M141 230v30M176 20v22M205 180v38M38 262v30M122 300v24M88 200v18M222 92v28' stroke='%23dbe6ff' stroke-width='1.3' stroke-linecap='round' opacity='.62'/%3E%3C/svg%3E");
     animation: hz-rainfall linear infinite;
 }
@@ -685,9 +686,10 @@
 .hz-scene[data-rain="light"] .hz-rain i {
     animation-duration: 1s;
 }
+/* translate, not background-position: a repaint per frame at max pinch-zoom runs iOS WebKit out of memory */
 @keyframes hz-rainfall {
     to {
-        background-position: 0 var(--fall);
+        translate: 0 var(--fall);
     }
 }
 /* data-fall: rain, sleet (drops and flakes) or snow */
@@ -723,6 +725,7 @@
 .hz-snow i {
     position: absolute;
     inset: 0;
+    top: calc(var(--fall) * -1);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='320' fill='%23f4f8ff'%3E%3Ccircle cx='20' cy='18' r='2.2'/%3E%3Ccircle cx='72' cy='140' r='1.6'/%3E%3Ccircle cx='118' cy='54' r='2.6'/%3E%3Ccircle cx='160' cy='220' r='1.8'/%3E%3Ccircle cx='208' cy='90' r='2.3'/%3E%3Ccircle cx='44' cy='250' r='2.5'/%3E%3Ccircle cx='96' cy='296' r='1.5'/%3E%3Ccircle cx='190' cy='286' r='2'/%3E%3Ccircle cx='140' cy='164' r='1.4'/%3E%3Ccircle cx='228' cy='180' r='1.7'/%3E%3C/svg%3E");
     animation:
         hz-snowfall var(--t) linear infinite,
@@ -753,7 +756,7 @@
 }
 @keyframes hz-snowfall {
     to {
-        background-position: 0 var(--fall);
+        translate: 0 var(--fall);
     }
 }
 @keyframes hz-sway {
@@ -1322,13 +1325,22 @@
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
+    position: relative;
     background: #8dffc0;
-    box-shadow: 0 0 0 0 rgb(141 255 192 / 0.7);
+}
+.hz-live i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgb(141 255 192 / 0.7);
     animation: hz-livepulse 2.4s infinite;
 }
 .hz-live[data-silent] i {
     background: var(--ink-3);
-    animation: none;
+}
+.hz-live[data-silent] i::after {
+    display: none;
 }
 .hz-live small {
     font-size: 0.8125rem;
@@ -1336,7 +1348,8 @@
 }
 @keyframes hz-livepulse {
     to {
-        box-shadow: 0 0 0 0.6rem rgb(141 255 192 / 0);
+        scale: 3.4;
+        opacity: 0;
     }
 }
 .hz-select {
