@@ -53,6 +53,8 @@ const WINDOWS_OFF = [
 ];
 const LEAF_COLOURS = ["#d98a3a", "#b5651d", "#e0b04a", "#8a4b22"];
 const PREVIEW_DAY_KEY = "horizon.preview-day";
+/** Pinch-zoomed, every animated sky layer's backing store grows with the scale squared and iOS WebKit kills the tab. */
+const PINCH_ZOOM_LIMIT = 1.05;
 const RAIN_PREVIEWS = ["light", "heavy"];
 const WIND_PREVIEWS = ["breeze", "strong"];
 
@@ -356,6 +358,14 @@ function mount(hero) {
         attributeFilter: ["data-rain-state", "data-fall-state", "data-wind-state"],
     });
     showWeather();
+
+    const showPinchZoom = () =>
+        scene.toggleAttribute(
+            "data-zoomed",
+            (window.visualViewport?.scale ?? 1) > PINCH_ZOOM_LIMIT,
+        );
+    window.visualViewport?.addEventListener("resize", showPinchZoom);
+    showPinchZoom();
 }
 
 document.querySelectorAll("[data-horizon]").forEach(mount);

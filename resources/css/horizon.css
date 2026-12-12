@@ -81,6 +81,13 @@
 .hz-scene[data-ready] {
     opacity: 1;
 }
+/* data-zoomed: pinch-zoomed past PINCH_ZOOM_LIMIT in hero.js; a still sky paints into one layer instead of ~190 */
+.hz-scene[data-zoomed] *,
+.hz-scene[data-zoomed] *::before,
+.hz-scene[data-zoomed] *::after {
+    animation: none !important;
+    transition: none !important;
+}
 .hz-scene::after {
     content: "";
     position: absolute;
