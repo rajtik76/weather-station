@@ -655,7 +655,20 @@
     transform: rotate(var(--tilt));
     transition:
         opacity 1.4s,
-        transform 1.4s;
+        transform 1.4s,
+        display 1.4s allow-discrete;
+}
+/* Out of the layer tree while nothing falls: each of these layers costs ~35 MB of backing store at 3x DPR */
+.hz-scene[data-rain="none"] :is(.hz-rain, .hz-snow),
+.hz-scene[data-fall="snow"] .hz-rain,
+.hz-scene[data-fall="rain"] .hz-snow {
+    display: none;
+}
+@starting-style {
+    .hz-rain,
+    .hz-snow {
+        opacity: 0 !important;
+    }
 }
 .hz-scene[data-rain="light"] .hz-rain {
     opacity: 0.5;
@@ -717,7 +730,8 @@
     transform: rotate(calc(var(--tilt) * 1.6));
     transition:
         opacity 1.4s,
-        transform 1.4s;
+        transform 1.4s,
+        display 1.4s allow-discrete;
 }
 .hz-scene[data-fall="snow"][data-rain="light"] .hz-snow,
 .hz-scene[data-fall="sleet"][data-rain="heavy"] .hz-snow {
