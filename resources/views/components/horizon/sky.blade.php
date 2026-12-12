@@ -95,8 +95,8 @@
         <span class="hz-beacon" style="--x: 75.62%; --y: 58.14%; --d: -1.1s"></span>
     </div>
     <div class="hz-mist"></div>
-    <div class="hz-rain"><i></i><i></i><i></i></div>
-    <div class="hz-snow"><i></i><i></i><i></i></div>
+    <div class="hz-rain"><i></i></div>
+    <div class="hz-snow"><i></i></div>
     <div class="hz-leaves" data-leaves></div>
     <div class="hz-ground"></div>
 </div>
